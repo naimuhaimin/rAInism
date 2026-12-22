@@ -18,11 +18,14 @@ Accounts on the online site are separate from the ones on your laptop (different
 ## 1. Supabase: create the database
 
 1. Sign up at <https://supabase.com> and click **New project**.
-   - Name: `rainism`. Region: **Southeast Asia (Singapore)** (the Vercel function also runs in Singapore, `sin1`).
+   - Name: `rainism`. The project uses region **eu-west-1 (Ireland)**, so the Vercel function runs in Dublin
+     (`dub1` in `vercel.json`) next to the database: each page makes several queries, and a short trip per query
+     matters more than the one long trip from Malaysia to the server.
    - Database password: let Supabase generate a strong one and keep it in your password manager.
 2. When the project is ready, click **Connect** (top of the project page) and choose **Transaction pooler**
    (port **6543**; serverless functions need the pooler). Copy the URI. It looks like
-   `postgresql://postgres.<project-ref>:[YOUR-PASSWORD]@aws-0-ap-southeast-1.pooler.supabase.com:6543/postgres`
+   `postgresql://postgres.<project-ref>:[YOUR-PASSWORD]@aws-1-eu-west-1.pooler.supabase.com:6543/postgres`
+   (for this project the host is `aws-1-eu-west-1.pooler.supabase.com`; `aws-0-…` answers "tenant not found")
    and replace `[YOUR-PASSWORD]` with your database password.
    If the password contains characters such as `@ : / ? #`, URL-encode them (or generate a new password without them).
 3. Optional check from your laptop: add the line `DATABASE_URL=<that URI>` to your `.env`, then run
@@ -90,7 +93,7 @@ Every publish (`tools/publish_github.py`) redeploys automatically.
 
 - `api/index.py`: Vercel entry point (builds the Flask app).
 - `api/requirements.txt`: packages the online server needs (the full development list stays in `requirements.txt`).
-- `vercel.json`: sends every address to the app, region `sin1`, 300 s limit, files to include.
+- `vercel.json`: sends every address to the app, region `dub1` (next to the database), 300 s limit, files to include.
 - `.vercelignore`: keeps `.env`, `instance/`, raw data, docs and tests out of the upload.
 - `.python-version`: Python 3.12.
 - `rwh_server/db.py`: same SQL on SQLite (laptop) or Postgres (online).
