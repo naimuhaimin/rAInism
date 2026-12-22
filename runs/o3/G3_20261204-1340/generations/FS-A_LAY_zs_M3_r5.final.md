@@ -1,0 +1,5 @@
+The design meets the supply target. The two tanks built – T2, which receives water from roofs R3 and R6, and T3, which receives water from roof R8 – together provide an annual supply of 3,769 m³/yr, just above the target of 3,750 m³/yr. The total cost is RM30,250, well within the RM150,000 budget, and the RM figures are illustrative.
+
+The design uses 35 m of pipe to connect the three roofs to the two tanks, and the total pipe length is 35 m. The tanks have volumes of 35 m³ and 25 m³, respectively. The annual demand for toilet flushing and garden watering is 5,220 m³/yr, and the system supplies 72 % of that demand, with an overflow of 6,375 m³/yr.
+
+A key limitation is that the performance figures are based on one year of rainfall data from 2024. Future rainfall variability could affect the reliability of the supply.

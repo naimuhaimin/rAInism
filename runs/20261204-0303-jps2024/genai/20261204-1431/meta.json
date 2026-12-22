@@ -1,0 +1,22 @@
+{
+  "ga_run": "20261204-0303-jps2024",
+  "created": "2026-12-04T14:32:00",
+  "strategy": "zs",
+  "git_commit": "d889d07332992fd4d7f134a145069270b1970df2",
+  "git_dirty": false,
+  "models": {
+    "M1": {
+      "id": "gemini-3.5-flash-lite",
+      "provider": "gemini"
+    },
+    "M2": {
+      "id": "openai/gpt-oss-120b",
+      "provider": "groq"
+    },
+    "M3": {
+      "id": "openai/gpt-oss-20b",
+      "provider": "groq"
+    }
+  },
+  "label": "assumed site layout, illustrative prices, real JPS 2024 rainfall (one year)"
+}

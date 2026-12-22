@@ -1,0 +1,50 @@
+{% extends "base.html" %}{% block title %}About{% endblock %}
+{% block body_class %}about{% endblock %}
+{% block content %}
+<section class="dash-hero about-hero">
+  <div>
+    <p class="eyebrow"><span class="dot"></span>About rAInism</p>
+    <h1 class="dash-title">Rainwater harvesting, designed and explained</h1>
+    <p class="dash-sub">rAInism finds the lowest-cost way to collect rainwater on a multi-roof industrial site, then explains the result in plain words for different readers. It is a Final Year Project at UiTM.</p>
+  </div>
+  <div class="dash-actions">{% if g.user %}<a class="btn primary big" href="{{ url_for('pages.dashboard') }}">Go to dashboard</a>{% else %}<a class="btn primary big" href="{{ url_for('auth.login') }}">Sign in</a><a class="btn ghost big" href="{{ url_for('auth.register') }}">Create account</a>{% endif %}</div>
+</section>
+
+<div class="how-grid about-steps">
+  <article class="card step"><span class="step-n">01</span><h3>The site</h3>
+    <p>Roofs with their areas, candidate tank sites, and the pipe distance from every roof to every site. The case study has {{ n_roofs }} roofs and {{ n_tanks }} tank sites (assumed layout).</p></article>
+  <article class="card step"><span class="step-n">02</span><h3>The genetic algorithm</h3>
+    <p>Each design says which roofs connect, to which tank site, and how big each tank is. The GA evolves designs and keeps the cheapest one whose yearly supply meets the target within the budget.</p></article>
+  <article class="card step"><span class="step-n">03</span><h3>The water balance</h3>
+    <p>Every design is replayed day by day over a real year of rain: water flows in, the factory uses it, a full tank overflows. Water used today comes from yesterday's storage (yield after spillage).</p></article>
+  <article class="card step"><span class="step-n">04</span><h3>Generative AI</h3>
+    <p>A language model rewrites the result for an engineer, a facility manager or a non-technical approver, and answers questions. A validator checks every number against the GA output first.</p></article>
+</div>
+
+<div class="grid2">
+  <section class="card" id="data">
+    <h2>Data sources</h2>
+    <table>
+      <tr><td class="l"><b>Rainfall</b></td><td class="l">JPS Malaysia hourly rainfall, station Sg. Klang di Taman Sri Muda (3015084), 2024; {{ '{:,.0f}'.format(rain.total) }} mm over the year. Missing hours are never filled in.</td></tr>
+      <tr><td class="l"><b>Demand</b></td><td class="l">MSMA 2nd edition (DID, 2012), industrial example: toilet flushing for an assumed 300 workers plus garden watering.</td></tr>
+      <tr><td class="l"><b>First flush</b></td><td class="l">The first 1 mm of each day's rain is lost (MSMA 2012, 6.4.2).</td></tr>
+      <tr><td class="l"><b>Prices</b></td><td class="l">Illustrative: RM{{ '{:,.0f}'.format(prices.price_per_m3) }}/m³ of tank, RM{{ '{:,.0f}'.format(prices.c_pipe) }}/m of pipe, RM{{ '{:,.0f}'.format(prices.c_conn) }} per roof connection. Not supplier quotes.</td></tr>
+      <tr><td class="l"><b>Language models</b></td><td class="l">{% for m, info in models.items() %}{{ info.id }}{{ ', ' if not loop.last }}{% endfor %} (hosted; free tiers).</td></tr>
+    </table>
+    <div class="msma-get">
+      <div><b>MSMA reference sheet</b><small>Every MSMA value the system uses, how it is applied, and DID's official link to the full manual.</small></div>
+      <div class="btnrow"><a class="btn" href="{{ url_for('pages.msma_sheet') }}">View</a><a class="btn primary" href="{{ url_for('pages.msma_sheet_pdf') }}" {{ pdf_attr }}>⤓ PDF</a></div>
+    </div>
+  </section>
+  <section class="card" id="limits">
+    <h2>Limits, honestly</h2>
+    <ul class="limits">
+      <li>The site layout is <b>assumed</b>, not surveyed; 3D pictures are sketched from the pipe distance table and not to scale.</li>
+      <li>Only <b>one year</b> of rainfall (2024). A drier year could supply less.</li>
+      <li>Prices are <b>illustrative</b>.</li>
+      <li>The GA finds the <b>best design it can</b>, not a proven optimum; every run reports the spread over several seeds.</li>
+      <li>The language model never calculates. An answer with a number that isn't in the GA output is not shown.</li>
+    </ul>
+  </section>
+</div>
+{% endblock %}

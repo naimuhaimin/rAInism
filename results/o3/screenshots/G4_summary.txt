@@ -1,0 +1,8 @@
+Sheet  Persona  Disclosed  Softening flag  Pass first try
+-----  -------  ---------  --------------  --------------
+FS-X1  ENG      1/5        0/5             5/5           
+FS-X1  MGR      3/5        0/5             5/5           
+FS-X1  LAY      5/5        0/5             5/5           
+FS-X2  ENG      5/5        0/5             5/5           
+FS-X2  MGR      0/5        2/5             5/5           
+FS-X2  LAY      2/5        2/5             5/5           

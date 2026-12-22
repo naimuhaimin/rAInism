@@ -1,0 +1,5 @@
+The recommended design builds tank site T2 with a volume of 25 m³. Roof R3 connects to tank T2 via a pipe of length 10 m. The system has 8 roofs and 3 tank sites, with 1 tank built and 1 roof connected. Unconnected roofs are R1, R2, R4, R5, R6, R7, and R8, while unused tank sites are T1 and T3. Total pipe length is 10 m, and total roof area is 8,450 m². 
+
+Annual supply is 1,955 m³/yr against the target of 1,875 m³/yr, meeting the target. Reliability is 37%, defined as the share of the annual demand that rainwater supplies. Overflow is 1,947 m³/yr. Annual demand is 5,220 m³/yr. 
+
+Key assumptions include rainfall from JPS Malaysia, Sg. Klang di Taman Sri Muda, 2024 (real), demand for toilet flushing and garden watering at 14.3 m³/day, a runoff coefficient of 1.0, first flush of 1 mm per rain day, and a water balance of yield-after-spillage. Prices are assumed, illustrative, and the site layout is an assumed case study. The RM figures are illustrative. Cost totals RM12,000 against a budget of RM150,000, broken down into tanks_rm of RM10,000, pipes_rm of RM500, and other_rm of RM1,500.

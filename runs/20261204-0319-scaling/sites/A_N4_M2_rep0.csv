@@ -1,0 +1,6 @@
+# ASSUMED TEST SITE, generated with seed 6046 (scaling test)
+roof_id,area_m2,d_T1_m,d_T2_m
+R1,1477,78,13
+R2,1428,71,39
+R3,1374,35,83
+R4,1148,86,12

@@ -1,0 +1,3 @@
+The design meets the supply target. The single tank at site T2, connected to roof R3, will provide 1,955 m³/yr, which is above the target of 1,875 m³/yr. The annual supply is 1,955 m³/yr, a 80 m³ surplus over the target. The design uses one tank and one roof, with a 10 m pipe, and costs RM12,000, well within the RM150,000 budget. RM figures are illustrative.
+
+A risk is that the design relies on only one roof. If rainfall in future years is lower than the 2024 data used, the supply could fall below the target. The design also has a high overflow share of 50 %, meaning much of the captured rainwater is lost. This limitation should be considered when approving the project.

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}rAInism{% endblock %} · rAInism</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5C9 7 6 10.2 6 14a6 6 0 0 0 12 0c0-3.8-3-7-6-11.5z' fill='%234FA3FF'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+{% block head %}{% endblock %}
+</head>
+<body class="rain-page {% block body_class %}{% endblock %}" data-pdf="{{ 'file' if pdf_direct else 'print' }}">
+<div class="navbar-progress" id="navProgress" aria-hidden="true"></div>
+<canvas id="rain" data-intensity="{% block rain %}soft{% endblock %}" aria-hidden="true"></canvas>
+<header>
+  <a class="brand" href="{{ url_for('pages.dashboard') }}"><svg class="logo" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 2.5C9 7 6 10.2 6 14a6 6 0 0 0 12 0c0-3.8-3-7-6-11.5z"/></svg><span>r<b>AI</b>nism</span></a>
+  {% set ep = request.endpoint or '' %}
+  {% if g.user %}
+  <nav>
+    <a href="{{ url_for('pages.dashboard') }}" {% if ep in ('pages.dashboard',) or ep.startswith('pages.run') or ep.startswith('pages.site') %}class="active" aria-current="page"{% endif %}>Dashboard</a>
+    <a href="{{ url_for('pages.audit_log') }}" {% if ep == 'pages.audit_log' %}class="active" aria-current="page"{% endif %}>Activity</a>
+    <a href="{{ url_for('pages.about') }}" {% if ep == 'pages.about' %}class="active" aria-current="page"{% endif %}>About</a>
+  </nav>
+  <div class="usermenu" id="userMenu">
+    <button type="button" class="avatar-btn" aria-haspopup="true" aria-expanded="false" aria-controls="userMenuList">
+      <span class="avatar" aria-hidden="true">{{ g.user.username[:2]|upper }}</span><span class="who">{{ g.user.username }}</span><span class="caret" aria-hidden="true">▾</span></button>
+    <div class="menu" id="userMenuList" role="menu" hidden>
+      <div class="menu-head"><span class="avatar big" aria-hidden="true">{{ g.user.username[:2]|upper }}</span><div><b>{{ g.user.username }}</b><small>Signed in</small></div></div>
+      <a role="menuitem" href="{{ url_for('pages.dashboard') }}">Dashboard</a>
+      <a role="menuitem" href="{{ url_for('pages.site_new') }}">Add a site</a>
+      <a role="menuitem" href="{{ url_for('pages.audit_log') }}">Activity log</a>
+      <a role="menuitem" href="{{ url_for('pages.about') }}">About and data sources</a>
+      <a role="menuitem" href="{{ url_for('pages.msma_sheet_pdf') }}" {{ pdf_attr }}>MSMA reference sheet (PDF)</a>
+      <form method="post" action="{{ url_for('auth.logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button type="submit" role="menuitem" class="menu-out">Sign out</button></form>
+    </div>
+  </div>
+  {% else %}
+  <nav><a href="{{ url_for('pages.about') }}" {% if ep == 'pages.about' %}class="active"{% endif %}>About</a></nav>
+  {% if ep == 'auth.register' %}<a class="btn ghost" href="{{ url_for('auth.login') }}">Sign in</a>{% else %}<a class="btn ghost" href="{{ url_for('auth.register') }}">Create account</a>{% endif %}
+  {% endif %}
+</header>
+<div class="label">Rainwater harvesting design with a genetic algorithm and Generative AI. All results: assumed site layout, illustrative prices, real JPS 2024 rainfall (one year).</div>
+<div class="toasts" id="toasts" aria-live="polite">
+  {% for cat, msg in get_flashed_messages(with_categories=true) %}<div class="toast {{ cat }}" role="status"><span class="toast-ic" aria-hidden="true">{{ '✓' if cat == 'ok' else '!' }}</span><span>{{ msg }}</span><button type="button" class="toast-x" aria-label="Dismiss">✕</button></div>{% endfor %}
+</div>
+<main>
+  {% block content %}{% endblock %}
+</main>
+<footer class="site-foot">
+  <div class="foot-brand"><span>r<b>AI</b>nism</span> · rainwater harvesting design with a genetic algorithm and Generative AI · Final Year Project, UiTM</div>
+  <div class="foot-links"><a href="{{ url_for('pages.about') }}">About</a><a href="{{ url_for('pages.about') }}#data">Data sources</a><a href="{{ url_for('pages.msma_sheet_pdf') }}" {{ pdf_attr }}>MSMA sheet (PDF)</a><a href="{{ url_for('pages.about') }}#limits">Limits</a>{% if g.user %}<a href="{{ url_for('pages.audit_log') }}">Activity log</a>{% endif %}</div>
+  <div class="foot-small">Rainfall: JPS Malaysia, Sg. Klang di Taman Sri Muda (3015084), 2024 · Demand: MSMA 2nd ed. (DID, 2012) · Site layout assumed · Prices illustrative{% if build %} · build {{ build }}{% endif %}</div>
+</footer>
+<script src="{{ url_for('static', filename='rain.js') }}"></script>
+<script src="{{ url_for('static', filename='app.js') }}"{% if g.user %} data-signed-in="1"{% endif %}></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

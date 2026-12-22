@@ -1,0 +1,5 @@
+The proposed rainwater harvesting system costs RM30,250, which is well within the budget of RM150,000. The cost is broken down into RM24,000 for the tanks, RM1,750 for the pipes, and RM4,500 for other items. The total cost is illustrative, not a final quote.
+
+The system will supply 3,769 m³/yr, which meets the target of 3,750 m³/yr. Two tanks are built: T2, which holds 35 m³ and collects from roofs R3 and R6, and T3, which holds 25 m³ and collects from roof R8. These tanks are connected by 35 m of pipe, with lengths of 10 m from R3 to T2, 15 m from R6 to T2, and 10 m from R8 to T3.
+
+One limitation of the design is that it is based on one year of rainfall data from 2024. This means the performance figures may vary in other years. The design also assumes the site layout and demand distribution as described.

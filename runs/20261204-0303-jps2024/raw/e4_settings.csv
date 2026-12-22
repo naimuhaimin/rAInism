@@ -1,0 +1,8 @@
+param,value,source
+selection,rank,e2 winner (this run)
+crossover,block_uniform,e2 winner (this run)
+mutation,random_reset,e2 winner (this run)
+p_crossover,0.6,e2 winner (this run)
+p_mutation,0.02,e2 winner (this run)
+pop_size,80,e2 winner (this run)
+generations,62,e2 winner (this run)

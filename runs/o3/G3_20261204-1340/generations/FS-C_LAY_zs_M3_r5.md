@@ -1,0 +1,3 @@
+The design meets the supply target. The two tanks built – T1 with roof R1 and T2 with roof R3 – together provide an annual supply of 2,324 m³/yr, which is above the target of 2,286 m³/yr. The total cost is RM18,250, well within the budget of RM150,000, and the RM figures are illustrative.
+
+The design uses 15 m of pipe from R1 to T1 and 10 m from R3 to T2, for a total of 25 m of pipe. Two roofs are connected, leaving R2, R4 and R5 unconnected. The annual demand is 3,181 m³/yr, and the system supplies 73 % of that demand. However, 4,702 m³/yr of rainwater overflows, which is 67 % of the total rainfall. A risk is that the design is based on one year of rainfall data (2024) and may not perform the same in other years.

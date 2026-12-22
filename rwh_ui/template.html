@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rAInism designer</title>
+<style>
+  :root { --ink:#26215C; --muted:#5F5E5A; --line:#D3D1C7; --bg:#FAF9F5; --card:#FFFFFF; --accent:#534AB7;
+          --accent-soft:#EEEDFE; --ok:#0F6E56; --ok-soft:#E1F5EE; --warn:#993C1D; --warn-soft:#FAECE7; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--ink); background:var(--bg); }
+  header { padding:18px 24px 10px; border-bottom:1px solid var(--line); background:var(--card); }
+  h1 { font-size:20px; margin:0 0 4px; }
+  .label { font-size:12px; color:var(--muted); }
+  .badge { display:inline-block; font-size:11px; padding:2px 8px; border-radius:10px; background:var(--warn-soft); color:var(--warn); margin-left:6px; }
+  main { display:grid; grid-template-columns:minmax(320px, 400px) 1fr; gap:16px; padding:16px 24px 32px; }
+  @media (max-width: 900px) { main { grid-template-columns:1fr; padding:12px 16px; } }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin-bottom:14px; }
+  h2 { font-size:15px; margin:0 0 10px; }
+  h3 { font-size:13px; margin:12px 0 6px; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; }
+  .row { display:grid; grid-template-columns:1fr 120px; gap:8px; align-items:center; margin:5px 0; }
+  .row label small { display:block; color:var(--muted); font-size:11px; }
+  input, select { width:100%; padding:5px 7px; border:1px solid var(--line); border-radius:6px; font:inherit; background:#fff; color:var(--ink); }
+  table { border-collapse:collapse; width:100%; }
+  th, td { padding:4px 6px; border-bottom:1px solid var(--line); text-align:right; font-variant-numeric:tabular-nums; }
+  th:first-child, td:first-child { text-align:left; }
+  th { font-size:12px; color:var(--muted); font-weight:600; }
+  #siteTable input { width:70px; padding:3px 4px; }
+  .btnrow { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+  button { padding:7px 12px; border-radius:7px; border:1px solid var(--line); background:#fff; color:var(--ink); font:inherit; cursor:pointer; }
+  button.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+  button:disabled { opacity:.5; cursor:not-allowed; }
+  .tiles { display:grid; grid-template-columns:repeat(4, 1fr); gap:10px; margin-bottom:14px; }
+  @media (max-width: 900px) { .tiles { grid-template-columns:repeat(2, 1fr); } }
+  .tile { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:10px 12px; }
+  .tile .k { font-size:12px; color:var(--muted); display:block; }
+  .tile .v { font-size:22px; font-weight:600; display:block; font-variant-numeric:tabular-nums; }
+  .tile .s { font-size:11px; color:var(--muted); }
+  .status { font-size:12px; color:var(--muted); margin-top:8px; min-height:1.4em; }
+  .progress { height:6px; background:var(--accent-soft); border-radius:3px; overflow:hidden; margin-top:8px; }
+  .progress div { height:100%; width:0; background:var(--accent); transition:width .15s; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  @media (max-width: 1100px) { .grid2 { grid-template-columns:1fr; } }
+  svg text { font-family:inherit; }
+  .muted { color:var(--muted); }
+  .note { font-size:12px; color:var(--muted); background:var(--bg); border-left:3px solid var(--line); padding:6px 10px; margin-top:8px; }
+  .ok { color:var(--ok); } .bad { color:var(--warn); }
+  #xPersonas button[aria-pressed="true"] { background:var(--accent); border-color:var(--accent); color:#fff; }
+  .badge-ok { display:inline-block; margin:10px 0 4px; padding:4px 10px; border-radius:12px; font-size:12px; background:var(--ok-soft); color:var(--ok); }
+  .badge-ok.warn { background:var(--warn-soft); color:var(--warn); }
+  .xtext p { margin:8px 0; line-height:1.55; }
+  .xtext mark { background:var(--ok-soft); color:inherit; border-radius:3px; padding:0 2px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>rAInism: rainwater harvesting designer <span class="badge" id="modeBadge">offline</span></h1>
+  <div class="label" id="honesty"></div>
+</header>
+<main>
+<div>
+  <section class="card">
+    <h2>1 · Site <span class="muted" style="font-weight:400">(assumed case-study layout; editable)</span></h2>
+    <div style="overflow-x:auto"><table id="siteTable" aria-label="Roof areas and roof-to-tank distances"></table></div>
+    <div class="btnrow"><button type="button" id="addRoof">Add roof</button><button type="button" id="delRoof">Remove last roof</button></div>
+    <div class="row"><label for="runoff">Runoff coefficient</label><input type="number" id="runoff" step="0.01" min="0" max="1"></div>
+    <div class="row"><label for="ff">First flush + losses (mm/day)<small>MSMA 2012 6.4.2</small></label><input type="number" id="ff" step="0.1" min="0"></div>
+  </section>
+  <section class="card">
+    <h2>2 · Rainfall</h2>
+    <div class="row"><label for="rainSrc">Daily series</label><select id="rainSrc"><option value="jps">JPS 2024 (real)</option><option value="file">Upload daily CSV</option></select></div>
+    <input type="file" id="rainCsv" accept=".csv,.txt" hidden aria-label="Daily rainfall CSV (last column = mm)">
+    <div class="status" id="rainInfo"></div>
+  </section>
+  <section class="card">
+    <h2>3 · Demand (MSMA 2012 Table 6.1 / Ex. 6.B2)</h2>
+    <div class="row"><label for="workers">Workers<small>assumed headcount</small></label><input type="number" id="workers" min="0"></div>
+    <div class="row"><label for="flushes">Flushes per worker per day</label><input type="number" id="flushes" min="0" step="0.5"></div>
+    <div class="row"><label for="lpf">Litres per flush</label><input type="number" id="lpf" min="0" step="0.5"></div>
+    <div class="row"><label for="gmin">Garden watering (min/day)</label><input type="number" id="gmin" min="0"></div>
+    <div class="row"><label for="glpm">Hose flow (L/min)</label><input type="number" id="glpm" min="0"></div>
+    <div class="status" id="demandInfo"></div>
+  </section>
+  <section class="card">
+    <h2>4 · Prices (RM, illustrative)</h2>
+    <div class="row"><label for="vols">Tank volumes (m³)<small>comma separated</small></label><input type="text" id="vols"></div>
+    <div class="row"><label for="p0">Tank price per m³</label><input type="number" id="p0" min="0"></div>
+    <div class="row"><label for="cpipe">Pipe per metre</label><input type="number" id="cpipe" min="0"></div>
+    <div class="row"><label for="cconn">Connection per roof</label><input type="number" id="cconn" min="0"></div>
+  </section>
+  <section class="card">
+    <h2>5 · Goal and GA settings</h2>
+    <div class="row"><label for="target">Supply target (m³/yr)<small id="targetHint"></small></label><input type="number" id="target" min="0" step="50"></div>
+    <div class="row"><label for="budget">Budget (RM)</label><input type="number" id="budget" min="0" step="1000"></div>
+    <div class="row"><label for="sel">Selection</label><select id="sel"><option value="rank">Rank</option><option value="roulette">Roulette wheel</option><option value="tournament">Tournament</option></select></div>
+    <div class="row"><label for="cx">Crossover</label><select id="cx"><option value="one_point">One-point</option><option value="two_point">Two-point</option><option value="block_uniform">Block uniform</option></select></div>
+    <div class="row"><label for="mut">Mutation</label><select id="mut"><option value="random_reset">Random reset</option><option value="creep">Creep</option><option value="block_swap">Block swap</option></select></div>
+    <div class="row"><label for="pc">Crossover probability</label><input type="number" id="pc" min="0" max="1" step="0.05"></div>
+    <div class="row"><label for="pm">Mutation probability (per gene)</label><input type="number" id="pm" min="0" max="1" step="0.01"></div>
+    <div class="row"><label for="ps">Population size</label><input type="number" id="ps" min="4" step="2"></div>
+    <div class="row"><label for="gens">Generations</label><input type="number" id="gens" min="1"></div>
+    <div class="row"><label for="runs">Runs (seeds)</label><input type="number" id="runs" min="1" max="50"></div>
+    <div class="note" id="tunedNote"></div>
+    <div class="btnrow">
+      <button type="button" class="primary" id="runBtn">Run genetic algorithm</button>
+      <button type="button" id="stopBtn" disabled>Stop</button>
+      <button type="button" id="bestBtn">Show case-study best design</button>
+      <button type="button" id="resetBtn">Reset to case study</button>
+    </div>
+    <div class="progress" aria-hidden="true"><div id="bar"></div></div>
+    <div class="status" id="status" role="status">Ready.</div>
+  </section>
+</div>
+<div>
+  <div class="tiles">
+    <div class="tile"><span class="k">Cheapest design found</span><span class="v" id="tCost">–</span><span class="s" id="tCostS">illustrative prices</span></div>
+    <div class="tile"><span class="k">Rainwater supplied</span><span class="v" id="tSupply">–</span><span class="s" id="tSupplyS">m³ per year</span></div>
+    <div class="tile"><span class="k">Reliability</span><span class="v" id="tRel">–</span><span class="s">share of annual demand supplied</span></div>
+    <div class="tile"><span class="k">Overflow</span><span class="v" id="tOvf">–</span><span class="s" id="tOvfS">share of inflow spilled</span></div>
+  </div>
+  <section class="card">
+    <h2 id="layoutTitle">Site layout</h2>
+    <div id="layout" class="muted">Run the GA or show the case-study best design.</div>
+  </section>
+  <section class="card" id="explainCard">
+    <h2>Explanation for different readers (Generative AI)</h2>
+    <div class="row" style="grid-template-columns:1fr 2fr"><label for="xCase">Saved design</label><select id="xCase"></select></div>
+    <div class="row" style="grid-template-columns:1fr 2fr"><label for="xModel">Model</label><select id="xModel"></select></div>
+    <div class="btnrow" role="group" aria-label="Reader" id="xPersonas">
+      <button type="button" data-p="ENG">Engineer</button><button type="button" data-p="MGR">Facility manager</button><button type="button" data-p="LAY">Non-technical approver</button>
+    </div>
+    <div id="xBadge" class="badge-ok" role="status"></div>
+    <div id="xText" class="xtext"></div>
+    <div class="note" id="xNote"></div>
+  </section>
+  <div class="grid2">
+    <section class="card"><h2>Cost and supply by tank site</h2><table id="tankTable"></table><table id="costTable" style="margin-top:10px"></table></section>
+    <section class="card"><h2>Convergence (best feasible cost per generation)</h2><div id="chart" class="muted">No run yet.</div></section>
+  </div>
+  <section class="card"><h2>Runs</h2><div style="overflow-x:auto"><table id="runsTable"></table></div>
+    <div class="note">Each run starts from a different seeded random population. The GA finds a good design, not a proven optimum; compare the spread across runs.</div></section>
+</div>
+</main>
+<script>/*__ENGINE__*/</script>
+<script>
+const DATA = /*__DATA__*/;
+(function () {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  const fmt = (x, dp = 0) => (isFinite(x) ? x.toLocaleString("en-GB", { minimumFractionDigits: dp, maximumFractionDigits: dp }) : "–");
+  const rmf = (x) => (isFinite(x) ? "RM" + fmt(x) : "–");
+  const pct = (x) => (isFinite(x) ? Math.round(100 * x) + "%" : "–");
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const SERVER = typeof window.RWH_SERVER === "object" && window.RWH_SERVER !== null;   // set by rwh_server pages
+  let site = null, rain = DATA.rain.values, rainLabel = DATA.rain.label, stopFlag = false;
+  $("honesty").textContent = DATA.honesty;
+  $("modeBadge").textContent = SERVER ? "server mode" : "offline";
+
+  function loadDefaults() {
+    const d = DATA.defaults;
+    site = { area: d.site.area.slice(), dist: d.site.dist.map((r) => r.slice()), roofIds: d.site.roofIds.slice(),
+             tankIds: d.site.tankIds.slice() };
+    $("runoff").value = d.runoff; $("ff").value = d.firstFlushMm;
+    $("workers").value = d.demand.workers; $("flushes").value = d.demand.flushesPerWorkerDay;
+    $("lpf").value = d.demand.litresPerFlush; $("gmin").value = d.demand.gardenMinutesPerDay;
+    $("glpm").value = d.demand.gardenLitresPerMinute;
+    $("vols").value = d.prices.volumes.join(","); $("p0").value = d.prices.pricePerM3;
+    $("cpipe").value = d.prices.cPipe; $("cconn").value = d.prices.cConn;
+    $("target").value = d.target; $("budget").value = d.budget;
+    const g = d.ga;
+    $("sel").value = g.selection; $("cx").value = g.crossover; $("mut").value = g.mutation;
+    $("pc").value = g.pCrossover; $("pm").value = g.pMutation; $("ps").value = g.popSize; $("gens").value = g.generations;
+    $("runs").value = d.runs;
+    $("targetHint").textContent = d.targetNote;
+    $("tunedNote").textContent = d.gaNote;
+    $("rainSrc").value = "jps"; rain = DATA.rain.values; rainLabel = DATA.rain.label;
+    drawSiteTable(); updateInfo();
+  }
+
+  function drawSiteTable() {
+    const M = site.dist[0].length;
+    let h = "<tr><th>Roof</th><th>Area (m²)</th>" + site.tankIds.map((t) => `<th>to ${esc(t)} (m)</th>`).join("") + "</tr>";
+    site.area.forEach((a, i) => {
+      h += `<tr><td>${esc(site.roofIds[i])}</td><td><input type="number" min="1" id="area-${i}" value="${a}" aria-label="Roof ${i + 1} area"></td>`;
+      for (let j = 0; j < M; j++) h += `<td><input type="number" min="0.1" id="d-${i}-${j}" value="${site.dist[i][j]}" aria-label="Distance roof ${i + 1} to tank ${j + 1}"></td>`;
+      h += "</tr>";
+    });
+    $("siteTable").innerHTML = h;
+  }
+
+  function readInputs() {
+    const N = site.area.length, M = site.dist[0].length;
+    for (let i = 0; i < N; i++) {
+      site.area[i] = +$("area-" + i).value;
+      for (let j = 0; j < M; j++) site.dist[i][j] = +$(`d-${i}-${j}`).value;
+    }
+    const demand = RWH.msmaDemand({ workers: +$("workers").value, flushesPerWorkerDay: +$("flushes").value,
+      litresPerFlush: +$("lpf").value, gardenMinutesPerDay: +$("gmin").value, gardenLitresPerMinute: +$("glpm").value,
+      serveToilet: true, serveGarden: true });
+    const s = { area: site.area.slice(), dist: site.dist.map((r) => r.slice()), runoff: +$("runoff").value,
+                firstFlushMm: +$("ff").value, demand, budget: +$("budget").value };
+    const vols = $("vols").value.split(",").map((v) => +v.trim()).filter((v) => v > 0);
+    const cat = { volumes: vols, pricePerM3: +$("p0").value, cPipe: +$("cpipe").value, cConn: +$("cconn").value };
+    const cfg = { selection: $("sel").value, crossover: $("cx").value, mutation: $("mut").value, pCrossover: +$("pc").value,
+                  pMutation: +$("pm").value, popSize: Math.max(4, +$("ps").value), generations: Math.max(1, +$("gens").value) };
+    return { s, cat, cfg, target: +$("target").value, runs: Math.max(1, Math.min(50, +$("runs").value)) };
+  }
+
+  function updateInfo() {
+    const p = readInputs();
+    $("demandInfo").textContent = `Demand on rainwater: ${fmt(p.s.demand, 1)} m³/day = ${fmt(p.s.demand * 365)} m³/yr.`;
+    const tot = rain.reduce((a, b) => a + b, 0);
+    $("rainInfo").textContent = `${rainLabel}: ${rain.length} days, ${fmt(tot, 1)} mm.`;
+  }
+
+  // ---------- drawing ----------
+  function drawLayout(x, s, cat, ids) {
+    const N = s.area.length, M = s.dist[0].length, d = RWH.decode(x, N, M);
+    const W = Math.max(760, 90 * N), H = 300, rx = (i) => 50 + i * (W - 100) / Math.max(1, N - 1), tx = (j) => W * (0.2 + 0.6 * (M === 1 ? 0.5 : j / (M - 1)));
+    let g = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Site layout of the design">`;
+    for (let i = 0; i < N; i++) if (d.c[i] === 1) {
+      const j = d.t[i];
+      g += `<line x1="${rx(i)}" y1="70" x2="${tx(j)}" y2="215" stroke="#534AB7" stroke-width="2"/>`;
+      g += `<text x="${(rx(i) + tx(j)) / 2}" y="145" font-size="11" text-anchor="middle" fill="#3C3489" paint-order="stroke" stroke="#fff" stroke-width="3">${s.dist[i][j]} m</text>`;
+    }
+    for (let i = 0; i < N; i++) {
+      const on = d.c[i] === 1;
+      g += `<rect x="${rx(i) - 36}" y="20" width="72" height="50" rx="5" fill="${on ? "#EEEDFE" : "#F1EFE8"}" stroke="${on ? "#534AB7" : "#888780"}" ${on ? "" : 'stroke-dasharray="4 3"'}/>`;
+      g += `<text x="${rx(i)}" y="42" font-size="13" text-anchor="middle">${esc(ids.roofIds[i] || "R" + (i + 1))}</text><text x="${rx(i)}" y="60" font-size="11" text-anchor="middle" fill="#5F5E5A">${fmt(s.area[i])} m²</text>`;
+    }
+    for (let j = 0; j < M; j++) {
+      const b = d.built[j];
+      g += `<rect x="${tx(j) - 60}" y="215" width="120" height="60" rx="6" fill="${b ? "#E1F5EE" : "#F1EFE8"}" stroke="${b ? "#0F6E56" : "#888780"}" ${b ? "" : 'stroke-dasharray="4 3"'}/>`;
+      g += `<text x="${tx(j)}" y="240" font-size="14" text-anchor="middle">${esc(ids.tankIds[j] || "T" + (j + 1))}</text><text x="${tx(j)}" y="262" font-size="12" text-anchor="middle" fill="#5F5E5A">${b ? fmt(cat.volumes[d.v[j]]) + " m³" : "not built"}</text>`;
+    }
+    $("layout").innerHTML = g + "</svg>";
+  }
+
+  function showDesign(x, s, cat, target, title) {
+    const e = RWH.evaluate(x, s, cat, rain), cb = e.costBreakdown;
+    $("tCost").textContent = rmf(cb.total);
+    $("tCostS").textContent = cb.total <= s.budget ? `within budget ${rmf(s.budget)}; illustrative` : `OVER budget ${rmf(s.budget)}`;
+    $("tSupply").textContent = fmt(e.supplyM3yr);
+    $("tSupplyS").innerHTML = `m³/yr; target ${fmt(target)} ` + (e.supplyM3yr >= target ? '<span class="ok">met</span>' : '<span class="bad">NOT met</span>');
+    $("tRel").textContent = pct(e.reliability);
+    $("tOvf").textContent = pct(e.overflowShare);
+    $("tOvfS").textContent = `${fmt(e.overflowM3yr)} m³/yr spilled`;
+    $("layoutTitle").textContent = title;
+    drawLayout(x, s, cat, site);
+    const N = s.area.length, d = RWH.decode(x, N, s.dist[0].length);
+    let t = "<tr><th>Tank site</th><th>Volume (m³)</th><th>Roofs</th><th>Supply (m³/yr)</th><th>Overflow (m³/yr)</th></tr>";
+    e.perTank.forEach((p, j) => {
+      const roofs = []; for (let i = 0; i < N; i++) if (d.c[i] === 1 && d.t[i] === j) roofs.push(site.roofIds[i]);
+      t += `<tr><td>${esc(site.tankIds[j])}</td><td>${p.built ? fmt(p.volume) : "–"}</td><td style="text-align:left">${roofs.length ? roofs.join(", ") : "not built"}</td><td>${fmt(p.supply)}</td><td>${fmt(p.overflow)}</td></tr>`;
+    });
+    $("tankTable").innerHTML = t;
+    $("costTable").innerHTML = `<tr><th>Cost item</th><th>RM</th></tr><tr><td>Tanks (${fmt(cb.tankVolume)} m³)</td><td>${fmt(cb.tank)}</td></tr>` +
+      `<tr><td>Pipes (${fmt(cb.pipeLength)} m)</td><td>${fmt(cb.pipe)}</td></tr><tr><td>Connections (${cb.nConnected})</td><td>${fmt(cb.connection)}</td></tr>` +
+      `<tr><th>Total</th><th>${fmt(cb.total)}</th></tr>`;
+  }
+
+  function drawChart(hists) {
+    const W = 520, H = 240, L = 56, B = 30, all = [];
+    hists.forEach((h) => h.forEach((p) => { if (p.v === 0) all.push(p.cost); }));
+    if (!all.length) { $("chart").textContent = "No feasible design yet."; return; }
+    const G = Math.max(...hists.map((h) => h.length)) - 1, lo = Math.min(...all), hi = Math.max(...all), span = Math.max(hi - lo, 1);
+    const X = (g) => L + (W - L - 10) * g / Math.max(1, G), Y = (c) => 10 + (H - B - 10) * (1 - (c - lo) / span);
+    let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Convergence chart">`;
+    s += `<line x1="${L}" y1="${H - B}" x2="${W - 10}" y2="${H - B}" stroke="#888780"/><line x1="${L}" y1="10" x2="${L}" y2="${H - B}" stroke="#888780"/>`;
+    s += `<text x="${L - 6}" y="${Y(hi) + 4}" font-size="10" text-anchor="end">${fmt(hi / 1000, 1)}k</text><text x="${L - 6}" y="${Y(lo) + 4}" font-size="10" text-anchor="end">${fmt(lo / 1000, 1)}k</text>`;
+    s += `<text x="${(W + L) / 2}" y="${H - 6}" font-size="11" text-anchor="middle">Generation (0–${G})</text>`;
+    s += `<text x="12" y="${H / 2}" font-size="11" text-anchor="middle" transform="rotate(-90 12 ${H / 2})">Cost (RM)</text>`;
+    const cols = ["#534AB7", "#D85A30", "#0F6E56", "#185FA5", "#A32D2D", "#BA7517"];
+    hists.forEach((h, k) => {
+      const pts = h.map((p, g) => (p.v === 0 ? `${X(g)},${Y(p.cost)}` : null)).filter(Boolean);
+      if (pts.length) s += `<polyline fill="none" stroke="${cols[k % cols.length]}" stroke-width="1.5" points="${pts.join(" ")}"/>`;
+    });
+    $("chart").innerHTML = s + "</svg>";
+  }
+
+  // ---------- running ----------
+  async function runAll() {
+    const p = readInputs();
+    if (SERVER && window.RWH_SERVER.run) { return window.RWH_SERVER.run(p, { rainLabel }); }
+    stopFlag = false; $("runBtn").disabled = true; $("stopBtn").disabled = false;
+    const ev = new RWH.Evaluator(p.s, p.cat, rain), results = [], hists = [];
+    const t0 = performance.now();
+    for (let r = 0; r < p.runs && !stopFlag; r++) {
+      const it = RWH.runGA(p.target, ev, p.cfg, r);
+      let step = it.next(), last = null;
+      while (!step.done) {
+        last = step.value;
+        if (stopFlag) break;
+        if (last.gen % 10 === 0) {
+          $("bar").style.width = (100 * (r + last.gen / p.cfg.generations) / p.runs) + "%";
+          $("status").textContent = `Run ${r + 1}/${p.runs}, generation ${last.gen}/${p.cfg.generations}`;
+          await new Promise((res) => setTimeout(res, 0));
+        }
+        step = it.next();
+      }
+      if (stopFlag || !step.done) break;
+      results.push(Object.assign({ seed: r }, step.value)); hists.push(step.value.history);
+    }
+    $("runBtn").disabled = false; $("stopBtn").disabled = true; $("bar").style.width = "100%";
+    if (!results.length) { $("status").textContent = "Stopped before any run finished."; return; }
+    const feas = results.filter((r) => r.feasible).sort((a, b) => a.best.cost - b.best.cost);
+    const best = feas.length ? feas[0] : results.slice().sort((a, b) => a.best.v - b.best.v)[0];
+    showDesign(best.best.x, p.s, p.cat, p.target, feas.length ? `Cheapest design found (run ${best.seed + 1} of ${results.length})` : "No run met the target and budget: least-violating design");
+    drawChart(hists);
+    let t = "<tr><th>Run</th><th>Feasible</th><th>Cost</th><th>Supply (m³/yr)</th><th>Optimal gen.</th><th>Evaluations</th></tr>";
+    results.forEach((r) => { t += `<tr><td>${r.seed + 1}</td><td>${r.feasible ? "yes" : "no"}</td><td>${r.feasible ? rmf(r.best.cost) : "–"}</td><td>${fmt(r.best.supply)}</td><td>${r.optimalGeneration}</td><td>${fmt(r.evaluations)}</td></tr>`; });
+    $("runsTable").innerHTML = t;
+    const costs = feas.map((r) => r.best.cost);
+    $("status").textContent = `${results.length} run(s) in ${fmt((performance.now() - t0) / 1000, 1)} s; ${feas.length} met the target` +
+      (costs.length ? `; best ${rmf(costs[0])}, worst ${rmf(costs[costs.length - 1])}.` : ".");
+  }
+
+  function showBest() {
+    const p = readInputs(), b = DATA.best;
+    if (!b || b.x.length !== RWH.length(p.s.area.length, p.s.dist[0].length)) { $("status").textContent = "The case-study best design needs the case-study site (Reset first)."; return; }
+    showDesign(b.x, p.s, p.cat, p.target, `Case-study best design from run ${b.run} (seed ${b.seed})`);
+    $("status").textContent = `Design read from run ${b.run}; cost and supply recomputed in the browser.`;
+  }
+
+  // ---------- saved Generative AI explanations (read-only; the page never calls an LLM) ----------
+  const CASES = (DATA.cases && DATA.cases.length) ? DATA.cases :
+    (DATA.explanations ? [{ name: "Case study", run: DATA.best.run, x: DATA.best.x, target: DATA.defaults.target,
+                            budget: DATA.defaults.budget, explanations: DATA.explanations }] : []);
+  let X = CASES.length ? CASES[0].explanations : null, xCase = CASES[0] || null;
+  let xPersona = "ENG";
+  function showCase(i) {
+    xCase = CASES[i];
+    X = xCase.explanations;
+    const p = readInputs();
+    p.s.budget = xCase.budget;
+    showDesign(xCase.x, p.s, p.cat, xCase.target, `${xCase.name} (run ${xCase.run}): saved best design`);
+    $("status").textContent = `Showing the saved design "${xCase.name}"; cost and supply recomputed in the browser.`;
+    drawExplanation();
+  }
+  function drawExplanation() {
+    if (!X) {
+      $("explainCard").hidden = true;
+      return;
+    }
+    const m = $("xModel").value, t = (X.texts[m] || {})[xPersona];
+    document.querySelectorAll("#xPersonas button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.p === xPersona)));
+    if (!t) { $("xText").textContent = "No saved text for this model and reader."; $("xBadge").textContent = ""; return; }
+    let html = esc(t.text);
+    if (t.matched.length) {
+      const re = new RegExp("(?<![\\w,.])(" + t.matched.map((s) => esc(s).replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/%$/, "[\\u202f\\u00a0 ]?%").replace(/(\d),(\d{3})/g, "$1[,\\u202f\\u00a0]$2")).join("|") + ")(?![\\w]|[,.]\\d)", "gi");
+      html = html.replace(re, "<mark>$1</mark>");
+    }
+    $("xText").innerHTML = html.split(/\n\s*\n/).map((p) => `<p>${p.replace(/\n/g, "<br>")}</p>`).join("");
+    const b = $("xBadge");
+    if (t.fallback) {
+      b.className = "badge-ok warn";
+      b.textContent = t.api_failed ? "Template text: the model could not be reached; numbers taken from the GA output"
+                                   : "Template text: the model's text failed the number check twice; numbers taken from the GA output";
+    } else {
+      b.className = "badge-ok";
+      b.textContent = `✓ Numbers verified: all ${t.numbers} numbers and IDs match the GA output` + (t.attempts > 1 ? " (passed after one retry)" : "");
+    }
+    $("xNote").textContent = `Explains the saved best design "${xCase.name}" of run ${xCase.run} (strategy ${X.strategy}, generated ${X.created.slice(0, 10)}, saved in ${X.folder}). ` +
+      `Highlighted numbers were checked by the validator. The page shows saved texts only; a design you run here is not explained. ${X.label}; RM figures are illustrative.`;
+  }
+  if (X) {
+    $("xCase").innerHTML = CASES.map((c, i) => `<option value="${i}">${esc(c.name)}</option>`).join("");
+    $("xCase").onchange = () => showCase(+$("xCase").value);
+    $("xModel").innerHTML = Object.entries(X.models).map(([k, v]) => `<option value="${k}">${esc(v.id)}${v.note ? " (" + esc(v.note) + ")" : ""}</option>`).join("");
+    $("xModel").value = X.models.M1 ? "M1" : Object.keys(X.models)[0];
+    $("xModel").onchange = drawExplanation;
+    document.querySelectorAll("#xPersonas button").forEach((btn) => { btn.onclick = () => { xPersona = btn.dataset.p; drawExplanation(); }; });
+  }
+  drawExplanation();
+
+  // ---------- events ----------
+  $("addRoof").onclick = () => { readInputs(); site.area.push(1000); site.dist.push(site.dist[0].map(() => 30)); site.roofIds.push("R" + site.area.length); drawSiteTable(); updateInfo(); };
+  $("delRoof").onclick = () => { if (site.area.length > 1) { readInputs(); site.area.pop(); site.dist.pop(); site.roofIds.pop(); drawSiteTable(); updateInfo(); } };
+  $("rainSrc").onchange = () => { if ($("rainSrc").value === "file") $("rainCsv").click(); else { rain = DATA.rain.values; rainLabel = DATA.rain.label; updateInfo(); } };
+  $("rainCsv").onchange = async (ev) => {
+    const f = ev.target.files[0]; if (!f) return;
+    const vals = (await f.text()).split(/\r?\n/).map((l) => l.trim()).filter((l) => l && !l.startsWith("#"))
+      .map((l) => parseFloat(l.split(",").pop())).filter((v) => isFinite(v));
+    if (!vals.length || vals.some((v) => v < 0)) { $("rainInfo").textContent = "File rejected: no values, or negative/missing values (clean it first; nothing is interpolated)."; return; }
+    rain = vals; rainLabel = "Uploaded file " + f.name; updateInfo();
+  };
+  document.querySelectorAll("input,select").forEach((el) => el.addEventListener("change", updateInfo));
+  $("runBtn").onclick = runAll;
+  $("stopBtn").onclick = () => { stopFlag = true; };
+  $("bestBtn").onclick = showBest;
+  $("resetBtn").onclick = loadDefaults;
+  window.RWH_UI = { readInputs, showDesign, drawChart, showBest };
+  loadDefaults();
+  if (CASES.length) showCase(0);          // open with the saved design and its explanation on screen
+})();
+</script>
+</body>
+</html>

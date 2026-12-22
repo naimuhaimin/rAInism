@@ -1,0 +1,142 @@
+\documentclass{article}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\input{numbers.tex}
+\begin{document}
+\section*{Macros}
+\begin{description}
+\item[\texttt{\textbackslash BestKnownCost}] \BestKnownCost
+\item[\texttt{\textbackslash BestKnownSource}] \BestKnownSource
+\item[\texttt{\textbackslash DataLabel}] \DataLabel
+\item[\texttt{\textbackslash ECGenerations}] \ECGenerations
+\item[\texttt{\textbackslash ECImprovedAfter}] \ECImprovedAfter
+\item[\texttt{\textbackslash ECMaxGain}] \ECMaxGain
+\item[\texttt{\textbackslash ECMedianAtEnd}] \ECMedianAtEnd
+\item[\texttt{\textbackslash ECMedianAtTuned}] \ECMedianAtTuned
+\item[\texttt{\textbackslash ECMedianGain}] \ECMedianGain
+\item[\texttt{\textbackslash ECMedianLastImprovement}] \ECMedianLastImprovement
+\item[\texttt{\textbackslash ECRuns}] \ECRuns
+\item[\texttt{\textbackslash ECTunedGenerations}] \ECTunedGenerations
+\item[\texttt{\textbackslash EFourConfig}] \EFourConfig
+\item[\texttt{\textbackslash EFourDemandCap}] \EFourDemandCap
+\item[\texttt{\textbackslash EFourFeasibleTargets}] \EFourFeasibleTargets
+\item[\texttt{\textbackslash EFourHighCost}] \EFourHighCost
+\item[\texttt{\textbackslash EFourKneeCost}] \EFourKneeCost
+\item[\texttt{\textbackslash EFourKneeReliability}] \EFourKneeReliability
+\item[\texttt{\textbackslash EFourLowCost}] \EFourLowCost
+\item[\texttt{\textbackslash EFourMaxReliability}] \EFourMaxReliability
+\item[\texttt{\textbackslash EFourMaxTarget}] \EFourMaxTarget
+\item[\texttt{\textbackslash EFourMinTarget}] \EFourMinTarget
+\item[\texttt{\textbackslash EFourMonotonic}] \EFourMonotonic
+\item[\texttt{\textbackslash EFourSeeds}] \EFourSeeds
+\item[\texttt{\textbackslash EFourTargets}] \EFourTargets
+\item[\texttt{\textbackslash EOneConfig}] \EOneConfig
+\item[\texttt{\textbackslash EOneDesigns}] \EOneDesigns
+\item[\texttt{\textbackslash EOneDistinctPerRun}] \EOneDistinctPerRun
+\item[\texttt{\textbackslash EOneEvalsPerRun}] \EOneEvalsPerRun
+\item[\texttt{\textbackslash EOneFeasibleRuns}] \EOneFeasibleRuns
+\item[\texttt{\textbackslash EOneHitRate}] \EOneHitRate
+\item[\texttt{\textbackslash EOneHits}] \EOneHits
+\item[\texttt{\textbackslash EOneMaxGap}] \EOneMaxGap
+\item[\texttt{\textbackslash EOneMaxSupply}] \EOneMaxSupply
+\item[\texttt{\textbackslash EOneMeanGap}] \EOneMeanGap
+\item[\texttt{\textbackslash EOneRuns}] \EOneRuns
+\item[\texttt{\textbackslash EOneSeeds}] \EOneSeeds
+\item[\texttt{\textbackslash EOneSites}] \EOneSites
+\item[\texttt{\textbackslash EOneTargets}] \EOneTargets
+\item[\texttt{\textbackslash EOneWorstTarget}] \EOneWorstTarget
+\item[\texttt{\textbackslash EOneWorstTargetHits}] \EOneWorstTargetHits
+\item[\texttt{\textbackslash EThreeBestCost}] \EThreeBestCost
+\item[\texttt{\textbackslash EThreeBestHits}] \EThreeBestHits
+\item[\texttt{\textbackslash EThreeBestSeed}] \EThreeBestSeed
+\item[\texttt{\textbackslash EThreeBestSupply}] \EThreeBestSupply
+\item[\texttt{\textbackslash EThreeConfig}] \EThreeConfig
+\item[\texttt{\textbackslash EThreeConnCost}] \EThreeConnCost
+\item[\texttt{\textbackslash EThreeEvals}] \EThreeEvals
+\item[\texttt{\textbackslash EThreeFeasible}] \EThreeFeasible
+\item[\texttt{\textbackslash EThreeGapToBestKnown}] \EThreeGapToBestKnown
+\item[\texttt{\textbackslash EThreeHitsBestKnown}] \EThreeHitsBestKnown
+\item[\texttt{\textbackslash EThreeMedianCost}] \EThreeMedianCost
+\item[\texttt{\textbackslash EThreeMedianOverflow}] \EThreeMedianOverflow
+\item[\texttt{\textbackslash EThreeMedianReliability}] \EThreeMedianReliability
+\item[\texttt{\textbackslash EThreeOptimalGen}] \EThreeOptimalGen
+\item[\texttt{\textbackslash EThreeOverflow}] \EThreeOverflow
+\item[\texttt{\textbackslash EThreeOverflowMThree}] \EThreeOverflowMThree
+\item[\texttt{\textbackslash EThreePipeCost}] \EThreePipeCost
+\item[\texttt{\textbackslash EThreePipeLength}] \EThreePipeLength
+\item[\texttt{\textbackslash EThreeReliability}] \EThreeReliability
+\item[\texttt{\textbackslash EThreeRoofs}] \EThreeRoofs
+\item[\texttt{\textbackslash EThreeRuns}] \EThreeRuns
+\item[\texttt{\textbackslash EThreeSD}] \EThreeSD
+\item[\texttt{\textbackslash EThreeSecondsPerRun}] \EThreeSecondsPerRun
+\item[\texttt{\textbackslash EThreeSeeds}] \EThreeSeeds
+\item[\texttt{\textbackslash EThreeTankCost}] \EThreeTankCost
+\item[\texttt{\textbackslash EThreeTanks}] \EThreeTanks
+\item[\texttt{\textbackslash EThreeTarget}] \EThreeTarget
+\item[\texttt{\textbackslash EThreeWorstCost}] \EThreeWorstCost
+\item[\texttt{\textbackslash ETwoBestKnownCost}] \ETwoBestKnownCost
+\item[\texttt{\textbackslash ETwoBudget}] \ETwoBudget
+\item[\texttt{\textbackslash ETwoCrossover}] \ETwoCrossover
+\item[\texttt{\textbackslash ETwoCrossoverEps}] \ETwoCrossoverEps
+\item[\texttt{\textbackslash ETwoCrossoverH}] \ETwoCrossoverH
+\item[\texttt{\textbackslash ETwoCrossoverP}] \ETwoCrossoverP
+\item[\texttt{\textbackslash ETwoDunn}] \ETwoDunn
+\item[\texttt{\textbackslash ETwoFinal}] \ETwoFinal
+\item[\texttt{\textbackslash ETwoGenerations}] \ETwoGenerations
+\item[\texttt{\textbackslash ETwoMutation}] \ETwoMutation
+\item[\texttt{\textbackslash ETwoMutationEps}] \ETwoMutationEps
+\item[\texttt{\textbackslash ETwoMutationH}] \ETwoMutationH
+\item[\texttt{\textbackslash ETwoMutationP}] \ETwoMutationP
+\item[\texttt{\textbackslash ETwoPC}] \ETwoPC
+\item[\texttt{\textbackslash ETwoPCEps}] \ETwoPCEps
+\item[\texttt{\textbackslash ETwoPCH}] \ETwoPCH
+\item[\texttt{\textbackslash ETwoPCP}] \ETwoPCP
+\item[\texttt{\textbackslash ETwoPM}] \ETwoPM
+\item[\texttt{\textbackslash ETwoPMEps}] \ETwoPMEps
+\item[\texttt{\textbackslash ETwoPMH}] \ETwoPMH
+\item[\texttt{\textbackslash ETwoPMP}] \ETwoPMP
+\item[\texttt{\textbackslash ETwoPS}] \ETwoPS
+\item[\texttt{\textbackslash ETwoPSEps}] \ETwoPSEps
+\item[\texttt{\textbackslash ETwoPSH}] \ETwoPSH
+\item[\texttt{\textbackslash ETwoPSP}] \ETwoPSP
+\item[\texttt{\textbackslash ETwoRuns}] \ETwoRuns
+\item[\texttt{\textbackslash ETwoSelection}] \ETwoSelection
+\item[\texttt{\textbackslash ETwoSelectionEps}] \ETwoSelectionEps
+\item[\texttt{\textbackslash ETwoSelectionH}] \ETwoSelectionH
+\item[\texttt{\textbackslash ETwoSelectionP}] \ETwoSelectionP
+\item[\texttt{\textbackslash ETwoSignificant}] \ETwoSignificant
+\item[\texttt{\textbackslash ETwoStart}] \ETwoStart
+\item[\texttt{\textbackslash ETwoTarget}] \ETwoTarget
+\item[\texttt{\textbackslash ETwoWinnerRule}] \ETwoWinnerRule
+\item[\texttt{\textbackslash EZeroParity}] \EZeroParity
+\item[\texttt{\textbackslash EZeroTests}] \EZeroTests
+\item[\texttt{\textbackslash HonestyLabel}] \HonestyLabel
+\item[\texttt{\textbackslash KnConfig}] \KnConfig
+\item[\texttt{\textbackslash KnCost}] \KnCost
+\item[\texttt{\textbackslash KnDemand}] \KnDemand
+\item[\texttt{\textbackslash KnOverflow}] \KnOverflow
+\item[\texttt{\textbackslash KnReliability}] \KnReliability
+\item[\texttt{\textbackslash KnSeeds}] \KnSeeds
+\item[\texttt{\textbackslash KnShare}] \KnShare
+\item[\texttt{\textbackslash KnTarget}] \KnTarget
+\item[\texttt{\textbackslash KnTargets}] \KnTargets
+\item[\texttt{\textbackslash TargetMThree}] \TargetMThree
+\end{description}
+\section*{Tables}
+\input{e0_checks.tex}
+\input{e1_validation.tex}
+\input{e2_crossover.tex}
+\input{e2_dunn.tex}
+\input{e2_mutation.tex}
+\input{e2_pc.tex}
+\input{e2_pm.tex}
+\input{e2_ps.tex}
+\input{e2_selection.tex}
+\input{e2_summary.tex}
+\input{e3_design.tex}
+\input{e3_runs.tex}
+\input{e4_front.tex}
+\input{ec_convergence.tex}
+\input{kn_front.tex}
+\end{document}

@@ -1,0 +1,40 @@
+{% extends "base.html" %}{% block title %}New run{% endblock %}
+{% block content %}
+<h1>New run: {{ site.name }}</h1>
+<form method="post" action="{{ url_for('pages.run_new', site=site.id) }}">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div class="grid2">
+    <section class="card">
+      <h2>Goal</h2>
+      <div class="row"><label for="target_m3yr">Supply target (m³/yr)<small>default: {{ d._notes.target }}</small></label>
+        <input id="target_m3yr" name="target_m3yr" type="number" min="1" step="any" value="{{ form.get('target_m3yr', d.target_m3yr|round|int) }}" required></div>
+      <div class="btnrow" style="margin:0 0 8px" aria-label="Target presets">
+        {% for p in d.presets %}<button type="button" class="preset" data-v="{{ p.value }}">{{ p.label }}</button>{% endfor %}
+      </div>
+      <p class="muted" style="margin:0 0 8px">This site's demand on rainwater: {{ '{:,.0f}'.format(d.annual_demand) }} m³/yr (MSMA 2012 archetype). Supply can never exceed it.</p>
+      <script>document.querySelectorAll(".preset").forEach((b) => { b.onclick = () => { document.getElementById("target_m3yr").value = b.dataset.v; }; });</script>
+      <div class="row"><label>Budget</label><span>RM{{ '{:,.0f}'.format(site.params.budget_rm) }} <span class="muted">(set on the site)</span></span></div>
+      <h2 style="margin-top:14px">Rainfall</h2>
+      <div class="row"><label><input type="radio" name="rain_source" value="jps2024" {% if form.get('rain_source', 'jps2024') == 'jps2024' %}checked{% endif %}> JPS 2024 (real)</label>
+        <span class="muted">Sg. Klang di Taman Sri Muda, cleaned daily series (default)</span></div>
+      <div class="row"><label><input type="radio" name="rain_source" value="synthetic" {% if form.get('rain_source') == 'synthetic' %}checked{% endif %}> Synthetic (test only)</label>
+        <span class="muted">A made-up series for testing; results are labelled as synthetic.</span></div>
+      <div class="row"><label for="annual_mm">Synthetic annual rainfall (mm)</label><input id="annual_mm" name="annual_mm" type="number" value="{{ form.get('annual_mm', 2500) }}" min="100" max="10000"></div>
+      <div class="row"><label for="rain_seed">Synthetic rain seed</label><input id="rain_seed" name="rain_seed" type="number" value="{{ form.get('rain_seed', 0) }}" min="0"></div>
+    </section>
+    <section class="card">
+      <h2>GA settings <span class="muted" style="font-weight:400">(default: {{ d._notes.ga }})</span></h2>
+      {% for key, opts in [('selection', ['rank', 'roulette', 'tournament']), ('crossover', ['one_point', 'two_point', 'block_uniform']), ('mutation', ['random_reset', 'creep', 'block_swap'])] %}
+      <div class="row"><label for="{{ key }}">{{ key|capitalize }}</label><select id="{{ key }}" name="{{ key }}">
+        {% for o in opts %}<option value="{{ o }}" {% if form.get(key, d.ga[key]) == o %}selected{% endif %}>{{ labels[o] }}</option>{% endfor %}</select></div>
+      {% endfor %}
+      <div class="row"><label for="p_crossover">Crossover probability</label><input id="p_crossover" name="p_crossover" type="number" step="any" min="0" max="1" value="{{ form.get('p_crossover', d.ga.p_crossover) }}"></div>
+      <div class="row"><label for="p_mutation">Mutation probability (per gene)</label><input id="p_mutation" name="p_mutation" type="number" step="any" min="0" max="1" value="{{ form.get('p_mutation', d.ga.p_mutation) }}"></div>
+      <div class="row"><label for="pop_size">Population size</label><input id="pop_size" name="pop_size" type="number" min="4" max="200" value="{{ form.get('pop_size', d.ga.pop_size) }}"></div>
+      <div class="row"><label for="generations">Generations</label><input id="generations" name="generations" type="number" min="1" max="1000" value="{{ form.get('generations', d.ga.generations) }}"></div>
+      <div class="row"><label for="seeds">Runs (seeds)<small>seeds 100, 101, ...</small></label><input id="seeds" name="seeds" type="number" min="1" max="10" value="{{ form.get('seeds', d.seeds) }}"></div>
+    </section>
+  </div>
+  <div class="btnrow"><button class="primary" type="submit">Start run</button><a class="btn" href="{{ url_for('pages.dashboard') }}">Cancel</a></div>
+</form>
+{% endblock %}

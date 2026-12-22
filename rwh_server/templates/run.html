@@ -1,0 +1,130 @@
+{% extends "base.html" %}{% block title %}Run #{{ run.id }}{% endblock %}
+{% block content %}
+{% set s = run.settings %}
+<div class="runhead"><h1>Run #{{ run.id }}: {{ run.site_snapshot.name }} <span class="status {{ run.status }}">{{ run.status }}</span></h1>
+  {% if run.status == 'done' %}<a class="btn primary report-btn" href="{{ url_for('pages.run_report_pdf', run_id=run.id) }}" {{ pdf_attr }}>⤓ Download report (PDF)</a>{% endif %}</div>
+<p class="muted">Target {{ '{:,.0f}'.format(s.target_m3yr) }} m³/yr · {{ s.seeds }} seeds · {{ labels[s.ga.selection] }}, {{ labels[s.ga.crossover] }}, {{ labels[s.ga.mutation] }},
+  PC {{ s.ga.p_crossover }}, PM {{ s.ga.p_mutation }}, population {{ s.ga.pop_size }}, {{ s.ga.generations }} generations ·
+  rainfall {{ 'JPS 2024 (real)' if s.rainfall.source == 'jps2024' else 'SYNTHETIC (test only)' }}</p>
+
+{% if run.status in ('queued', 'running') %}
+<section class="card" id="live">
+  <div class="progress"><div id="bar" style="width:{{ (run.progress * 100)|round }}%"></div></div>
+  <p id="msg">{{ run.message or 'Waiting to start...' }}</p>
+  <form method="post" action="{{ url_for('pages.run_cancel', run_id=run.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="danger" type="submit">Cancel run</button></form>
+</section>
+<script>
+(async function poll() {
+  const r = await fetch("/api/runs/{{ run.id }}", { credentials: "same-origin" });
+  if (!r.ok) return;
+  const j = await r.json();
+  document.getElementById("bar").style.width = Math.round(100 * j.progress) + "%";
+  document.getElementById("msg").textContent = j.message || "";
+  if (j.status === "queued" || j.status === "running") setTimeout(poll, 1000); else location.reload();
+})();
+</script>
+{% elif run.status != 'done' %}
+<section class="card"><p>{{ run.message }}</p></section>
+{% else %}
+{% set res = run.results %}{% set e = res.evaluation %}{% set cb = e.cost_breakdown %}
+<div class="tiles">
+  <div class="tile"><span class="k">Cheapest design found</span><span class="v">RM{{ '{:,.0f}'.format(cb.total) }}</span>
+    <span class="s">{{ 'within' if cb.total <= e.budget_rm else 'OVER' }} budget RM{{ '{:,.0f}'.format(e.budget_rm) }}; illustrative</span></div>
+  <div class="tile"><span class="k">Rainwater supplied</span><span class="v">{{ '{:,.0f}'.format(e.supply_m3yr) }}</span>
+    <span class="s">m³/yr; target {{ '{:,.0f}'.format(res.target_m3yr) }} {{ 'met' if e.supply_m3yr >= res.target_m3yr else 'NOT met' }}</span></div>
+  <div class="tile"><span class="k">Reliability</span><span class="v">{{ (e.reliability * 100)|round|int }}%</span><span class="s">share of annual demand supplied</span></div>
+  <div class="tile"><span class="k">Overflow</span><span class="v">{{ (e.overflow_share * 100)|round|int }}%</span><span class="s">{{ '{:,.0f}'.format(e.overflow_m3yr) }} m³/yr spilled</span></div>
+</div>
+<section class="card" id="design"><h2>The best design, day by day (seed {{ res.best_seed }})</h2>
+  <p class="muted">Roofs, pipes and tanks of the cheapest design found, in 3D or as a schematic. Press Play to replay {{ 'the 2024 rainfall' if s.rainfall.source == 'jps2024' else 'the synthetic test rainfall' }}: water flows down the pipes on wet days, the tanks fill and empty as the factory uses the water, and spills show overflow. Hover any roof, pipe or tank for details; click or drag on the chart to jump to a day.</p>
+  <div id="siteViz"><noscript>{{ svg }}</noscript></div>
+  <p class="note">{{ vis.note }} Rainfall: {{ vis.rain_label }}. Daily figures come from the same water balance the GA used (yield after spillage: water used each day comes from the previous day's storage, so a tank that was empty yesterday supplies nothing today even if it fills; the first {{ vis.first_flush_mm|round(1) }} mm of each day's rain is lost).</p>
+  <script>window.RWH_VIS = {{ vis|tojson }};</script>
+  <script src="{{ url_for('static', filename='scene3d.js') }}"></script>
+  <script src="{{ url_for('static', filename='siteviz.js') }}"></script></section>
+<div class="grid2">
+  <section class="card"><h2>Cost and supply by tank site</h2>
+    <table><tr><th>Tank site</th><th>Volume (m³)</th><th>Roof area (m²)</th><th>Supply (m³/yr)</th><th>Overflow (m³/yr)</th></tr>
+      {% for t in e.tanks %}<tr><td>{{ t.tank }}</td><td>{{ '{:,.0f}'.format(t.volume_m3) if t.built else '–' }}</td><td>{{ '{:,.0f}'.format(t.area_m2) }}</td>
+        <td>{{ '{:,.0f}'.format(t.supply_m3yr) }}</td><td>{{ '{:,.0f}'.format(t.overflow_m3yr) }}</td></tr>{% endfor %}</table>
+    <table style="margin-top:10px"><tr><th>Cost item</th><th>RM</th></tr>
+      <tr><td>Tanks ({{ '{:,.0f}'.format(cb.tank_volume_m3) }} m³)</td><td>{{ '{:,.0f}'.format(cb.tank) }}</td></tr>
+      <tr><td>Pipes ({{ '{:,.0f}'.format(cb.pipe_length_m) }} m)</td><td>{{ '{:,.0f}'.format(cb.pipe) }}</td></tr>
+      <tr><td>Connections ({{ cb.n_connected }})</td><td>{{ '{:,.0f}'.format(cb.connection) }}</td></tr>
+      <tr><th>Total</th><th>{{ '{:,.0f}'.format(cb.total) }}</th></tr></table></section>
+  <section class="card"><h2>Spread over {{ s.seeds }} seeds</h2>
+    {% if res.spread %}<p>Best RM{{ '{:,.0f}'.format(res.spread.best) }} · median RM{{ '{:,.0f}'.format(res.spread.median) }} · worst RM{{ '{:,.0f}'.format(res.spread.worst) }} · {{ res.feasible }}/{{ s.seeds }} feasible</p>
+    {% else %}<p class="muted">No run met the target within the budget; the best shown is the least-violating design.</p>{% endif %}
+    <table><tr><th>Seed</th><th>Feasible</th><th>Cost</th><th>Supply (m³/yr)</th><th>Opt. gen.</th><th>Evaluations</th></tr>
+      {% for r in res.runs %}<tr><td>{{ r.seed }}</td><td>{{ 'yes' if r.feasible else 'no' }}</td><td>{{ 'RM{:,.0f}'.format(r.cost) if r.feasible else '–' }}</td>
+        <td>{{ '{:,.0f}'.format(r.supply) }}</td><td>{{ r.optimal_generation }}</td><td>{{ '{:,}'.format(r.evaluations) }}</td></tr>{% endfor %}</table>
+    <p class="note">The GA finds a good design, not a proven optimum; compare the spread across seeds.</p>
+    <div class="btnrow"><a class="btn primary" href="{{ url_for('pages.run_report_pdf', run_id=run.id) }}" {{ pdf_attr }}>Download report (PDF)</a>
+      <a class="btn" href="{{ url_for('pages.run_export_csv', run_id=run.id) }}">Download results (CSV)</a>
+      <a class="btn" href="{{ url_for('pages.run_export_json', run_id=run.id) }}">Download everything (JSON)</a></div></section>
+</div>
+
+<section class="card" id="explanations">
+  <h2>Explanation for different readers (Generative AI)</h2>
+  {% set busy = job and job.status in ('queued', 'running') %}
+  {% if busy %}
+  <div id="xJob"><div class="progress"><div id="xBar" style="width:{{ (job.progress * 100)|round }}%"></div></div>
+    <p id="xMsg">{{ job.message or 'Starting...' }}</p>
+    <p class="muted">The texts are written in the background ({{ job.models|join(', ') }}); you can leave this page and come back.</p></div>
+  <script>
+  (async function pollJob() {
+    const r = await fetch("/api/runs/{{ run.id }}", { credentials: "same-origin" });
+    if (!r.ok) return;
+    const j = (await r.json()).explain_job;
+    if (!j) return;
+    document.getElementById("xBar").style.width = Math.round(100 * j.progress) + "%";
+    document.getElementById("xMsg").textContent = j.message || "";
+    if (j.status === "queued" || j.status === "running") setTimeout(pollJob, 1500); else location.reload();
+  })();
+  </script>
+  {% else %}
+  {% if job %}<div class="flash {{ 'error' if job.status == 'failed' or 'template' in job.message else 'ok' }}" role="status">Last request ({{ job.models|join(', ') }}): {{ job.message }}</div>{% endif %}
+  <form method="post" action="{{ url_for('pages.run_explain', run_id=run.id) }}" class="btnrow">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    {% for m, info in models.items() %}<label><input type="checkbox" name="models" value="{{ m }}" {% if m == 'M1' %}checked{% endif %}> {{ info.id }}{% if info.note %} ({{ info.note }}){% endif %}</label>{% endfor %}
+    <button class="primary" type="submit">{{ 'Explain again' if expl else 'Explain this design' }}</button>
+  </form>
+  {% endif %}
+  {% if expl %}
+  <div class="row" style="margin-top:12px"><label for="xModel">Model</label><select id="xModel">
+    {% for m in expl %}<option value="{{ m }}">{{ models[m].id if m in models else m }}</option>{% endfor %}</select></div>
+  <div class="btnrow seg" id="xPersonas"><button type="button" data-p="ENG">Engineer</button><button type="button" data-p="MGR">Facility manager</button><button type="button" data-p="LAY">Non-technical approver</button></div>
+  <div id="xBadge" class="badge-ok" role="status"></div>
+  <div id="xText" class="xtext"></div>
+  <p class="note">Every number in a text is checked against this run's GA output before it is shown; texts that fail twice are replaced by a template. The validator checks numbers by value, not what they refer to. RM figures are illustrative.</p>
+  <script>
+  (function () {
+    const X = {{ expl|tojson }}, $ = (id) => document.getElementById(id);
+    const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    let persona = "ENG";
+    function draw() {
+      const t = (X[$("xModel").value] || {})[persona];
+      document.querySelectorAll("#xPersonas button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.p === persona)));
+      if (!t) { $("xText").textContent = "No text for this model and reader yet."; $("xBadge").textContent = ""; return; }
+      let html = esc(t.text);
+      if (t.matched.length) {
+        const re = new RegExp("(?<![\\w,.])(" + t.matched.map((s) => esc(s).replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/%$/, "[\\u202f\\u00a0 ]?%").replace(/(\d),(\d{3})/g, "$1[,\\u202f\\u00a0]$2")).join("|") + ")(?![\\w]|[,.]\\d)", "gi");
+        html = html.replace(re, "<mark>$1</mark>");
+      }
+      $("xText").innerHTML = html.split(/\n\s*\n/).map((p) => `<p>${p.replace(/\n/g, "<br>")}</p>`).join("");
+      $("xBadge").className = t.fallback ? "badge-ok warn" : "badge-ok";
+      $("xBadge").textContent = t.fallback ? (t.api_failed ? "Template text: the model could not be reached" : "Template text: the model's text failed the number check twice")
+        : `✓ Numbers verified: all ${t.numbers} numbers and IDs match the GA output` + (t.attempts > 1 ? " (passed after one retry)" : "");
+    }
+    $("xModel").onchange = draw;
+    document.querySelectorAll("#xPersonas button").forEach((b) => { b.onclick = () => { persona = b.dataset.p; draw(); }; });
+    draw();
+  })();
+  </script>
+  {% else %}<p class="muted">No explanation yet. Choose one or more models and press "Explain this design".</p>{% endif %}
+</section>
+<div id="chatbot" data-run="{{ run.id }}" data-csrf="{{ csrf_token() }}" data-default="{{ chat.default_model }}"
+     data-models='{{ models|tojson }}'></div>
+<script src="{{ url_for('static', filename='chat.js') }}"></script>
+{% endif %}
+{% endblock %}

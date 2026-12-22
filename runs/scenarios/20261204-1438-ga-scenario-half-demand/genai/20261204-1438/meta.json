@@ -1,0 +1,22 @@
+{
+  "ga_run": "20261204-1438-ga-scenario-half-demand",
+  "created": "2026-12-04T14:38:33",
+  "strategy": "zs",
+  "git_commit": "a2744c0274943f3eef207135451712d43fc9c942",
+  "git_dirty": false,
+  "models": {
+    "M1": {
+      "id": "gemini-3.5-flash-lite",
+      "provider": "gemini"
+    },
+    "M2": {
+      "id": "openai/gpt-oss-120b",
+      "provider": "groq"
+    },
+    "M3": {
+      "id": "openai/gpt-oss-20b",
+      "provider": "groq"
+    }
+  },
+  "label": "assumed site layout, illustrative prices, real JPS 2024 rainfall (one year)"
+}

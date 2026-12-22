@@ -1,0 +1,52 @@
+{% extends "base.html" %}{% block title %}Sign in{% endblock %}
+{% block body_class %}landing{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-main">
+    <p class="eyebrow"><span class="dot"></span>Rainwater harvesting · genetic algorithm · Generative AI</p>
+    <h1 class="hero-title">Every drop,<br>designed for less</h1>
+    <p class="hero-sub">Find the lowest-cost roof connections, tank sites and tank sizes that meet a yearly water target, then read the design explained in plain words.</p>
+    <div class="stage3d">
+      <canvas id="site3d" data-site="{{ site_model }}" role="img"
+              aria-label="3D model of the case-study site: {{ n_roofs }} roofs and {{ n_tanks }} candidate tank sites, with rain falling and pipes to the tanks"></canvas>
+      <div class="tip3d" hidden></div>
+      <span class="stage-tag tl">Case-study site · {{ n_roofs }} roofs × {{ n_tanks }} tank sites</span>
+      <span class="stage-tag tr">Drag to turn · hover for numbers</span>
+    </div>
+    <p class="stage-note">Assumed layout, sketched from the roof-to-tank pipe distances (not to scale). Each roof is piped to its nearest tank site for illustration only; the GA chooses the real connections.</p>
+  </div>
+
+  <aside class="card auth glass">
+    <span class="corner c1"></span><span class="corner c2"></span><span class="corner c3"></span><span class="corner c4"></span>
+    <h2 class="auth-title">Sign in</h2>
+    <p class="muted auth-lead">Continue to your sites, runs and explanations.</p>
+    <form method="post">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <div class="row"><label for="username">Username</label><input id="username" name="username" value="{{ username or '' }}" autocomplete="username" required></div>
+      <div class="row"><label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" required></div>
+      <div class="btnrow"><button class="primary wide" type="submit">Sign in</button></div>
+    </form>
+    <p class="muted">No account yet? <a href="{{ url_for('auth.register') }}">Create one</a>.</p>
+  </aside>
+</section>
+
+<div class="hero-foot">
+  <p class="foot-left"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 2.5C9 7 6 10.2 6 14a6 6 0 0 0 12 0c0-3.8-3-7-6-11.5z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 14.5a3 3 0 0 0 3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    Real JPS Malaysia rainfall (Sg. Klang di Taman Sri Muda, 2024), MSMA 2nd ed. demand, illustrative prices.</p>
+  <a class="foot-right" href="#how">How it works <span class="pill" aria-hidden="true">↓</span></a>
+</div>
+
+<section id="how" class="how">
+  <h2 class="how-title">How it works</h2>
+  <div class="how-grid">
+    <article class="card step"><span class="step-n">01</span><h3>Describe the site</h3>
+      <p>Roof areas, candidate tank sites, the pipe distance from every roof to every site, demand and budget.</p></article>
+    <article class="card step"><span class="step-n">02</span><h3>The GA searches</h3>
+      <p>A genetic algorithm tries designs against a daily water balance on a year of real rainfall and keeps the cheapest one that meets the yearly target.</p></article>
+    <article class="card step"><span class="step-n">03</span><h3>AI explains it</h3>
+      <p>A language model rewrites the result for your reader. A validator checks every number against the GA output.</p></article>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='scene3d.js') }}"></script>
+<script src="{{ url_for('static', filename='site3d.js') }}"></script>{% endblock %}

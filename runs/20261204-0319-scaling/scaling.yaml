@@ -1,0 +1,77 @@
+base_config: configs/case_study.yaml
+tuned_run: runs/20261204-0303-jps2024
+case_study_roofs: 8
+site_seed: 2026
+sites_per_n: 1
+demand_rule: per_roof_area
+part_a:
+  roofs:
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  tanks: 2
+  target_fractions:
+  - 0.25
+  - 0.5
+  - 0.75
+  seeds:
+  - 300
+  - 301
+  - 302
+  - 303
+  - 304
+  - 305
+  - 306
+  - 307
+  - 308
+  - 309
+  max_designs: 2000000
+part_b:
+  roofs:
+  - 4
+  - 8
+  - 12
+  - 16
+  tanks: 3
+  seeds:
+  - 400
+  - 401
+  - 402
+  - 403
+  - 404
+  - 405
+  - 406
+  - 407
+  - 408
+  - 409
+  b2_generations: 500
+regression:
+  old_summary: C:/Users/Naim/Documents/rwh-ga-fyp/results/scaling/summary.md
+quick:
+  part_a:
+    roofs:
+    - 2
+    - 4
+    seeds:
+    - 300
+    - 301
+  part_b:
+    roofs:
+    - 4
+    seeds:
+    - 400
+    - 401
+    b2_generations: 40
+  generations: 20
+_quick: false
+_tuned:
+  selection: rank
+  crossover: block_uniform
+  mutation: random_reset
+  p_crossover: 0.6
+  p_mutation: 0.02
+  pop_size: 80
+  generations: 62
+_share_of_demand: 0.7184596225692116

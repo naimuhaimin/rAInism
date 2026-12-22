@@ -1,0 +1,28 @@
+[03:19:33] new scaling run 20261204-0319-scaling; commit 277f86ea7e3320dff3669063b8e0f8e7ff6dc418
+[03:19:33] tuned settings from runs/20261204-0303-jps2024: SM = Rank, CM = Block uniform, MM = Random reset, PC = 0.6, PM = 0.02, PS = 80, 62 generations
+[03:19:33]   Part A N=2 M=2 rep 0: 361 designs
+[03:19:33]     enumerated in 0.1 s
+[03:19:33]   Part A N=3 M=2 rep 0: 1,897 designs
+[03:19:34]     enumerated in 0.3 s
+[03:19:34]   Part A N=4 M=2 rep 0: 7,561 designs
+[03:19:35]     enumerated in 1.1 s
+[03:19:35]   Part A N=5 M=2 rep 0: 26,665 designs
+[03:19:39]     enumerated in 4.1 s
+[03:19:39]   Part A N=6 M=2 rep 0: 88,201 designs
+[03:19:52]     enumerated in 13.6 s
+[03:19:52]   Part B N=4 M=3 rep 0 (assumed test site): target 2,429 m3/yr; all roofs + largest tanks supply 3,179 -> feasible
+[03:19:53]   Part B N=8 M=3 rep 0 (case study (unchanged)): target 3,750 m3/yr; all roofs + largest tanks supply 5,016 -> feasible
+[03:19:53]   Part B N=12 M=3 rep 0 (assumed test site): target 5,436 m3/yr; all roofs + largest tanks supply 7,045 -> feasible
+[03:19:53]   Part B N=16 M=3 rep 0 (assumed test site): target 8,144 m3/yr; all roofs + largest tanks supply 9,823 -> feasible
+[03:19:53] 230 GA runs to do
+[03:20:03]   23/230 runs
+[03:20:08]   46/230 runs
+[03:20:13]   69/230 runs
+[03:20:20]   92/230 runs
+[03:20:25]   115/230 runs
+[03:20:31]   138/230 runs
+[03:20:50]   161/230 runs
+[03:21:15]   184/230 runs
+[03:21:55]   207/230 runs
+[03:22:48]   230/230 runs
+[03:22:51] finished in 198.0s -> C:\Users\Naim\Documents\Naim\UITM\DEGREE\FYP\rAInism\runs\20261204-0319-scaling

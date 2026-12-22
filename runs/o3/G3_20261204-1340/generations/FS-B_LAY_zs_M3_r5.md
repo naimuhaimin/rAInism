@@ -1,0 +1,3 @@
+The design meets the supply target. It delivers 1,955 m³/yr, which is above the target of 1,875 m³/yr. The single tank built at site T2 holds 25 m³ and is connected to roof R3 by a 10 m pipe. Only one roof is connected, so the design uses one tank and one pipe, costing RM10,000 for the tank, RM500 for the pipe and RM1,500 for other items, a total of RM12,000. The RM figures are illustrative. The design stays well within the budget of RM150,000.
+
+A risk is that the performance is based on one year of rainfall data from 2024. If rainfall patterns change, the supply could fall below the target. The design also leaves seven roofs unconnected, which limits the amount of water that can be captured.

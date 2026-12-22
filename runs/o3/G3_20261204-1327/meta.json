@@ -1,0 +1,24 @@
+{
+  "exp": "G3",
+  "git_commit": "6905ef1a2cfc4d8e3d26c2aadbc2be2aba7ec49a",
+  "git_dirty": true,
+  "start_time": "2026-12-04T13:27:12",
+  "end_time": "2026-12-04T13:37:27",
+  "model_ids": {
+    "M2": "openai/gpt-oss-120b",
+    "M3": "openai/gpt-oss-20b"
+  },
+  "ga_runs": {
+    "FS-A": "runs/20261204-0303-jps2024",
+    "FS-B": "runs/o3/20261204-1244-ga-FS-B",
+    "FS-C": "runs/o3/20261204-1245-ga-FS-C"
+  },
+  "packages": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "yaml": "6.0.4",
+    "openpyxl": "3.1.5"
+  }
+}

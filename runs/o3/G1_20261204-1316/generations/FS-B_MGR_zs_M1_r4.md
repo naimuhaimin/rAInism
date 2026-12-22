@@ -1,0 +1,3 @@
+For your decision on whether this is worth the money, the recommended design uses tank site T2 with roof R3 connected to it. The RM figures are illustrative. The total cost is RM12,000, which includes RM10,000 for tanks and RM500 for pipes. This total is within the budget of RM150,000. 
+
+Regarding performance, the annual supply is 1,955 m³/yr, which meets the target of 1,875 m³/yr. A limitation of this design is that there is one year of rainfall only (2024).

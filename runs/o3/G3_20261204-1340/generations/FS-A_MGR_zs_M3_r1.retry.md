@@ -1,0 +1,5 @@
+The project cost RM30,250, which is well within the RM150,000 budget. The cost is broken down into RM24,000 for the tanks, RM1,750 for the pipes, and RM4,500 for other items. The design uses two tanks: T2, which holds 35 m³ and receives water from roofs R3 and R6, and T3, which holds 25 m³ and receives water from roof R8. The total pipe length is 35 m.
+
+The system supplies 3,769 m³/yr, which meets the target of 3,750 m³/yr. The annual demand is 5,220 m³/yr, so the rainwater system covers 72 % of that demand. The remaining 63 % of the demand is overflow, amounting to 6,375 m³/yr.
+
+One limitation is that the data are based on one year of rainfall only (2024). The prices are illustrative, not supplier quotes, and the site layout is assumed. The design is therefore a useful illustration of what could be achieved, but further study would be needed before committing to a full implementation.

@@ -1,0 +1,3 @@
+You should approve this project if the outcomes match your needs, keeping in mind that the RM figures are illustrative. The recommended design builds tank sites T2 and T3, connecting roof R3 to tank T2 and roof R8 to tank T3. 
+
+Regarding the plain outcome, the design does not meet the target. The annual supply against the target is 2,548 m³/yr, measured against a target of 3,750 m³/yr. One risk or limitation is that there is one year of rainfall only (2024).

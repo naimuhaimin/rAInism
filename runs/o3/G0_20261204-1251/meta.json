@@ -1,0 +1,21 @@
+{
+  "exp": "G0",
+  "git_commit": "dfd58cbafee872a8b72400a77a41000a1d363203",
+  "git_dirty": false,
+  "start_time": "2026-12-04T12:51:11",
+  "end_time": "2026-12-04T12:56:31",
+  "model_ids": {
+    "M1": "gemini-3.8-flash"
+  },
+  "ga_runs": {
+    "FS-A": "runs/20261204-0303-jps2024"
+  },
+  "packages": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "yaml": "6.0.4",
+    "openpyxl": "3.1.5"
+  }
+}

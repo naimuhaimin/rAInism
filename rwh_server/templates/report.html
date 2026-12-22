@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>rAInism design report · Run #{{ run.id }}</title>
+<style>
+  @page { size:A4; }
+  :root { --ink:#26215C; --muted:#5F5E5A; --line:#DCE3EE; --navy:#0B2A5B; --blue:#2F6BE0; --sky:#4FA3FF; --ok:#0F6E56; --warn:#993C1D; }
+  * { box-sizing:border-box; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  html, body { margin:0; }
+  body { font:10.5px/1.5 "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; color:var(--ink); background:#fff; }
+  .page { padding:0 14mm; }
+  .break { break-before:page; }
+  .keep { break-inside:avoid; }
+
+  /* hero band, like the landing page */
+  .hero { position:relative; color:#fff; border-radius:14px; padding:20px 24px 22px; overflow:hidden;
+    background:radial-gradient(120% 120% at 80% 0%, #1F63B5 0%, #123D7A 50%, #0B2A5B 100%); }
+  .hero::before { content:""; position:absolute; inset:0;
+    background:radial-gradient(rgba(190,215,255,.25) 1px, transparent 1.3px) 0 0 / 14px 14px;
+    -webkit-mask-image:linear-gradient(90deg, #000, transparent 30%, transparent 70%, #000); }
+  .hero > * { position:relative; }
+  .brand { display:flex; align-items:center; gap:7px; font-weight:700; font-size:14px; }
+  .brand b { color:#8EC5FF; font-weight:800; }
+  .brand svg path { fill:#4FA3FF; stroke:#CFE6FF; stroke-width:1.2; }
+  .hero .meta { position:absolute; right:24px; top:20px; text-align:right; font-size:9.5px; color:#CFE3FF; }
+  .eyebrow { display:inline-flex; align-items:center; gap:7px; margin:16px 0 6px; padding:3px 10px; border-radius:999px;
+    border:1px solid rgba(190,215,255,.4); background:rgba(8,30,70,.35); color:#CFE3FF; font-size:9.5px; letter-spacing:.3px; }
+  .eyebrow i { width:6px; height:6px; border-radius:50%; background:#4FA3FF; box-shadow:0 0 0 3px rgba(79,163,255,.25); }
+  h1 { margin:0; font-size:27px; line-height:1.1; letter-spacing:-.5px; font-weight:800; }
+  .hero .sub { margin:6px 0 0; color:#D6E5FA; font-size:11px; max-width:520px; }
+  .labelbar { margin:8px 0 14px; padding:6px 12px; border-radius:8px; background:#EEF4FD; color:#3B5B8C; font-size:9.5px; text-align:center; }
+
+  /* tiles */
+  .tiles { display:grid; grid-template-columns:repeat(4, 1fr); gap:9px; margin-bottom:12px; }
+  .tile { position:relative; border:1px solid var(--line); border-radius:11px; padding:10px 12px 9px; overflow:hidden; background:#fff; }
+  .tile::before { content:""; position:absolute; left:0; right:0; top:0; height:3px; background:linear-gradient(90deg, #4F8FFF, #7FD1FF); }
+  .tile .k { display:block; font-size:9.5px; color:var(--muted); }
+  .tile .v { display:block; font-size:21px; font-weight:700; letter-spacing:-.4px; margin:1px 0; }
+  .tile .s { display:block; font-size:9px; color:var(--muted); }
+  .tile .s b.ok { color:var(--ok); } .tile .s b.bad { color:var(--warn); }
+
+  /* cards and headings */
+  .card { position:relative; border:1px solid var(--line); border-radius:12px; padding:13px 15px; margin-bottom:12px; background:#fff; }
+  h2 { font-size:14px; margin:0 0 3px; letter-spacing:-.2px; }
+  h2 .n { display:inline-block; min-width:22px; color:var(--blue); font-size:10px; font-weight:700; letter-spacing:1px; vertical-align:2px; }
+  .lead { margin:0 0 9px; color:var(--muted); }
+  .summary { font-size:12px; line-height:1.55; margin:0; }
+  .corner { position:absolute; width:10px; height:10px; border:0 solid var(--sky); }
+  .corner.a { left:-5px; top:-5px; border-left-width:2px; border-top-width:2px; }
+  .corner.b { right:-5px; top:-5px; border-right-width:2px; border-top-width:2px; }
+  .corner.c { left:-5px; bottom:-5px; border-left-width:2px; border-bottom-width:2px; }
+  .corner.d { right:-5px; bottom:-5px; border-right-width:2px; border-bottom-width:2px; }
+
+  /* 3D picture */
+  .stage3d { position:relative; height:330px; border-radius:11px; overflow:hidden;
+    background:radial-gradient(120% 90% at 50% 40%, #1F63B5 0%, #123D7A 55%, #0B2A5B 100%); }
+  .stage3d canvas { position:absolute; inset:0; width:100%; height:100%; }
+  .tag { position:absolute; font-size:9px; color:#CFE3FF; padding:2px 8px; border-radius:999px; border:1px solid rgba(190,215,255,.35); background:rgba(8,30,70,.4); }
+  .tag.tl { left:8px; top:8px; } .tag.tr { right:8px; top:8px; }
+  .caption { margin:6px 0 0; font-size:9px; color:var(--muted); }
+  .legend { display:flex; flex-wrap:wrap; gap:12px; margin-top:6px; font-size:9px; color:var(--muted); }
+  .legend i { display:inline-block; width:12px; height:8px; border-radius:2px; margin-right:4px; vertical-align:-1px; }
+
+  /* tables */
+  table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; }
+  th, td { padding:4.5px 7px; text-align:right; border-bottom:1px solid #EDF1F6; }
+  th { font-size:9px; font-weight:600; color:var(--muted); text-transform:uppercase; letter-spacing:.4px; border-bottom:1.5px solid var(--line); }
+  th:first-child, td:first-child, .l { text-align:left; }
+  tr.total td { font-weight:700; border-top:1.5px solid var(--line); border-bottom:0; }
+  tr.off td { color:#9A9890; }
+  .sw { display:inline-block; width:9px; height:9px; border-radius:2px; margin-right:6px; vertical-align:-1px; }
+  .pill { display:inline-block; padding:1px 8px; border-radius:999px; font-size:9px; font-weight:600; }
+  .pill.on { background:#E1F5EE; color:var(--ok); } .pill.off { background:#F1EFE8; color:#76746C; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .stats { display:grid; grid-template-columns:repeat(4, 1fr); gap:8px; margin-top:8px; }
+  .stat { background:#F5F8FD; border-radius:9px; padding:7px 10px; }
+  .stat b { display:block; font-size:14px; } .stat span { font-size:9px; color:var(--muted); }
+
+  /* explanations */
+  .persona { border-left:3px solid var(--sky); padding:2px 0 2px 11px; margin:9px 0 11px; }
+  .persona h3 { margin:0 0 2px; font-size:11px; }
+  .persona p { margin:4px 0; }
+  .badge { display:inline-block; margin-left:6px; padding:1px 8px; border-radius:999px; font-size:8.5px; font-weight:600; background:#E1F5EE; color:var(--ok); vertical-align:1px; }
+  .badge.warn { background:#FAECE7; color:var(--warn); }
+  table.compact th, table.compact td { padding:3px 7px; }
+  .notes { font-size:9.5px; color:var(--muted); margin:0; padding-left:15px; }
+  .notes li { margin:2px 0; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ===================== page 1: overview ===================== -->
+  <section class="hero">
+    <div class="brand"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 2.5C9 7 6 10.2 6 14a6 6 0 0 0 12 0c0-3.8-3-7-6-11.5z"/></svg><span>r<b>AI</b>nism</span></div>
+    <div class="meta">Run #{{ run.id }} · best of {{ s.seeds }} seeds (seed {{ res.best_seed }})<br>Generated {{ generated }}</div>
+    <span class="eyebrow"><i></i>Design report · rainwater harvesting</span>
+    <h1>{{ run.site_snapshot.name }}</h1>
+    <p class="sub">The lowest-cost design the genetic algorithm found for a yearly target of {{ '{:,.0f}'.format(res.target_m3yr) }} m³ of rainwater, with the year replayed day by day.</p>
+  </section>
+  <div class="labelbar">All results: {{ res.label }}. Rainfall: {{ res.rainfall }}. The best design found is not proven optimal.</div>
+
+  <div class="tiles">
+    <div class="tile"><span class="k">Cheapest design found</span><span class="v">RM{{ '{:,.0f}'.format(cb.total) }}</span>
+      <span class="s">{% if cb.total <= e.budget_rm %}<b class="ok">within</b>{% else %}<b class="bad">OVER</b>{% endif %} budget RM{{ '{:,.0f}'.format(e.budget_rm) }}; illustrative</span></div>
+    <div class="tile"><span class="k">Rainwater supplied</span><span class="v">{{ '{:,.0f}'.format(e.supply_m3yr) }}</span>
+      <span class="s">m³/yr · target {{ '{:,.0f}'.format(res.target_m3yr) }} {% if e.supply_m3yr >= res.target_m3yr %}<b class="ok">met</b>{% else %}<b class="bad">NOT met</b>{% endif %}</span></div>
+    <div class="tile"><span class="k">Reliability</span><span class="v">{{ (e.reliability * 100)|round|int }}%</span><span class="s">share of annual demand supplied</span></div>
+    <div class="tile"><span class="k">Overflow</span><span class="v">{{ (e.overflow_share * 100)|round|int }}%</span><span class="s">{{ '{:,.0f}'.format(e.overflow_m3yr) }} m³/yr spilled</span></div>
+  </div>
+
+  <div class="card keep"><span class="corner a"></span><span class="corner b"></span><span class="corner c"></span><span class="corner d"></span>
+    <h2><span class="n">01</span>At a glance</h2>
+    <p class="summary">{{ summary }}</p>
+  </div>
+
+  <div class="card keep">
+    <h2><span class="n">02</span>The design</h2>
+    <p class="lead">Roofs are tinted in the colour of the tank they feed; grey roofs are not connected; a dashed ring is a candidate tank site with no tank built. Tank labels show the average fill over the year.</p>
+    <div class="stage3d"><canvas id="rep3d"></canvas>
+      <span class="tag tl">{{ vis.roofs|selectattr('connected')|list|length }} of {{ vis.roofs|length }} roofs connected · {{ vis.tanks|selectattr('built')|list|length }} of {{ vis.tanks|length }} tanks built</span>
+      <span class="tag tr">Schematic, not to scale</span></div>
+    <div class="legend">{% for t in tanks if t.built %}<span><i style="background:{{ t.color }}"></i>{{ t.id }} · {{ '{:,.0f}'.format(t.volume) }} m³</span>{% endfor %}<span><i style="background:#C4CCD9"></i>not connected</span></div>
+    <p class="caption">{{ vis.note }} Plan positions are sketched from the roof-to-tank pipe distance table.</p>
+  </div>
+
+  <!-- ===================== page 2: design details + cost ===================== -->
+  <section class="break"></section>
+  <div class="card keep">
+    <h2><span class="n">03</span>Roof connections</h2>
+    <p class="lead">Which roofs collect water, and the pipe from each to its tank.</p>
+    <table>
+      <tr><th>Roof</th><th>Roof area (m²)</th><th class="l">In this design</th><th>Tank site</th><th>Pipe (m)</th></tr>
+      {% for r in vis.roofs %}<tr class="{{ '' if r.connected else 'off' }}"><td>{{ r.id }}</td><td>{{ '{:,.0f}'.format(r.area) }}</td>
+        <td class="l">{% if r.connected %}<span class="pill on">connected</span>{% else %}<span class="pill off">not connected</span>{% endif %}</td>
+        <td>{{ vis.tanks[r.tank].id if r.connected else '–' }}</td><td>{{ '{:,.0f}'.format(r.dist_m) if r.connected else '–' }}</td></tr>{% endfor %}
+    </table>
+  </div>
+
+  <div class="card keep">
+    <h2><span class="n">04</span>Tanks</h2>
+    <p class="lead">Size, catchment and what each tank did over the year (engine water balance).</p>
+    <table>
+      <tr><th>Tank site</th><th>Volume (m³)</th><th>Roof area (m²)</th><th>Supply (m³/yr)</th><th>Overflow (m³/yr)</th><th>Avg fill</th><th>Days full</th><th>Days empty</th></tr>
+      {% for t in tanks %}{% set et = e.tanks[loop.index0] %}<tr class="{{ '' if t.built else 'off' }}">
+        <td><span class="sw" style="background:{{ t.color if t.built else '#D3D1C7' }}"></span>{{ t.id }}</td>
+        <td>{{ '{:,.0f}'.format(t.volume) if t.built else 'not built' }}</td><td>{{ '{:,.0f}'.format(t.area) }}</td>
+        <td>{{ '{:,.0f}'.format(et.supply_m3yr) }}</td><td>{{ '{:,.0f}'.format(et.overflow_m3yr) }}</td>
+        <td>{{ ((t.mean_fill * 100)|round|int ~ '%') if t.built else '–' }}</td><td>{{ t.full_days if t.built else '–' }}</td><td>{{ t.empty_days if t.built else '–' }}</td></tr>{% endfor %}
+    </table>
+  </div>
+
+  <div class="card keep">
+    <h2><span class="n">05</span>Cost</h2>
+    <p class="lead">Prices are illustrative: RM{{ '{:,.0f}'.format(run.site_snapshot.params.prices.price_per_m3) }}/m³ of tank, RM{{ '{:,.0f}'.format(run.site_snapshot.params.prices.c_pipe) }}/m of pipe, RM{{ '{:,.0f}'.format(run.site_snapshot.params.prices.c_conn) }} per roof connection.</p>
+    {{ charts.cost }}
+    <table style="margin-top:6px">
+      <tr><th>Cost item</th><th>Quantity</th><th>RM</th><th>Share</th></tr>
+      <tr><td><span class="sw" style="background:#2F6BE0"></span>Tanks</td><td>{{ '{:,.0f}'.format(cb.tank_volume_m3) }} m³</td><td>{{ '{:,.0f}'.format(cb.tank) }}</td><td>{{ (100 * cb.tank / cb.total)|round|int if cb.total else 0 }}%</td></tr>
+      <tr><td><span class="sw" style="background:#7FB2F5"></span>Pipes</td><td>{{ '{:,.0f}'.format(cb.pipe_length_m) }} m</td><td>{{ '{:,.0f}'.format(cb.pipe) }}</td><td>{{ (100 * cb.pipe / cb.total)|round|int if cb.total else 0 }}%</td></tr>
+      <tr><td><span class="sw" style="background:#0F8A6A"></span>Connections</td><td>{{ cb.n_connected }}</td><td>{{ '{:,.0f}'.format(cb.connection) }}</td><td>{{ (100 * cb.connection / cb.total)|round|int if cb.total else 0 }}%</td></tr>
+      <tr class="total"><td>Total</td><td></td><td>{{ '{:,.0f}'.format(cb.total) }}</td><td>budget RM{{ '{:,.0f}'.format(e.budget_rm) }}</td></tr>
+    </table>
+  </div>
+
+  <!-- ===================== page 3: water through the year ===================== -->
+  <section class="break"></section>
+  <div class="card keep">
+    <h2><span class="n">06</span>Water through the year</h2>
+    <p class="lead">Daily water balance of the design (yield after spillage); the first {{ vis.first_flush_mm|round(1) }} mm of each day's rain is lost to first flush and losses.</p>
+    <div class="stats">
+      <div class="stat"><b>{{ '{:,.0f}'.format(year_rain) }} mm</b><span>rain in the year</span></div>
+      <div class="stat"><b>{{ wet_days }}</b><span>days above {{ vis.first_flush_mm|round(1) }} mm</span></div>
+      <div class="stat"><b>{{ '{:,.1f}'.format(vis.demand_m3d) }} m³</b><span>demand per day</span></div>
+      <div class="stat"><b>{{ '{:,.0f}'.format(months|sum(attribute='inflow')) }} m³</b><span>reached the tanks</span></div>
+    </div>
+    <div class="grid2" style="margin-top:8px">
+      <div><h3 style="font-size:11px;margin:0 0 4px">Monthly rainfall</h3>{{ charts.rain }}</div>
+      <div><h3 style="font-size:11px;margin:0 0 4px">Rainwater used against demand</h3>{{ charts.supply }}
+        <div class="legend"><span><i style="background:#0F8A6A"></i>rainwater used</span><span><i style="background:#E6EEF9;border:1px solid #C9D6EA"></i>demand</span></div></div>
+    </div>
+  </div>
+
+  <div class="card keep">
+    <h3 style="font-size:11px;margin:0 0 4px">Daily rainfall and how full each tank was</h3>
+    {{ charts.storage }}
+    <div class="legend">{% for t in tanks if t.built %}<span><i style="background:{{ t.color }};height:3px"></i>{{ t.id }} ({{ '{:,.0f}'.format(t.volume) }} m³): % full at the end of each day</span>{% endfor %}
+      <span><i style="background:#4A90D9;width:5px"></i>daily rain (pale: at most {{ vis.first_flush_mm|round(1) }} mm, all lost)</span></div>
+  </div>
+
+  <div class="card keep">
+    <h2 style="font-size:12px">By month</h2>
+    <table class="compact">
+      <tr><th>Month</th><th>Rain (mm)</th><th>Into tanks (m³)</th><th>Used (m³)</th><th>Demand (m³)</th><th>Covered</th><th>Overflow (m³)</th></tr>
+      {% for m in months %}<tr><td>{{ m.label }} {{ m.key[:4] }}</td><td>{{ '{:,.0f}'.format(m.rain) }}</td><td>{{ '{:,.0f}'.format(m.inflow) }}</td><td>{{ '{:,.0f}'.format(m.supply) }}</td>
+        <td>{{ '{:,.0f}'.format(m.demand) }}</td><td>{{ (100 * m.supply / m.demand)|round|int if m.demand else 0 }}%</td><td>{{ '{:,.0f}'.format(m.overflow) }}</td></tr>{% endfor %}
+      <tr class="total"><td>Year</td><td>{{ '{:,.0f}'.format(months|sum(attribute='rain')) }}</td><td>{{ '{:,.0f}'.format(months|sum(attribute='inflow')) }}</td><td>{{ '{:,.0f}'.format(months|sum(attribute='supply')) }}</td>
+        <td>{{ '{:,.0f}'.format(months|sum(attribute='demand')) }}</td><td></td><td>{{ '{:,.0f}'.format(months|sum(attribute='overflow')) }}</td></tr>
+    </table>
+    {% if vis.rain|length != 365 %}<p class="caption">Year totals cover all {{ vis.rain|length }} days of the rainfall record; the yearly figures elsewhere in this report are per 365 days (× 365/{{ vis.rain|length }}), as the GA used them.</p>{% endif %}
+  </div>
+
+  <!-- ===================== page 4: GA run + explanations ===================== -->
+  <section class="break"></section>
+  <div class="card keep">
+    <h2><span class="n">07</span>How the design was found</h2>
+    <p class="lead">Single-objective genetic algorithm: lowest cost subject to supply ≥ target and cost ≤ budget (feasibility first).</p>
+    <div class="grid2">
+      <table>
+        <tr><th>Setting</th><th>Value</th></tr>
+        <tr><td>Selection</td><td>{{ labels[s.ga.selection] }}</td></tr>
+        <tr><td>Crossover</td><td>{{ labels[s.ga.crossover] }} (PC {{ s.ga.p_crossover }})</td></tr>
+        <tr><td>Mutation</td><td>{{ labels[s.ga.mutation] }} (PM {{ s.ga.p_mutation }})</td></tr>
+        <tr><td>Population × generations</td><td>{{ s.ga.pop_size }} × {{ s.ga.generations }}</td></tr>
+        <tr><td>Seeds</td><td>{{ s.seeds }}</td></tr>
+        <tr><td>Target</td><td>{{ '{:,.0f}'.format(s.target_m3yr) }} m³/yr</td></tr>
+      </table>
+      <div>
+        {% if res.spread %}<div class="stats" style="grid-template-columns:repeat(3,1fr);margin-top:0">
+          <div class="stat"><b>RM{{ '{:,.0f}'.format(res.spread.best) }}</b><span>best</span></div>
+          <div class="stat"><b>RM{{ '{:,.0f}'.format(res.spread.median) }}</b><span>median</span></div>
+          <div class="stat"><b>RM{{ '{:,.0f}'.format(res.spread.worst) }}</b><span>worst</span></div></div>
+        <p class="caption">{{ res.feasible }} of {{ s.seeds }} seeds feasible. Compare the spread: the GA finds a good design, not a proven optimum.</p>
+        {% else %}<p class="caption">No seed met the target within the budget; the design shown is the least-violating one.</p>{% endif %}
+      </div>
+    </div>
+    <table style="margin-top:10px">
+      <tr><th>Seed</th><th class="l">Feasible</th><th>Cost (RM)</th><th>Supply (m³/yr)</th><th>Best found at generation</th><th>Evaluations</th></tr>
+      {% for r in res.runs %}<tr><td>{{ r.seed }}{% if r.seed == res.best_seed %} ★{% endif %}</td><td class="l">{{ 'yes' if r.feasible else 'no' }}</td>
+        <td>{{ '{:,.0f}'.format(r.cost) if r.feasible else '–' }}</td><td>{{ '{:,.0f}'.format(r.supply) }}</td><td>{{ r.optimal_generation }}</td><td>{{ '{:,}'.format(r.evaluations) }}</td></tr>{% endfor %}
+    </table>
+  </div>
+
+  {% if expl %}
+  {% for m, model_id, texts in expl %}
+  <div class="card">
+    <h2><span class="n">{{ '%02d'|format(8 + loop.index0) }}</span>Explanation by {{ model_id }}</h2>
+    <p class="lead">Generative AI rewrote the GA's fact sheet for three readers. Every number is checked against this run's output before it is shown; a text that fails twice is replaced by a template.</p>
+    {% for p, pname in personas if p in texts %}{% set t = texts[p] %}
+    <div class="persona keep"><h3>{{ pname }}
+      {% if t.fallback %}<span class="badge warn">template text</span>{% else %}<span class="badge">✓ {{ t.numbers }} numbers verified</span>{% endif %}</h3>
+      {% for para in t.text.split('\n\n') %}<p>{{ para }}</p>{% endfor %}</div>
+    {% endfor %}
+  </div>
+  {% endfor %}
+  {% endif %}
+
+  <div class="card keep">
+    <h2 style="font-size:12px">Assumptions and limits</h2>
+    <ul class="notes">
+      <li>Site layout is assumed (not surveyed); the 3D picture is a schematic sketched from the pipe distance table.</li>
+      <li>Prices are illustrative. Rainfall: {{ res.rainfall }}; one year only.</li>
+      <li>Water balance: daily yield after spillage (Fewkes &amp; Butler, 2000); demand split across built tanks by connected roof area.</li>
+      <li>Reliability is volumetric for the whole site: rainwater supplied ÷ demand over the year.</li>
+      <li>The design is the best found over {{ s.seeds }} seeds, not a proven optimum.</li>
+    </ul>
+  </div>
+</div>
+
+<script>{{ scene_js }}</script>
+<script>
+(function () {
+  const D = {{ three|tojson }}, V = D.vis, cv = document.getElementById("rep3d");
+  if (!window.RWH3D || !V.dist_table) { window.__reportReady = true; return; }
+  const L = RWH3D.layout(V.roofs.map((r) => r.area), V.dist_table);
+  const maxVol = Math.max(1, ...V.tanks.map((t) => t.volume));
+  const mix = (h, w) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)).map((v) => Math.round(v + (255 - v) * w));
+  const hex = (c) => "#" + c.map((v) => v.toString(16).padStart(2, "0")).join("");
+  const fmt = (n) => Math.round(n).toLocaleString("en-US");
+  RWH3D.scene(cv, { layout: L, zoom: 2.25, yaw: -0.5, cy: 0.54, autoSpin: false, noIntro: true,
+    draw(S) {
+      S.slab(1);
+      V.roofs.forEach((r, i) => S.building(L.roofs[i], { off: !r.connected, roof: r.connected ? mix(D.colors[r.tank % D.colors.length], 0.45) : null }));
+      V.tanks.forEach((t, j) => {
+        const tk = L.tanks[j];
+        if (!t.built) { S.tank(tk, { ghost: true }); return; }
+        S.tank(tk, { r: 3.8 + 3.2 * Math.sqrt(t.volume / maxVol), level: D.levels[j], band: D.colors[j % D.colors.length] });
+      });
+      V.roofs.forEach((r, i) => { if (r.connected) S.pipe(L.roofs[i], L.tanks[r.tank], { color: hex(mix(D.colors[r.tank % D.colors.length], 0.35)) }); });
+      S.sketch(1);
+      V.roofs.forEach((r, i) => L.roofs[i].ridgeTop && S.label(L.roofs[i].ridgeTop, r.id, { color: r.connected ? "#fff" : "#C9D3E3" }));
+      V.tanks.forEach((t, j) => L.tanks[j].top && S.label(L.tanks[j].top,
+        t.built ? `${t.id} · ${fmt(t.volume)} m³\navg ${Math.round(100 * D.levels[j])}% full` : `${t.id}\nnot built`, { color: t.built ? "#BFE3FF" : "#C9D3E3" }));
+    } });
+  requestAnimationFrame(() => { window.__reportReady = true; });
+})();
+</script>
+<script>
+/* ?print=1 (hosted site, no server-side PDF): open the browser's print dialog once the 3D picture is drawn */
+if (new URLSearchParams(location.search).get("print") === "1") {
+  const t0 = Date.now();
+  (function wait() { if (window.__reportReady || Date.now() - t0 > 8000) setTimeout(() => window.print(), 300); else setTimeout(wait, 100); })();
+}
+</script>
+</body>
+</html>

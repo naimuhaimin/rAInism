@@ -1,0 +1,58 @@
+word_budget: 200
+temperature: 0.2
+max_output_tokens: 600
+repeats: 5
+seconds_between_calls: 4
+rate_limit_backoff_seconds:
+- 10
+- 30
+- 60
+validator_retries: 1
+models:
+  M1:
+    provider: gemini
+    id: gemini-3.5-flash-lite
+    api_key_env: GEMINI_API_KEY
+    thinking_budget: 128
+    tier: free
+  M2:
+    provider: groq
+    id: openai/gpt-oss-120b
+    reasoning_effort: low
+    api_key_env: GROQ_API_KEY
+    base_url: https://api.groq.com/openai/v1
+    tier: free
+  M3:
+    provider: groq
+    id: openai/gpt-oss-20b
+    reasoning_effort: low
+    api_key_env: GROQ_API_KEY
+    base_url: https://api.groq.com/openai/v1
+    tier: free
+personas:
+- ENG
+- MGR
+- LAY
+strategies:
+- zs
+- ex1
+fact_sheets:
+  main:
+  - FS-A
+  - FS-B
+  - FS-C
+  bad_news:
+  - FS-X1
+  - FS-X2
+random_seed: 2026
+experiment:
+  exp: G0
+  sheets:
+  - FS-A
+  strategies:
+  - zs
+  models:
+  - M1
+  repeats: 1
+  strategies_resolved:
+  - zs

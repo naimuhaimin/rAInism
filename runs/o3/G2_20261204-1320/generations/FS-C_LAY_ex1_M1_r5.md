@@ -1,0 +1,1 @@
+Yes, this design meets the supply target. It provides an annual supply of 2,324 m³/yr against a target of 2,286 m³/yr. The recommended design builds tank sites T1 and T2, connecting roof R1 to tank T1 and roof R3 to tank T2, while tank site T3 is not built. The financial figures in RM are illustrative. One limitation is that the design relies on one year of rainfall only (2024).

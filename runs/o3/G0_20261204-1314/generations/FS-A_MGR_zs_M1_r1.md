@@ -1,0 +1,1 @@
+Is it worth the money? The total cost is RM30,250, which includes RM2

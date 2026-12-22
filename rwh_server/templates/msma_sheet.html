@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MSMA reference sheet · rAInism</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5C9 7 6 10.2 6 14a6 6 0 0 0 12 0c0-3.8-3-7-6-11.5z' fill='%234FA3FF'/%3E%3C/svg%3E">
+<style>
+  @page { size:A4; }
+  :root { --ink:#26215C; --muted:#5F5E5A; --line:#DCE3EE; --blue:#2F6BE0; --ok:#0F6E56; --warn:#993C1D; }
+  * { box-sizing:border-box; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  html, body { margin:0; }
+  body { font:10.5px/1.5 "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; color:var(--ink); background:#fff; }
+  .page { padding:0 14mm; max-width:210mm; margin:0 auto; }
+  .hero { position:relative; color:#fff; border-radius:14px; padding:18px 24px 20px; overflow:hidden;
+    background:radial-gradient(120% 120% at 80% 0%, #1F63B5 0%, #123D7A 50%, #0B2A5B 100%); }
+  .hero::before { content:""; position:absolute; inset:0; background:radial-gradient(rgba(190,215,255,.25) 1px, transparent 1.3px) 0 0 / 14px 14px;
+    -webkit-mask-image:linear-gradient(90deg, #000, transparent 30%, transparent 70%, #000); }
+  .hero > * { position:relative; }
+  .brand { display:flex; align-items:center; gap:7px; font-weight:700; font-size:14px; }
+  .brand b { color:#8EC5FF; font-weight:800; } .brand svg path { fill:#4FA3FF; stroke:#CFE6FF; stroke-width:1.2; }
+  .meta { position:absolute; right:24px; top:18px; text-align:right; font-size:9.5px; color:#CFE3FF; }
+  .eyebrow { display:inline-flex; align-items:center; gap:7px; margin:14px 0 6px; padding:3px 10px; border-radius:999px;
+    border:1px solid rgba(190,215,255,.4); background:rgba(8,30,70,.35); color:#CFE3FF; font-size:9.5px; }
+  .eyebrow i { width:6px; height:6px; border-radius:50%; background:#4FA3FF; }
+  h1 { margin:0; font-size:25px; line-height:1.1; font-weight:800; letter-spacing:-.4px; }
+  .sub { margin:6px 0 0; color:#D6E5FA; font-size:11px; max-width:150mm; }
+  h2 { font-size:13px; margin:16px 0 7px; display:flex; align-items:center; gap:8px; }
+  h2::before { content:""; width:4px; height:14px; border-radius:2px; background:linear-gradient(#4FA3FF, #2F6BE0); }
+  table { width:100%; border-collapse:collapse; font-size:10px; }
+  th { text-align:left; font-size:8.5px; text-transform:uppercase; letter-spacing:.4px; color:var(--muted); font-weight:600;
+    border-bottom:1.5px solid var(--line); padding:5px 6px; }
+  td { border-bottom:1px solid #EDF0F5; padding:6px; vertical-align:top; }
+  td.v { white-space:nowrap; font-weight:700; color:var(--blue); }
+  .src { display:inline-block; padding:1px 7px; border-radius:999px; font-size:8.5px; font-weight:600; background:#EEF3FB; color:var(--blue); white-space:nowrap; }
+  .src.ours { background:#FAECE7; color:var(--warn); }
+  .calc { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .box { border:1px solid var(--line); border-radius:12px; padding:10px 14px; break-inside:avoid; background:#FBFCFE; }
+  .box h3 { margin:0 0 6px; font-size:11px; }
+  .eq { font-family:Consolas, "Cascadia Mono", monospace; font-size:10px; line-height:1.75; }
+  .eq b { color:var(--blue); }
+  .total { margin-top:4px; padding-top:5px; border-top:1px dashed var(--line); font-weight:700; }
+  .note { color:var(--muted); font-size:9.5px; margin:6px 0 0; }
+  .get { display:flex; gap:14px; align-items:center; border-radius:12px; padding:12px 16px; margin-top:14px; break-inside:avoid;
+    background:linear-gradient(160deg, #EEF4FD, #fff); border:1px solid #C9D9F2; }
+  .get .ic { flex:none; width:34px; height:34px; border-radius:10px; display:grid; place-items:center; color:#fff; font-size:16px;
+    background:linear-gradient(180deg, #4F8FFF, #2F6BE0); }
+  .get a { color:var(--blue); word-break:break-all; }
+  .bar { position:sticky; top:0; z-index:5; display:flex; justify-content:center; gap:8px; padding:10px; margin-bottom:14px;
+    background:#0B2A5B; }
+  .bar a { padding:7px 16px; border-radius:999px; font:600 12.5px system-ui, sans-serif; text-decoration:none; color:#EAF2FF; border:1px solid rgba(207,224,255,.5); }
+  .bar a.primary { background:linear-gradient(180deg, #4F8FFF, #2F6BE0); border-color:#2F6BE0; color:#fff; }
+  @media print { .bar { display:none; } .page { max-width:none; } }
+  @media screen { body { background:#E9EEF6; } .page { background:#fff; padding:14mm; margin:0 auto 30px; box-shadow:0 10px 40px rgba(20,40,80,.15); border-radius:6px; } }
+</style>
+</head>
+<body>
+<nav class="bar" aria-label="Sheet actions"><a href="/about">← Back</a><a class="primary" href="/reference/msma.pdf" {{ pdf_attr }}>⤓ Download PDF</a><a href="{{ f.page }}" target="_blank" rel="noopener">Official MSMA page (DID)</a></nav>
+<div class="page">
+  <header class="hero">
+    <div class="brand"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 2.5C9 7 6 10.2 6 14a6 6 0 0 0 12 0c0-3.8-3-7-6-11.5z"/></svg><span>r<b>AI</b>nism</span></div>
+    <div class="meta">Reference sheet{% if build %}<br>build {{ build }}{% endif %}</div>
+    <span class="eyebrow"><i></i>MSMA 2nd edition (DID, 2012)</span>
+    <h1>What the system takes from MSMA</h1>
+    <p class="sub">The Urban Stormwater Management Manual for Malaysia values that rAInism uses to size rainwater harvesting, how they enter the calculation, and where to read the full manual. This is a summary, not a copy of the manual.</p>
+  </header>
+
+  <h2>Values used</h2>
+  <table>
+    <thead><tr><th style="width:34%">Item</th><th>Value</th><th>Source</th><th>How the system uses it</th></tr></thead>
+    <tbody>
+      <tr><td>Toilet flushing: water per flush</td><td class="v">{{ f.d.litres_per_flush }} L</td><td><span class="src">MSMA Table 6.1 / Ex. 6.B2</span></td><td>Daily toilet demand</td></tr>
+      <tr><td>Flushes per worker per day</td><td class="v">{{ f.d.flushes_per_worker_day }}</td><td><span class="src">MSMA Table 6.1 / Ex. 6.B2</span></td><td>Daily toilet demand</td></tr>
+      <tr><td>Garden watering rate</td><td class="v">{{ f.d.garden_litres_per_minute }} L/min</td><td><span class="src">MSMA Table 6.1 / Ex. 6.B2</span></td><td>Daily garden demand</td></tr>
+      <tr><td>Garden watering time per day</td><td class="v">{{ f.d.garden_minutes_per_day }} min</td><td><span class="src">MSMA Table 6.1 / Ex. 6.B2</span></td><td>Daily garden demand</td></tr>
+      <tr><td>First flush + losses, taken off each day's rain</td><td class="v">{{ f.ff }} mm</td><td><span class="src">MSMA 6.4.2</span></td><td>0.5 mm first flush + 0.5 mm losses; the rest runs into the tank</td></tr>
+      <tr><td>Number of workers</td><td class="v">{{ '{:,}'.format(f.d.workers) }}</td><td><span class="src ours">assumed</span></td><td>Size of the case-study factory (not from MSMA)</td></tr>
+      <tr><td>Runoff coefficient</td><td class="v">{{ f.runoff }}</td><td><span class="src ours">project choice</span></td><td>All rain left after the first flush reaches the tank</td></tr>
+      <tr><td>Water balance rule</td><td class="v">YAS</td><td><span class="src ours">project choice</span></td><td>Yield after spillage (Fewkes &amp; Butler, 2000): more conservative than MSMA's yield before spillage</td></tr>
+    </tbody>
+  </table>
+
+  <h2>How the numbers are worked out</h2>
+  <div class="calc">
+    <div class="box"><h3>Daily demand (MSMA industrial example)</h3>
+      <div class="eq">Toilets = {{ '{:,}'.format(f.d.workers) }} × {{ f.d.flushes_per_worker_day }} × {{ f.d.litres_per_flush }} L = <b>{{ '{:,.1f}'.format(f.toilet) }} m³/day</b><br>
+        Garden&nbsp; = {{ f.d.garden_minutes_per_day }} min × {{ f.d.garden_litres_per_minute }} L/min = <b>{{ '{:,.1f}'.format(f.garden) }} m³/day</b>
+        <div class="total">Demand = <b>{{ '{:,.1f}'.format(f.total) }} m³/day</b> = {{ '{:,.1f}'.format(f.year) }} m³/yr</div></div>
+      <p class="note">Split across the built tanks in proportion to the roof area connected to each one (a stated assumption).</p></div>
+    <div class="box"><h3>Rain into a tank on one day</h3>
+      <div class="eq">Inflow = roof area × runoff × max(0, rain − {{ f.ff }} mm)<br>
+        e.g. roof {{ f.ex.roof }} ({{ '{:,.0f}'.format(f.ex.area) }} m²) on {{ f.ex.date }} ({{ '{:,.1f}'.format(f.ex.mm) }} mm):
+        <div class="total">{{ '{:,.0f}'.format(f.ex.area) }} × {{ f.runoff }} × ({{ '{:,.1f}'.format(f.ex.mm) }} − {{ f.ff }}) / 1000 = <b>{{ '{:,.1f}'.format(f.ex.q) }} m³</b></div></div>
+      <p class="note">The example is the largest case-study roof on the wettest day of the real JPS 2024 series. In 2024, {{ f.lost_days }} of {{ f.n_days }} days had rain that was all lost to the first flush, and the first flush took {{ '{:,.0f}'.format(f.rain_lost) }} of {{ '{:,.0f}'.format(f.rain_total) }} mm.</p></div>
+  </div>
+
+  <div class="get">
+    <div class="ic" aria-hidden="true">⤓</div>
+    <div><b>Read the full manual from DID.</b> MSMA 2nd edition, Department of Irrigation and Drainage Malaysia (2012), ISBN {{ f.isbn }}, free from DID's portal:<br>
+      <a href="{{ f.page }}">{{ f.page }}</a><br>PDF (about 29 MB): <a href="{{ f.pdf }}">{{ f.pdf }}</a></div>
+  </div>
+  <p class="note">Values are the case-study defaults in configs/case_study.yaml, as used by every run; a site can change them. Table and section numbers are as recorded in the project's design decisions; check them against the manual. Rainfall: JPS Malaysia, Sg. Klang di Taman Sri Muda (3015084), 2024. Site layout assumed; prices illustrative.</p>
+</div>
+<script>window.__reportReady = true;</script>
+<script>if (new URLSearchParams(location.search).get("print") === "1") window.addEventListener("load", () => setTimeout(() => window.print(), 300));</script>
+</body>
+</html>

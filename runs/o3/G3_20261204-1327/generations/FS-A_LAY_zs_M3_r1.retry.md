@@ -1,0 +1,5 @@
+The proposed rainwater harvesting design meets the supply target. The total annual supply is 3,769 m³/yr, which is above the target of 3,750 m³/yr. The design uses two tanks: T2, which receives runoff from roofs R3 and R6 and holds 35 m³, and T3, which receives runoff from roof R8 and holds 25 m³. The pipes connecting these roofs to their tanks total 35 m. The project cost is RM30,250, well within the RM150,000 budget, and the figures are illustrative.
+
+The design meets the target because the combined supply from T2 (2,407 m³/yr) and T3 (1,362 m³/yr) equals 3,769 m³/yr. The reliability of the system is 72 % of the annual demand, which is 5,220 m³/yr. The system also generates 6,375 m³/yr of overflow, which is 63 % of the total runoff.
+
+A risk or limitation is that the design is based on one year of rainfall data from 2024. Future rainfall patterns could differ, affecting the supply. The design also leaves five roofs (R1, R2, R4, R5, R7) unconnected, which limits the overall catchment area.

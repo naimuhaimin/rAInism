@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block title %}Create account{% endblock %}
+{% block content %}
+<div class="card auth">
+  <h1>Create an account</h1>
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="row"><label for="username">Username<small>3-32 letters, digits, '.', '_' or '-'</small></label><input id="username" name="username" value="{{ username or '' }}" autocomplete="username" required></div>
+    <div class="row"><label for="password">Password<small>at least 10 characters</small></label><input id="password" name="password" type="password" autocomplete="new-password" required></div>
+    <div class="row"><label for="password2">Repeat password</label><input id="password2" name="password2" type="password" autocomplete="new-password" required></div>
+    <div class="btnrow"><button class="primary" type="submit">Create account</button></div>
+  </form>
+  <p class="muted">You start with a copy of the case-study site (assumed layout). Already registered? <a href="{{ url_for('auth.login') }}">Sign in</a>.</p>
+</div>
+{% endblock %}

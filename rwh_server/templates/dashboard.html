@@ -1,0 +1,134 @@
+{% extends "base.html" %}{% block title %}Dashboard{% endblock %}
+{% block body_class %}dash{% endblock %}
+{% block content %}
+{% set first_site = sites[0] if sites else None %}
+<section class="dash-hero">
+  <div>
+    <p class="eyebrow"><span class="dot"></span>Dashboard</p>
+    <h1 class="dash-title">{{ greeting }}, {{ g.user.username }}</h1>
+    <p class="dash-sub">{% if stats.active %}{{ stats.active }} run{{ 's' if stats.active > 1 }} in progress. You'll get a notification when {{ 'they finish' if stats.active > 1 else 'it finishes' }}.
+      {% elif runs %}Your last run, #{{ runs[0].id }}, {{ 'finished' if runs[0].status == 'done' else runs[0].status }} {{ runs[0].ago }}.
+      {% else %}Start with a run on the case-study site: the GA finds the cheapest design that meets your yearly water target.{% endif %}</p>
+  </div>
+  <div class="dash-actions">
+    {% if first_site %}<a class="btn primary big" href="{{ url_for('pages.run_new', site=first_site.id) }}">＋ New run</a>
+    <a class="btn ghost big" href="{{ url_for('pages.designer', site=first_site.id) }}">Open designer</a>{% endif %}
+    <a class="btn ghost big" href="{{ url_for('pages.site_new') }}">Add a site</a>
+  </div>
+</section>
+
+<div class="tiles dash-tiles">
+  <div class="tile"><span class="k">Sites</span><span class="v">{{ stats.sites }}</span>{% set nr = sites|sum(attribute='n_runs') %}<span class="s">{{ nr }} run{{ 's' if nr != 1 }} across {{ 'them' if sites|length > 1 else 'it' }}</span></div>
+  <div class="tile"><span class="k">Runs finished</span><span class="v">{{ stats.done }}<small>/{{ stats.runs }}</small></span>
+    <span class="s">{% if stats.active %}<span class="live-dot"></span>{{ stats.active }} in progress{% else %}none in progress{% endif %}</span></div>
+  <div class="tile"><span class="k">Cheapest feasible design</span>
+    {% if stats.cheapest %}<span class="v">RM{{ '{:,.0f}'.format(stats.cheapest.best.cost) }}</span>
+    <span class="s"><a href="{{ url_for('pages.run_view', run_id=stats.cheapest.id) }}">run #{{ stats.cheapest.id }}</a> · target {{ '{:,.0f}'.format(stats.cheapest.settings.target_m3yr) }} m³/yr · illustrative</span>
+    {% else %}<span class="v">–</span><span class="s">no feasible run yet</span>{% endif %}</div>
+  <div class="tile"><span class="k">Generative AI</span><span class="v">{{ stats.explanations }}</span><span class="s">explanations · {{ stats.questions }} assistant question{{ 's' if stats.questions != 1 }}</span></div>
+</div>
+
+<div class="dash-grid">
+  <div class="dash-main">
+    <section class="card">
+      <div class="card-head"><h2>Your sites</h2><a class="btn small" href="{{ url_for('pages.site_new') }}">＋ Add a site</a></div>
+      {% if sites %}
+      <div class="site-cards">
+        {% for s in sites %}
+        <article class="site-card">
+          <div class="mini3d"><canvas data-site="{{ s.model }}" aria-label="3D sketch of {{ s.name }}" role="img"></canvas>
+            <span class="mini-tag">{{ s.roofs.area|length }} roofs · {{ s.roofs.dist[0]|length }} tank sites</span></div>
+          <div class="site-body">
+            <h3>{{ s.name }}</h3>
+            <dl class="site-facts">
+              <div><dt>Roof area</dt><dd>{{ '{:,.0f}'.format(s.total_area) }} m²</dd></div>
+              <div><dt>Budget</dt><dd>RM{{ '{:,.0f}'.format(s.params.budget_rm) }}</dd></div>
+              <div><dt>Runs</dt><dd>{{ s.n_runs }}</dd></div>
+            </dl>
+            <div class="btnrow"><a class="btn primary" href="{{ url_for('pages.run_new', site=s.id) }}">New run</a>
+              <a class="btn" href="{{ url_for('pages.designer', site=s.id) }}">Designer</a>
+              <a class="btn" href="{{ url_for('pages.site_edit', site_id=s.id) }}">Edit</a></div>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="empty"><div class="empty-ic">🏭</div><h3>No sites yet</h3><p>Add a site with its roof areas and the pipe distances to each candidate tank site.</p>
+        <a class="btn primary" href="{{ url_for('pages.site_new') }}">Add a site</a></div>
+      {% endif %}
+    </section>
+
+    <section class="card" id="runs">
+      <div class="card-head"><h2>Runs</h2>
+        <div class="chips" role="group" aria-label="Filter runs">
+          <button type="button" class="chip" data-f="all" aria-pressed="true">All <span>{{ runs|length }}</span></button>
+          <button type="button" class="chip" data-f="done" aria-pressed="false">Done <span id="doneCount">{{ stats.done }}</span></button>
+          <button type="button" class="chip" data-f="active" aria-pressed="false">In progress <span id="activeCount">{{ stats.active }}</span></button>
+          <button type="button" class="chip" data-f="other" aria-pressed="false">Failed / cancelled</button>
+        </div></div>
+      {% if runs %}
+      <div class="table-wrap">
+      <table class="runs-table">
+        <thead><tr><th class="l">Run</th><th class="l">Site</th><th>Target (m³/yr)</th><th class="l">Status</th><th>Best cost</th><th>Supply (m³/yr)</th><th>Reliability</th><th>Overflow</th><th class="l"></th></tr></thead>
+        <tbody>
+        {% for r in runs %}
+        <tr data-id="{{ r.id }}" data-status="{{ r.status }}">
+          <td class="l"><a class="run-id" href="{{ url_for('pages.run_view', run_id=r.id) }}">#{{ r.id }}</a><small class="muted">{{ r.ago }}</small></td>
+          <td class="l trunc">{{ names.get(r.site_id, '?') }}</td>
+          <td>{{ '{:,.0f}'.format(r.settings.target_m3yr) }}</td>
+          <td class="l st">{% if r.status in ('queued', 'running') %}<span class="status {{ r.status }}">{{ r.status }}</span>
+              <div class="progress mini"><div style="width:{{ (r.progress * 100)|round }}%"></div></div>
+            {% else %}<span class="status {{ r.status }}">{{ r.status }}</span>{% if r.best and not r.best.feasible %} <span class="status failed" title="No seed met the target within the budget">infeasible</span>{% endif %}{% endif %}</td>
+          {% if r.best %}
+          <td><b>RM{{ '{:,.0f}'.format(r.best.cost) }}</b></td><td>{{ '{:,.0f}'.format(r.best.supply) }}</td>
+          <td><span class="meter" style="--v:{{ r.best.reliability }}"><i></i></span>{{ (r.best.reliability * 100)|round|int }}%</td>
+          <td>{{ (r.best.overflow * 100)|round|int }}%</td>
+          <td class="l nowrap"><a class="btn small" href="{{ url_for('pages.run_view', run_id=r.id) }}">View</a>
+            <a class="btn small" href="{{ url_for('pages.run_report_pdf', run_id=r.id) }}" {{ pdf_attr }} title="Download report (PDF)">PDF</a></td>
+          {% else %}<td>–</td><td>–</td><td>–</td><td>–</td><td class="l"><a class="btn small" href="{{ url_for('pages.run_view', run_id=r.id) }}">Open</a></td>{% endif %}
+        </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+      </div>
+      <p class="empty-filter muted" hidden>No runs match this filter.</p>
+      {% else %}
+      <div class="empty"><div class="empty-ic">🌧️</div><h3>No runs yet</h3><p>A run tries thousands of designs against a year of real rainfall and keeps the cheapest one that meets your target.</p>
+        {% if first_site %}<a class="btn primary" href="{{ url_for('pages.run_new', site=first_site.id) }}">Start your first run</a>{% endif %}</div>
+      {% endif %}
+    </section>
+  </div>
+
+  <aside class="dash-side">
+    <section class="card rain-card">
+      <div class="card-head"><h2>Rainfall 2024</h2><span class="pill-tag">real JPS data</span></div>
+      <p class="muted small">Sg. Klang di Taman Sri Muda (3015084): the year every run replays.</p>
+      <div class="rain-big"><b>{{ '{:,.0f}'.format(rain.total) }}</b> mm <span class="muted">· {{ rain.wet_days }} days over 1 mm</span></div>
+      <div class="rain-bars" role="img" aria-label="Monthly rainfall in 2024">
+        {% for m in rain.months %}<div class="rb{% if m is sameas rain.wettest %} top{% endif %}" title="{{ m.name }} 2024: {{ '{:,.0f}'.format(m.mm) }} mm, {{ m.wet }} wet days"><i style="height:{{ (m.h * 100)|round(1) }}%"></i><span>{{ m.label }}</span></div>{% endfor %}
+      </div>
+      <p class="muted small rain-msma">Demand and first flush follow MSMA (DID, 2012). <a href="{{ url_for('pages.msma_sheet_pdf') }}" {{ pdf_attr }}>⤓ MSMA reference sheet</a></p>
+      <p class="muted small">Wettest month: {{ rain.wettest.name }} ({{ '{:,.0f}'.format(rain.wettest.mm) }} mm). One year only; a drier year could supply less.</p>
+    </section>
+
+    <section class="card">
+      <div class="card-head"><h2>Recent activity</h2><a class="small" href="{{ url_for('pages.audit_log') }}">See all →</a></div>
+      {% if activity %}
+      <ul class="feed">
+        {% for a in activity %}<li class="feed-{{ a.icon }}"><span class="feed-ic" aria-hidden="true"></span><div><b>{{ a.what }}</b>{% if a.detail %}<span class="muted"> · {{ a.detail }}</span>{% endif %}<small>{{ a.ago }}</small></div></li>{% endfor %}
+      </ul>
+      {% else %}<p class="muted">Nothing yet.</p>{% endif %}
+    </section>
+
+    <section class="card tips">
+      <h2>Did you know?</h2>
+      <p id="tipText">Every number in an AI explanation or assistant answer is checked against the GA's output before you see it.</p>
+      <button type="button" class="btn small" id="tipNext">Next tip</button>
+    </section>
+  </aside>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='scene3d.js') }}"></script>
+<script src="{{ url_for('static', filename='dashboard.js') }}"></script>
+{% endblock %}

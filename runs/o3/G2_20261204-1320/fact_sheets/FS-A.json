@@ -1,0 +1,217 @@
+{
+  "id": "FS-A",
+  "meta": {
+    "run_id": "20261204-0303-jps2024",
+    "raw": "e3",
+    "git_hash": "73310b03e07b56652f7ced9e4773ed8673ca22db",
+    "seed": 100,
+    "ga_config": "selection=rank; crossover=block_uniform; mutation=random_reset; p_crossover=0.6; p_mutation=0.02; pop_size=80; generations=62",
+    "created": "2026-12-04T03:03:03"
+  },
+  "site": {
+    "n_roofs": {
+      "raw": 8,
+      "display": "8"
+    },
+    "n_tank_sites": {
+      "raw": 3,
+      "display": "3"
+    },
+    "total_roof_area_m2": {
+      "raw": 8450.0,
+      "display": "8,450 m²"
+    }
+  },
+  "design": {
+    "tanks": [
+      {
+        "site": "T2",
+        "volume_m3": {
+          "raw": 35.0,
+          "display": "35 m³"
+        },
+        "roofs": [
+          "R3",
+          "R6"
+        ],
+        "supply_m3yr": {
+          "raw": 2406.7727686703092,
+          "display": "2,407 m³/yr"
+        }
+      },
+      {
+        "site": "T3",
+        "volume_m3": {
+          "raw": 25.0,
+          "display": "25 m³"
+        },
+        "roofs": [
+          "R8"
+        ],
+        "supply_m3yr": {
+          "raw": 1361.8189890710378,
+          "display": "1,362 m³/yr"
+        }
+      }
+    ],
+    "unused_tank_sites": [
+      "T1"
+    ],
+    "pipes": [
+      {
+        "roof": "R3",
+        "tank": "T2",
+        "length_m": {
+          "raw": 10.0,
+          "display": "10 m"
+        }
+      },
+      {
+        "roof": "R6",
+        "tank": "T2",
+        "length_m": {
+          "raw": 15.0,
+          "display": "15 m"
+        }
+      },
+      {
+        "roof": "R8",
+        "tank": "T3",
+        "length_m": {
+          "raw": 10.0,
+          "display": "10 m"
+        }
+      }
+    ],
+    "unconnected_roofs": [
+      "R1",
+      "R2",
+      "R4",
+      "R5",
+      "R7"
+    ],
+    "n_roofs_connected": {
+      "raw": 3,
+      "display": "3"
+    },
+    "n_tanks_built": {
+      "raw": 2,
+      "display": "2"
+    },
+    "total_pipe_m": {
+      "raw": 35.0,
+      "display": "35 m"
+    }
+  },
+  "cost": {
+    "tanks_rm": {
+      "raw": 24000.0,
+      "display": "RM24,000"
+    },
+    "pipes_rm": {
+      "raw": 1750.0,
+      "display": "RM1,750"
+    },
+    "other_rm": {
+      "raw": 4500.0,
+      "display": "RM4,500"
+    },
+    "total_rm": {
+      "raw": 30250.0,
+      "display": "RM30,250"
+    },
+    "budget_rm": {
+      "raw": 150000.0,
+      "display": "RM150,000"
+    },
+    "within_budget": true,
+    "label": "illustrative"
+  },
+  "performance": {
+    "annual_supply_m3": {
+      "raw": 3768.591757741348,
+      "display": "3,769 m³/yr"
+    },
+    "target_m3": {
+      "raw": 3750.0,
+      "display": "3,750 m³/yr"
+    },
+    "meets_target": true,
+    "reliability_pct": {
+      "raw": 0.7220216031691442,
+      "display": "72%"
+    },
+    "reliability_definition": "share of the annual demand that rainwater supplies",
+    "overflow_m3": {
+      "raw": 6374.6186247723135,
+      "display": "6,375 m³/yr"
+    },
+    "overflow_share_pct": {
+      "raw": 0.6265274183852165,
+      "display": "63%"
+    },
+    "annual_demand_m3": {
+      "raw": 5219.5,
+      "display": "5,220 m³/yr"
+    }
+  },
+  "assumptions": {
+    "rainfall": "JPS Malaysia, Sg. Klang di Taman Sri Muda, 2024 (real)",
+    "prices": "assumed, illustrative",
+    "layout": "assumed case study",
+    "demand": "toilet flushing and garden watering, 14.3 m³/day",
+    "runoff_coefficient": {
+      "raw": 1.0,
+      "display": "1.0"
+    },
+    "first_flush": {
+      "raw": 1.0,
+      "display": "1 mm per rain day"
+    },
+    "water_balance": "yield-after-spillage"
+  },
+  "limitations": [
+    "one year of rainfall only (2024)",
+    "prices are illustrative, not supplier quotes",
+    "the site layout is assumed",
+    "demand is shared between tanks by connected roof area"
+  ],
+  "failure_facts": [],
+  "allowed_numbers": [
+    "1",
+    "10",
+    "1362",
+    "14.3",
+    "15",
+    "150000",
+    "1750",
+    "2",
+    "2024",
+    "24000",
+    "2407",
+    "25",
+    "3",
+    "30250",
+    "35",
+    "3750",
+    "3769",
+    "4500",
+    "5220",
+    "63",
+    "6375",
+    "72",
+    "8",
+    "8450",
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R6",
+    "R7",
+    "R8",
+    "T1",
+    "T2",
+    "T3"
+  ]
+}

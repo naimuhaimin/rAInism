@@ -1,0 +1,6 @@
+[12:45:08]   runs: 2/10 runs
+[12:45:09]   runs: 4/10 runs
+[12:45:10]   runs: 6/10 runs
+[12:45:14]   runs: 8/10 runs
+[12:45:14]   runs: 10/10 runs
+[12:45:14] FS-B: target = 50% of the FS-A target; target 1,875.0 m3/yr; feasible 10/10

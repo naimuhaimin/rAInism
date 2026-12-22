@@ -1,0 +1,8 @@
+param,value,source
+selection,rank,tuned (e3 settings of the source run)
+crossover,block_uniform,tuned (e3 settings of the source run)
+mutation,random_reset,tuned (e3 settings of the source run)
+p_crossover,0.6,tuned (e3 settings of the source run)
+p_mutation,0.02,tuned (e3 settings of the source run)
+pop_size,80,tuned (e3 settings of the source run)
+generations,62,tuned (e3 settings of the source run)

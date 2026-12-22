@@ -1,0 +1,3 @@
+The design meets the supply target. It supplies 1,955 m³/yr, which is above the target of 1,875 m³/yr. The single tank built at site T2 holds 25 m³ and is connected to roof R3. The pipe from R3 to T2 is 10 m long. Only one roof is connected, so the design uses one tank and one pipe. The total cost is RM12,000, well within the budget of RM150,000. The RM figures are illustrative.
+
+A risk is that the design relies on a single roof and a single tank. If the rainfall pattern changes or the roof area is damaged, the supply could fall below the target. The design also uses only one year of rainfall data, so future variability is not captured.

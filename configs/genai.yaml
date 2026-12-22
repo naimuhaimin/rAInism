@@ -1,0 +1,44 @@
+# GenAI (O3) config. Model IDs were listed from each API on 2026-12-04 (rwh_proto.genai.llm.list_models).
+# M1 rule (docs/DECISIONS.md): newest non-preview, non-lite Gemini Flash that answered a test call on the free tier.
+
+word_budget: 200
+temperature: 0.2
+max_output_tokens: 600
+repeats: 5
+seconds_between_calls: 4
+rate_limit_backoff_seconds: [10, 30, 60]      # also used for HTTP 503 "high demand"
+validator_retries: 1
+
+models:
+  M1:
+    provider: gemini
+    id: "gemini-3.5-flash-lite"                # student decision 2026-12-04: gemini-3.8-flash free tier = 20 requests/day; gemini-2.5-flash 404 (not available to new users)
+    api_key_env: GEMINI_API_KEY
+    thinking_level: minimal                    # lowest setting; thinking_budget 0 -> HTTP 400 and 128 was ignored (~575 thinking tokens filled max_output_tokens)
+    tier: free
+  M2:
+    provider: groq
+    id: "openai/gpt-oss-120b"                  # student decision 2026-12-04 (Llama 3.3 70B not offered by Groq)
+    reasoning_effort: low                      # lowest value; reasoning tokens count in max_output_tokens
+    api_key_env: GROQ_API_KEY
+    base_url: "https://api.groq.com/openai/v1"
+    tier: free
+  M3:
+    provider: groq
+    id: "openai/gpt-oss-20b"                   # student decision 2026-12-04 (Llama 3.1 8B not offered by Groq)
+    reasoning_effort: low
+    api_key_env: GROQ_API_KEY
+    base_url: "https://api.groq.com/openai/v1"
+    tier: free
+
+# Checked chat on the run page (student decision 2026-12-22: "checked answers"; rwh_proto/genai/chat.py).
+# Default M2 so chat does not use up M1's free-tier quota, which the explanations need.
+chat: {default_model: M2, word_budget: 120, history_turns: 6, max_question_chars: 500, max_messages_per_day: 60}
+
+personas: [ENG, MGR, LAY]
+strategies: [zs, ex1]
+fact_sheets:
+  main: [FS-A, FS-B, FS-C]
+  bad_news: [FS-X1, FS-X2]
+
+random_seed: 2026

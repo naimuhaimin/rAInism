@@ -1,0 +1,10 @@
+# ASSUMED case-study site layout (8 roofs x 3 candidate tank sites); not surveyed. Values identical to OLD-RESEARCH rwh_proto/site_demo.csv.
+roof_id,area_m2,d_T1_m,d_T2_m,d_T3_m
+R1,1200,15,40,85
+R2,800,30,25,60
+R3,1500,50,10,45
+R4,950,12,55,90
+R5,700,65,35,20
+R6,1100,70,15,30
+R7,900,80,20,25
+R8,1300,95,50,10

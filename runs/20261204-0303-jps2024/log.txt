@@ -1,0 +1,121 @@
+[03:03:03] new run 20261204-0303-jps2024 (assumed site layout, illustrative prices, real JPS 2024 rainfall (one year; Sg. Klang di Taman Sri Muda, 3015084)); commit 73310b03e07b56652f7ced9e4773ed8673ca22db
+[03:03:04] e0: Engine checks (tests, data sanity, JS parity)
+[03:03:08]   pytest engine + rainfall: pass (64 passed, 0 failed)
+[03:03:08]   rainfall series: pass (366 days, 2826.5 mm, no missing or negative values)
+[03:03:08]   raw workbook sha256: pass (9688b0d362c2d2f6... matches SHA256SUMS)
+[03:03:08]   site file: pass (8 roofs x 3 tank sites, 8,450 m2 roof (ASSUMED layout); demand 14.3 m3/day)
+[03:03:08]   JS vs Python parity: skipped (rwh_ui/parity_check.py not built yet)
+[03:03:08] e0: done in 3.9s
+[03:03:08] kn: Target selection (knee of the cost-supply sweep, untuned GA)
+[03:03:15]   kn: 20/100 runs
+[03:03:20]   kn: 40/100 runs
+[03:03:26]   kn: 60/100 runs
+[03:03:33]   kn: 80/100 runs
+[03:03:38]   kn: 100/100 runs
+[03:03:38]   GATE 4a: knee target 3,750 m3/yr (72% of demand 5,220), cheapest RM30,100
+[03:03:38] kn: done in 30.5s
+[03:03:38] e2: Parameter tuning (six one-factor experiments)
+[03:03:38]   target 3,750 m3/yr
+[03:03:38]   step 1: Selection method (SM); fixed: crossover=One-point, mutation=Random reset, p_crossover=0.6, p_mutation=0.02, pop_size=20
+[03:03:42]   e2: 6/30 runs
+[03:03:44]   e2: 12/30 runs
+[03:03:46]   e2: 18/30 runs
+[03:03:48]   e2: 24/30 runs
+[03:03:49]   e2: 30/30 runs
+[03:03:50]     Rank            gens  250 best    30,250 median    30,500 sd     728 feasible 10/10
+[03:03:50]     Roulette wheel  gens  250 best    30,250 median    31,375 sd     959 feasible 10/10
+[03:03:50]     Tournament      gens  250 best    30,250 median    30,875 sd   1,483 feasible 10/10
+[03:03:50]     -> carry forward Rank (H = 2.52, df = 2, p = 0.284)
+[03:03:50]   step 2: Crossover method (CM); fixed: selection=Rank, mutation=Random reset, p_crossover=0.6, p_mutation=0.02, pop_size=20
+[03:03:54]   e2: 6/30 runs
+[03:03:56]   e2: 12/30 runs
+[03:03:58]   e2: 18/30 runs
+[03:04:00]   e2: 24/30 runs
+[03:04:01]   e2: 30/30 runs
+[03:04:01]     One-point       gens  250 best    30,250 median    30,500 sd     728 feasible 10/10
+[03:04:01]     Two-point       gens  250 best    30,250 median    31,100 sd   1,306 feasible 10/10
+[03:04:01]     Block uniform   gens  250 best    30,250 median    30,250 sd   1,158 feasible 10/10
+[03:04:01]     -> carry forward Block uniform (H = 2.26, df = 2, p = 0.323)
+[03:04:01]   step 3: Mutation method (MM); fixed: selection=Rank, crossover=Block uniform, p_crossover=0.6, p_mutation=0.02, pop_size=20
+[03:04:06]   e2: 6/30 runs
+[03:04:07]   e2: 12/30 runs
+[03:04:09]   e2: 18/30 runs
+[03:04:11]   e2: 24/30 runs
+[03:04:12]   e2: 30/30 runs
+[03:04:12]     Random reset    gens  250 best    30,250 median    30,250 sd   1,158 feasible 10/10
+[03:04:12]     Creep           gens  250 best    30,250 median    30,750 sd     831 feasible 10/10
+[03:04:12]     Block swap      gens  250 best    30,250 median    32,300 sd   1,148 feasible 10/10
+[03:04:12]     -> carry forward Random reset (H = 7.79, df = 2, p = 0.020)
+[03:04:12]   step 4: Probability of crossover (PC); fixed: selection=Rank, crossover=Block uniform, mutation=Random reset, p_mutation=0.02, pop_size=20
+[03:04:17]   e2: 8/40 runs
+[03:04:20]   e2: 16/40 runs
+[03:04:22]   e2: 24/40 runs
+[03:04:24]   e2: 32/40 runs
+[03:04:26]   e2: 40/40 runs
+[03:04:26]     0.6             gens  250 best    30,250 median    30,250 sd   1,158 feasible 10/10
+[03:04:26]     0.7             gens  250 best    30,100 median    30,375 sd   1,645 feasible 10/10
+[03:04:26]     0.8             gens  250 best    30,250 median    30,800 sd     827 feasible 10/10
+[03:04:26]     0.9             gens  250 best    30,250 median    30,500 sd   1,153 feasible 10/10
+[03:04:26]     -> carry forward 0.6 (H = 1.58, df = 3, p = 0.664)
+[03:04:26]   step 5: Probability of mutation (PM); fixed: selection=Rank, crossover=Block uniform, mutation=Random reset, p_crossover=0.6, pop_size=20
+[03:04:32]   e2: 8/40 runs
+[03:04:34]   e2: 16/40 runs
+[03:04:37]   e2: 24/40 runs
+[03:04:39]   e2: 32/40 runs
+[03:04:41]   e2: 40/40 runs
+[03:04:41]     0.02            gens  250 best    30,250 median    30,250 sd   1,158 feasible 10/10
+[03:04:41]     0.04            gens  250 best    30,250 median    30,550 sd     983 feasible 10/10
+[03:04:41]     0.06            gens  250 best    30,250 median    30,375 sd     537 feasible 10/10
+[03:04:41]     0.08            gens  250 best    30,250 median    30,425 sd     390 feasible 10/10
+[03:04:41]     -> carry forward 0.02 (H = 0.61, df = 3, p = 0.893)
+[03:04:41]   step 6: Population size (PS); fixed: selection=Rank, crossover=Block uniform, mutation=Random reset, p_crossover=0.6, p_mutation=0.02
+[03:04:47]   e2: 8/40 runs
+[03:04:50]   e2: 16/40 runs
+[03:04:52]   e2: 24/40 runs
+[03:04:54]   e2: 32/40 runs
+[03:04:56]   e2: 40/40 runs
+[03:04:56]     20              gens  250 best    30,250 median    30,250 sd   1,158 feasible 10/10
+[03:04:56]     40              gens  125 best    30,100 median    30,550 sd     744 feasible 10/10
+[03:04:56]     60              gens   83 best    30,100 median    30,250 sd     358 feasible 10/10
+[03:04:56]     80              gens   62 best    30,250 median    30,250 sd     242 feasible 10/10
+[03:04:56]     -> carry forward 80 (H = 3.59, df = 3, p = 0.310)
+[03:04:56] e2: done in 77.7s
+[03:04:56] e3: Final configuration on fresh seeds
+[03:04:56]   e3 settings (e2 winner (this run)): SM = Rank, CM = Block uniform, MM = Random reset, PC = 0.6, PM = 0.02, PS = 80, 62 generations
+[03:05:00]   e3: 2/10 runs
+[03:05:00]   e3: 4/10 runs
+[03:05:00]   e3: 6/10 runs
+[03:05:01]   e3: 8/10 runs
+[03:05:01]   e3: 10/10 runs
+[03:05:01]   e3: best RM30,250, median RM30,250, worst RM31,350, feasible 10/10
+[03:05:01] e3: done in 5.6s
+[03:05:01] ec: Convergence check (longer runs, reported apart from tuning)
+[03:05:01]   ec settings (e2 winner (this run); generations set to 500 for this check): SM = Rank, CM = Block uniform, MM = Random reset, PC = 0.6, PM = 0.02, PS = 80, 500 generations
+[03:05:19]   ec: 2/10 runs
+[03:05:19]   ec: 4/10 runs
+[03:05:19]   ec: 6/10 runs
+[03:05:28]   ec: 8/10 runs
+[03:05:28]   ec: 10/10 runs
+[03:05:28] ec: done in 26.4s
+[03:05:28] e1: Validation vs exhaustive search (tuned configuration)
+[03:05:28]   e1 settings (e2 winner (this run)): SM = Rank, CM = Block uniform, MM = Random reset, PC = 0.6, PM = 0.02, PS = 80, 62 generations
+[03:05:28]   site 3x2: 1,897 distinct designs (formula agrees), max supply 4,448 m3/yr
+[03:05:35]   e1: 16/80 runs
+[03:05:38]   e1: 32/80 runs
+[03:05:41]   e1: 48/80 runs
+[03:05:44]   e1: 64/80 runs
+[03:05:47]   e1: 80/80 runs
+[03:05:47] e1: done in 18.8s
+[03:05:47] e4: Cost-supply curve (epsilon-constraint sweep, tuned GA)
+[03:05:47]   e4 settings (e2 winner (this run)): SM = Rank, CM = Block uniform, MM = Random reset, PC = 0.6, PM = 0.02, PS = 80, 62 generations
+[03:05:56]   e4: 20/100 runs
+[03:06:03]   e4: 40/100 runs
+[03:06:09]   e4: 60/100 runs
+[03:06:15]   e4: 80/100 runs
+[03:06:21]   e4: 100/100 runs
+[03:06:21] e4: done in 34.5s
+[03:06:24]   e2 tuned configuration: SM = Rank, CM = Block uniform, MM = Random reset, PC = 0.6, PM = 0.02, PS = 80, 62 generations
+[03:06:26] report: 116 macros in tex/numbers.tex, REPORT.md with 7 sections
+[03:06:26] finished in 202.4s -> C:\Users\Naim\Documents\Naim\UITM\DEGREE\FYP\rAInism\runs\20261204-0303-jps2024
+[03:18:27]   e2 tuned configuration: SM = Rank, CM = Block uniform, MM = Random reset, PC = 0.6, PM = 0.02, PS = 80, 62 generations
+[03:18:29] report: 116 macros in tex/numbers.tex, REPORT.md with 7 sections

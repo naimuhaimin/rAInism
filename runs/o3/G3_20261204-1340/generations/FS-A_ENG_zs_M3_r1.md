@@ -1,0 +1,5 @@
+The design builds two tanks: T2 with a volume of 35 m³ connected to roofs R3 and R6, and T3 with a volume of 25 m³ connected to roof R8. The pipe lengths are 10 m from R3 to T2, 15 m from R6 to T2, and 10 m from R8 to T3, totaling 35 m of pipe. Unused tank site T1 and unconnected roofs R1, R2, R4, R5, R7 are not part of the system.
+
+Annual supply from the two tanks is 2,407 m³/yr from T2 and 1,362 m³/yr from T3, giving a total annual supply of 3,769 m³/yr. This meets the target of 3,750 m³/yr. Reliability, defined as the share of the annual demand that rainwater supplies, is 72 %. The annual overflow is 6,375 m³/yr, representing 63 % of the total runoff, and the annual demand is 5,220 m³/yr.
+
+The key assumption is the rainfall source: JPS Malaysia, Sg. Klang di Taman Sri Muda, 2024 (real). The RM figures are illustrative. The design is feasible and correctly sized, meeting the target supply and reliability while staying within the budget.

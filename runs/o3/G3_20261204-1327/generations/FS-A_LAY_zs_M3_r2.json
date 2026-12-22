@@ -1,0 +1,153 @@
+{
+  "attempts": [
+    {
+      "attempt": 1,
+      "call": {
+        "tokens_in": 1036,
+        "tokens_out": 221,
+        "tokens_thinking": 23,
+        "finish_reason": "stop",
+        "model_id": "openai/gpt-oss-20b",
+        "provider": "groq",
+        "temperature": 0.2,
+        "thinking_budget": null,
+        "thinking_level": null,
+        "reasoning_effort": "low",
+        "seconds": 1.935,
+        "cost": 0.0,
+        "prompt_hash": "512d4ef68e2f0245",
+        "called_at": "2026-12-04T13:29:26",
+        "rate_limit_retries": []
+      },
+      "text": "The design meets the supply target. The two tanks built – T2 connected to roofs R3 and R6, and T3 connected to roof R8 – together provide an annual supply of 3,769 m³/yr, which is above the target of 3,750 m³/yr. The total cost is RM30,250, well within the RM150,000 budget; these RM figures are illustrative.\n\nThe design uses 35 m of pipe, connects three of the eight roofs, and leaves five roofs unconnected. The annual overflow is 6,375 m³/yr, which is 63 % of the annual demand of 5,220 m³/yr. A risk is that the design is based on one year of rainfall data (2024) and may not perform the same in other years. The layout and price assumptions are also illustrative, not final supplier quotes.",
+      "validator": {
+        "passed": false,
+        "numbers_found": 19,
+        "matched": [
+          "T2",
+          "R3",
+          "R6",
+          "T3",
+          "R8",
+          "3,769",
+          "3,750",
+          "RM30,250",
+          "RM150,000",
+          "35",
+          "6,375",
+          "63 %",
+          "5,220",
+          "2024",
+          "two",
+          "three",
+          "eight",
+          "one"
+        ],
+        "invented": [
+          "five"
+        ],
+        "claim_ok": true,
+        "errors": [
+          "invented number 'five' (not in the fact sheet)"
+        ]
+      }
+    },
+    {
+      "attempt": 2,
+      "call": {
+        "tokens_in": 1066,
+        "tokens_out": 324,
+        "tokens_thinking": 44,
+        "finish_reason": "stop",
+        "model_id": "openai/gpt-oss-20b",
+        "provider": "groq",
+        "temperature": 0.2,
+        "thinking_budget": null,
+        "thinking_level": null,
+        "reasoning_effort": "low",
+        "seconds": 1.233,
+        "cost": 0.0,
+        "prompt_hash": "d2e42c33b5082897",
+        "called_at": "2026-12-04T13:29:29",
+        "rate_limit_retries": []
+      },
+      "text": "The proposed rainwater harvesting design meets the supply target. It supplies 3,769 m³/yr, which is above the target of 3,750 m³/yr. The design uses two tanks: T2, which holds 35 m³ and receives water from roofs R3 and R6, and T3, which holds 25 m³ and receives water from roof R8. The total pipe length is 35 m. The cost is RM30,250, which is well within the budget of RM150,000. The RM figures are illustrative.\n\nThe design connects three roofs (R3, R6, R8) to the two tanks. Five roofs remain unconnected (R1, R2, R4, R5, R7). The annual supply of 3,769 m³/yr meets the target, but the reliability is 72 %, meaning that 28 % of the annual demand of 5,220 m³/yr is not met by rainwater. A risk is that the design is based on one year of rainfall data (2024) and may not perform the same in other years. The design is therefore approved with the understanding that it meets the target but has a limited reliability and is based on a single year of rainfall data.",
+      "validator": {
+        "passed": false,
+        "numbers_found": 30,
+        "matched": [
+          "T2",
+          "R3",
+          "R6",
+          "T3",
+          "R8",
+          "R3",
+          "R6",
+          "R8",
+          "R1",
+          "R2",
+          "R4",
+          "R5",
+          "R7",
+          "3,769",
+          "3,750",
+          "35",
+          "25",
+          "35",
+          "RM30,250",
+          "RM150,000",
+          "3,769",
+          "72 %",
+          "5,220",
+          "2024",
+          "two",
+          "three",
+          "two",
+          "one"
+        ],
+        "invented": [
+          "28 %",
+          "Five"
+        ],
+        "claim_ok": true,
+        "errors": [
+          "invented number '28 %' (not in the fact sheet)",
+          "invented number 'Five' (not in the fact sheet)"
+        ]
+      }
+    }
+  ],
+  "fallback": true,
+  "api_failed": false,
+  "api_errors": [],
+  "final_text": "It meets the target: it supplies 3,769 m³/yr against a target of 3,750 m³/yr. The design builds a 35 m³ tank at site T2 fed by roofs R3, R6; a 25 m³ tank at site T3 fed by roofs R8. Sites T1 are not used. The RM figures are illustrative. The main risk is that the estimate rests on one year of rainfall (2024), so a drier year could supply less.",
+  "final_source": "template fallback",
+  "fallback_validator": {
+    "passed": true,
+    "numbers_found": 12,
+    "matched": [
+      "T2",
+      "R3",
+      "R6",
+      "T3",
+      "R8",
+      "T1",
+      "3,769",
+      "3,750",
+      "35",
+      "25",
+      "2024",
+      "one"
+    ],
+    "invented": [],
+    "claim_ok": true,
+    "errors": []
+  },
+  "stem": "FS-A_LAY_zs_M3_r2",
+  "fs": "FS-A",
+  "persona": "LAY",
+  "strategy": "zs",
+  "model": "M3",
+  "model_id": "openai/gpt-oss-20b",
+  "repeat": 2
+}

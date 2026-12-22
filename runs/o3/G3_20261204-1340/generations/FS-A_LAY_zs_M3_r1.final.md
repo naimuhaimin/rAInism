@@ -1,0 +1,3 @@
+The design meets the supply target. The total annual supply is 3,769 m³/yr, which is above the target of 3,750 m³/yr. The design uses two tanks: T2, which holds 35 m³ and connects to roofs R3 and R6, and T3, which holds 25 m³ and connects to roof R8. The tanks are built at sites T2 and T3; site T1 remains unused. Pipes total 35 m and connect the roofs to the tanks as listed. The total cost is RM30,250, well within the RM150,000 budget, and the figures are illustrative.
+
+The design supplies 3,769 m³/yr, meeting the target of 3,750 m³/yr. The annual demand is 5,220 m³/yr, so the reliability is 72 %. However, a risk is that the rainfall data used is only for one year (2024). This single‑year data may not represent typical conditions, so future performance could differ.

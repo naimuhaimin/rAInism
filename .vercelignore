@@ -1,0 +1,13 @@
+# Not needed by the web server on Vercel (keeps the upload small). Never upload secrets.
+.env
+.env.*
+instance/
+.claude/
+data/raw/
+docs/
+report/
+tests/
+rwh_ui/
+**/__pycache__/
+*.pyc
+tools/

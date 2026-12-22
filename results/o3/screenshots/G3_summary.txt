@@ -1,0 +1,5 @@
+Model  ID                     Pass first  Pass final  Fallback  Invented  Failed API calls  Median s/text
+-----  ---------------------  ----------  ----------  --------  --------  ----------------  -------------
+M1     gemini-3.5-flash-lite  45/45       45/45       0/45      0         0                 2.35         
+M2     openai/gpt-oss-120b    42/45       45/45       0/45      3         0                 1.67         
+M3     openai/gpt-oss-20b     37/45       40/45       5/45      9         1                 2.15         

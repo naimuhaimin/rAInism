@@ -1,0 +1,2 @@
+method,target,cost,supply,reliability,overflow_share,distance,demand_m3yr,share_of_demand
+"max distance below chord of normalised (target, best cost) curve",3750.0,30100.0,3767.97677595626,0.7219037792808285,0.611651376146789,0.3881447104735787,5219.5,0.7184596225692116

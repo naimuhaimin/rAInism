@@ -1,0 +1,6 @@
+[12:45:42]   runs: 2/10 runs
+[12:45:42]   runs: 4/10 runs
+[12:45:43]   runs: 6/10 runs
+[12:45:48]   runs: 8/10 runs
+[12:45:48]   runs: 10/10 runs
+[12:45:48] FS-X1: budget = 50% of the FS-A best cost (target unreachable within budget); target 3,750.0 m3/yr; feasible 0/10

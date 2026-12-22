@@ -1,0 +1,3 @@
+The proposed rainwater harvesting design meets the supply target. It builds one tank, T2, with a volume of 25 m³, connected to roof R3 by a 10 m pipe. This configuration supplies 1,955 m³/yr, which is above the target of 1,875 m³/yr. The design uses 10 m of pipe and costs RM10,000 for the tank, RM500 for the pipe, and RM1,500 for other items, totaling RM12,000. These RM figures are illustrative. The design is well within the budget of RM150,000.
+
+The design delivers 37 % of the annual demand of 5,220 m³/yr, but it also has a high overflow of 1,947 m³/yr, which is 50 % of the supply. A key limitation is that the performance is based on one year of rainfall data from 2024; future rainfall variability could affect the reliability of the supply.

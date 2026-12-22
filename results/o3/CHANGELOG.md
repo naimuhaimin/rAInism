@@ -1,0 +1,8 @@
+# O3 CHANGELOG (changes to frozen items after GATE 0)
+
+| Date | Item | Change | Reason | Experiments rerun |
+|---|---|---|---|---|
+| 2026-12-04 | M1 model | gemini-3.8-flash -> gemini-3.5-flash-lite (thinking_budget 128, the lowest accepted) | Student decision: gemini-3.8-flash free tier is 20 requests/day (G1 stopped at 5/45); gemini-2.5-flash returns 404 "not available to new users" | G0 rerun; G1 restarted in a new folder. Old G0_20261204-1251 and partial G1_20261204-1258 (gemini-3.8-flash) kept, not reported |
+| 2026-12-04 | M2, M3 models | Llama 3.3 70B / Llama 3.1 8B -> openai/gpt-oss-120b / openai/gpt-oss-20b on Groq (reasoning_effort low) | Student decision: Groq no longer offers the Llama models | G3 (not yet run) |
+| 2026-12-04 | M1 thinking setting | thinking_budget 128 -> thinking_level "minimal" | With budget 128 the model still used ~575 thinking tokens and hit max_output_tokens (600), truncating texts after ~20 words (G0_20261204-1314); "minimal" uses no thinking tokens | G0 rerun; G0_20261204-1314 kept, not reported |
+| 2026-12-04 | Validator + checklist formatting normalisation (`validator.normalise_text`, used by `checks.has`) | A no-break/thin space used as a thousands separator is dropped ('1 955' -> '1955'); a space before '%' is dropped; checklist matching also treats '1,955' and '1955' as equal | gpt-oss models write numbers with U+202F narrow no-break spaces; the validator split '1 955' into '1' + '955' and flagged '955' as invented, against spec rule 2 ('normalise formatting ... spacing') | Re-validated all saved first tries: G0/G1/G2/G4 verdicts unchanged (0 of 123); G3 changed 3 of 90 -> G3 rerun in a new folder; old G3_20261204-1327 kept, not reported |

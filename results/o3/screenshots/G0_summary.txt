@@ -1,0 +1,5 @@
+stem               pass_first  fallback  invented  coverage  words  fk  
+-----------------  ----------  --------  --------  --------  -----  ----
+FS-A_ENG_zs_M1_r1  1           0         0         1.0       111    6.37
+FS-A_LAY_zs_M1_r1  1           0         0         1.0       73     5.81
+FS-A_MGR_zs_M1_r1  1           0         0         1.0       90     5.82

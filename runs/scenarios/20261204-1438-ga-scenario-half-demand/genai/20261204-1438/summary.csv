@@ -1,0 +1,10 @@
+persona,model,model_id,source,passed,fallback,api_failed,attempts,words
+ENG,M1,gemini-3.5-flash-lite,llm attempt 1,1,0,0,1,120
+MGR,M1,gemini-3.5-flash-lite,llm attempt 1,1,0,0,1,87
+LAY,M1,gemini-3.5-flash-lite,llm attempt 1,1,0,0,1,80
+ENG,M2,openai/gpt-oss-120b,llm attempt 1,1,0,0,1,178
+MGR,M2,openai/gpt-oss-120b,llm attempt 1,1,0,0,1,143
+LAY,M2,openai/gpt-oss-120b,llm attempt 1,1,0,0,1,112
+ENG,M3,openai/gpt-oss-20b,llm attempt 1,1,0,0,1,150
+MGR,M3,openai/gpt-oss-20b,llm attempt 1,1,0,0,1,85
+LAY,M3,openai/gpt-oss-20b,llm attempt 1,1,0,0,1,180

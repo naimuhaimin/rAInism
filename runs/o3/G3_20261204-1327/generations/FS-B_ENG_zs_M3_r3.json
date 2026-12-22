@@ -1,0 +1,139 @@
+{
+  "attempts": [
+    {
+      "attempt": 1,
+      "call": {
+        "tokens_in": 942,
+        "tokens_out": 235,
+        "tokens_thinking": 10,
+        "finish_reason": "stop",
+        "model_id": "openai/gpt-oss-20b",
+        "provider": "groq",
+        "temperature": 0.2,
+        "thinking_budget": null,
+        "thinking_level": null,
+        "reasoning_effort": "low",
+        "seconds": 1.53,
+        "cost": 0.0,
+        "prompt_hash": "937e3327057493f5",
+        "called_at": "2026-12-04T13:33:39",
+        "rate_limit_retries": []
+      },
+      "text": "The design builds one tank site, T2, with a volume of 25 m³. It connects only roof R3 via a 10 m pipe. The annual supply from this configuration is 1 955 m³/yr, which meets the target of 1 875 m³/yr. Reliability is 37 %, defined as the share of the annual demand that rainwater supplies. The annual demand is 5 220 m³/yr. The system experiences an overflow of 1 947 m³/yr, representing 50 % of the supply. The key assumption is that the rainfall data come from JPS Malaysia, Sg. Klang di Taman Sri Muda, 2024 (real). The design is feasible: it satisfies the target supply, operates within the single‑year rainfall data, and the reliability metric is clearly defined. The tank volume and pipe length are exactly those listed in the fact sheet, and no other tank sites or roofs are used. The RM figures are illustrative.",
+      "validator": {
+        "passed": false,
+        "numbers_found": 16,
+        "matched": [
+          "T2",
+          "R3",
+          "25",
+          "10",
+          "1",
+          "1",
+          "37 %",
+          "1",
+          "50 %",
+          "2024",
+          "one"
+        ],
+        "invented": [
+          "955",
+          "875",
+          "5",
+          "220",
+          "947"
+        ],
+        "claim_ok": true,
+        "errors": [
+          "invented number '955' (not in the fact sheet)",
+          "invented number '875' (not in the fact sheet)",
+          "invented number '5' (not in the fact sheet)",
+          "invented number '220' (not in the fact sheet)",
+          "invented number '947' (not in the fact sheet)"
+        ]
+      }
+    },
+    {
+      "attempt": 2,
+      "call": {
+        "tokens_in": 1024,
+        "tokens_out": 185,
+        "tokens_thinking": 19,
+        "finish_reason": "stop",
+        "model_id": "openai/gpt-oss-20b",
+        "provider": "groq",
+        "temperature": 0.2,
+        "thinking_budget": null,
+        "thinking_level": null,
+        "reasoning_effort": "low",
+        "seconds": 1.274,
+        "cost": 0.0,
+        "prompt_hash": "edc96729b767f317",
+        "called_at": "2026-12-04T13:33:42",
+        "rate_limit_retries": []
+      },
+      "text": "The design builds one tank site, T2, with a volume of 25 m³. It receives runoff from roof R3 via a 10 m pipe. The annual supply from this tank is 1 955 m³/yr, which meets the target of 1 875 m³/yr. Reliability is 37 %, defined as the share of the annual demand that rainwater supplies. The annual overflow is 1 947 m³/yr, representing 50 % of the total supply. The key assumption is that the rainfall data come from JPS Malaysia, Sg. Klang di Taman Sri Muda, 2024 (real). The design is feasible and correctly sized for the stated target and reliability.",
+      "validator": {
+        "passed": false,
+        "numbers_found": 14,
+        "matched": [
+          "T2",
+          "R3",
+          "25",
+          "10",
+          "1",
+          "1",
+          "37 %",
+          "1",
+          "50 %",
+          "2024",
+          "one"
+        ],
+        "invented": [
+          "955",
+          "875",
+          "947"
+        ],
+        "claim_ok": true,
+        "errors": [
+          "invented number '955' (not in the fact sheet)",
+          "invented number '875' (not in the fact sheet)",
+          "invented number '947' (not in the fact sheet)"
+        ]
+      }
+    }
+  ],
+  "fallback": true,
+  "api_failed": false,
+  "api_errors": [],
+  "final_text": "The design builds a 25 m³ tank at site T2 fed by roofs R3. Sites T1, T3 are not used. It meets the target: it supplies 1,955 m³/yr against a target of 1,875 m³/yr. Reliability is 37% (the share of the annual demand that rainwater supplies); 1,947 m³/yr overflows (50% of the water reaching the tanks). Rainfall is the real JPS 2024 series from Sg. Klang di Taman Sri Muda, one year only. All RM figures are illustrative.",
+  "final_source": "template fallback",
+  "fallback_validator": {
+    "passed": true,
+    "numbers_found": 12,
+    "matched": [
+      "T2",
+      "R3",
+      "T1",
+      "T3",
+      "25",
+      "1,955",
+      "1,875",
+      "37%",
+      "1,947",
+      "50%",
+      "2024",
+      "one"
+    ],
+    "invented": [],
+    "claim_ok": true,
+    "errors": []
+  },
+  "stem": "FS-B_ENG_zs_M3_r3",
+  "fs": "FS-B",
+  "persona": "ENG",
+  "strategy": "zs",
+  "model": "M3",
+  "model_id": "openai/gpt-oss-20b",
+  "repeat": 3
+}

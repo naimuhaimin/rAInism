@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block title %}Activity log{% endblock %}
+{% block content %}
+<h1>My activity log</h1>
+<section class="card">
+  <table>
+    <tr><th class="l">Time</th><th class="l">Action</th><th class="l">Detail</th><th class="l">IP</th></tr>
+    {% for r in rows %}<tr><td class="l">{{ r.at.replace('T', ' ') }}</td><td class="l">{{ r.action }}</td><td class="l">{{ r.detail }}</td><td class="l">{{ r.ip }}</td></tr>
+    {% else %}<tr><td colspan="4" class="muted">Nothing yet.</td></tr>{% endfor %}
+  </table>
+  <p class="note">Logged: account events, sign-ins (including failed and throttled attempts), site changes, runs and explanations. Passwords are never logged.</p>
+</section>
+{% endblock %}

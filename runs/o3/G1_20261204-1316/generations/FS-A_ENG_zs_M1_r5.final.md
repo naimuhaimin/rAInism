@@ -1,0 +1,5 @@
+The recommended design is feasible and correctly sized. The system has 8 roofs and 3 tank sites across 8,450 m². Tank site T2 has a volume of 35 m³, connecting roofs R3 and R6, delivering an annual supply of 2,407 m³/yr. Tank site T3 has a volume of 25 m³, connecting roof R8, delivering an annual supply of 1,362 m³/yr. 
+
+Total annual supply is 3,769 m³/yr against the target of 3,750 m³/yr. Reliability is 72%, defined as the share of the annual demand that rainwater supplies, with an annual demand of 5,220 m³/yr. Overflow is 6,375 m³/yr. The key rainfall assumption is JPS Malaysia, Sg. Klang di Taman Sri Muda, 2024 (real). 
+
+Cost figures are RM24,000 for tanks, RM1,750 for pipes, RM4,500 for other costs, and a total of RM30,250 against a budget of RM150,000, and these RM figures are illustrative.

@@ -1,0 +1,23 @@
+{
+  "run_id": "20261204-0319-scaling",
+  "git_commit": "277f86ea7e3320dff3669063b8e0f8e7ff6dc418",
+  "git_dirty": false,
+  "python": "3.12.16",
+  "packages": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "yaml": "6.0.4",
+    "openpyxl": "3.1.5"
+  },
+  "platform": "Windows-11-10.0.26200-SP0",
+  "start_time": "2026-12-04T03:19:33",
+  "end_time": "2026-12-04T03:22:51",
+  "data_label": "jps2024",
+  "quick": false,
+  "experiments": [
+    "scaling"
+  ],
+  "resumed": []
+}

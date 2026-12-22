@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "rainism-server",
+      "runtimeExecutable": "C:\\Users\\Naim\\anaconda3\\envs\\rainism\\python.exe",
+      "runtimeArgs": ["-m", "rwh_server", "--port", "5000"],
+      "port": 5000
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{% extends "base.html" %}{% block title %}{{ 'Edit site' if site.id else 'New site' }}{% endblock %}
+{% block content %}
+<h1>{{ 'Edit site' if site.id else 'New site' }}</h1>
+<form method="post" id="siteForm">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <input type="hidden" name="site_json" id="site_json">
+  <section class="card">
+    <div class="row"><label for="name">Site name</label><input id="name" name="name" value="{{ site.name }}" maxlength="80" required></div>
+    <h2>Roofs and pipe distances (m)</h2>
+    <div style="overflow-x:auto"><table id="roofTable" aria-label="Roof areas and roof-to-tank distances"></table></div>
+    <div class="btnrow"><button type="button" id="addRoof">Add roof</button><button type="button" id="delRoof">Remove last roof</button>
+      <button type="button" id="addTank">Add tank site</button><button type="button" id="delTank">Remove last tank site</button></div>
+  </section>
+  <div class="grid2">
+    <section class="card">
+      <h2>Demand (MSMA 2012 Table 6.1 / Ex. 6.B2)</h2>
+      <div class="row"><label for="workers">Workers<small>assumed headcount</small></label><input id="workers" type="number" min="0" step="any"></div>
+      <div class="row"><label for="flushes">Flushes per worker per day</label><input id="flushes" type="number" min="0" step="any"></div>
+      <div class="row"><label for="lpf">Litres per flush</label><input id="lpf" type="number" min="0" step="any"></div>
+      <div class="row"><label for="gmin">Garden watering (min/day)</label><input id="gmin" type="number" min="0"></div>
+      <div class="row"><label for="glpm">Hose flow (L/min)</label><input id="glpm" type="number" min="0"></div>
+      <div class="row"><label for="runoff">Runoff coefficient</label><input id="runoff" type="number" min="0.01" max="1" step="any"></div>
+      <div class="row"><label for="ff">First flush + losses (mm/day)</label><input id="ff" type="number" min="0" step="any"></div>
+    </section>
+    <section class="card">
+      <h2>Prices (RM, illustrative) and budget</h2>
+      <div class="row"><label for="vols">Tank volumes (m³)<small>comma separated, increasing</small></label><input id="vols"></div>
+      <div class="row"><label for="p0">Tank price per m³</label><input id="p0" type="number" min="0"></div>
+      <div class="row"><label for="cpipe">Pipe per metre</label><input id="cpipe" type="number" min="0"></div>
+      <div class="row"><label for="cconn">Connection per roof</label><input id="cconn" type="number" min="0"></div>
+      <div class="row"><label for="budget">Budget</label><input id="budget" type="number" min="1" step="any"></div>
+    </section>
+  </div>
+  <div class="btnrow"><button class="primary" type="submit">Save site</button><a class="btn" href="{{ url_for('pages.dashboard') }}">Cancel</a></div>
+</form>
+{% if site.id %}
+<form method="post" action="{{ url_for('pages.site_delete', site_id=site.id) }}" class="btnrow" onsubmit="return confirm('Delete this site? Sites with runs cannot be deleted.')">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="danger" type="submit">Delete site</button>
+</form>
+{% endif %}
+<script>
+(function () {
+  const S = {{ {'roofs': site.roofs, 'params': site.params}|tojson }};
+  const r = S.roofs, p = S.params, $ = (id) => document.getElementById(id);
+  function draw() {
+    let h = "<tr><th>Roof</th><th>Area (m²)</th>" + r.tank_ids.map((t) => `<th>to ${t}</th>`).join("") + "</tr>";
+    r.area.forEach((a, i) => {
+      h += `<tr><td>${r.roof_ids[i]}</td><td><input type="number" min="1" data-a="${i}" value="${a}" aria-label="Area of roof ${i + 1}"></td>`;
+      r.dist[i].forEach((d, j) => { h += `<td><input type="number" min="0.1" data-d="${i},${j}" value="${d}" aria-label="Distance roof ${i + 1} to tank ${j + 1}"></td>`; });
+      h += "</tr>";
+    });
+    $("roofTable").innerHTML = h;
+  }
+  function read() {
+    document.querySelectorAll("[data-a]").forEach((el) => { r.area[+el.dataset.a] = +el.value; });
+    document.querySelectorAll("[data-d]").forEach((el) => { const [i, j] = el.dataset.d.split(",").map(Number); r.dist[i][j] = +el.value; });
+  }
+  $("workers").value = p.demand.workers; $("flushes").value = p.demand.flushes_per_worker_day; $("lpf").value = p.demand.litres_per_flush;
+  $("gmin").value = p.demand.garden_minutes_per_day; $("glpm").value = p.demand.garden_litres_per_minute;
+  $("runoff").value = p.runoff; $("ff").value = p.first_flush_mm; $("vols").value = p.prices.vol_table_m3.join(",");
+  $("p0").value = p.prices.price_per_m3; $("cpipe").value = p.prices.c_pipe; $("cconn").value = p.prices.c_conn; $("budget").value = p.budget_rm;
+  $("addRoof").onclick = () => { read(); r.area.push(1000); r.dist.push(r.tank_ids.map(() => 30)); r.roof_ids.push("R" + r.area.length); draw(); };
+  $("delRoof").onclick = () => { read(); if (r.area.length > 1) { r.area.pop(); r.dist.pop(); r.roof_ids.pop(); draw(); } };
+  $("addTank").onclick = () => { read(); r.tank_ids.push("T" + (r.tank_ids.length + 1)); r.dist.forEach((row) => row.push(30)); draw(); };
+  $("delTank").onclick = () => { read(); if (r.tank_ids.length > 1) { r.tank_ids.pop(); r.dist.forEach((row) => row.pop()); draw(); } };
+  $("siteForm").onsubmit = () => {
+    read();
+    const params = { demand: { workers: +$("workers").value, flushes_per_worker_day: +$("flushes").value, litres_per_flush: +$("lpf").value,
+                               garden_minutes_per_day: +$("gmin").value, garden_litres_per_minute: +$("glpm").value },
+                     runoff: +$("runoff").value, first_flush_mm: +$("ff").value, budget_rm: +$("budget").value,
+                     prices: { vol_table_m3: $("vols").value.split(",").map((v) => +v.trim()).filter((v) => v > 0),
+                               price_per_m3: +$("p0").value, c_pipe: +$("cpipe").value, c_conn: +$("cconn").value } };
+    $("site_json").value = JSON.stringify({ roofs: r, params: params });
+    return true;
+  };
+  draw();
+})();
+</script>
+{% endblock %}

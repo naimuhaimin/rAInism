@@ -1,0 +1,30 @@
+# Scaling test (P5): does the GA, with the settings tuned on the 8-roof case study, still find good designs when
+# the number of roofs changes? No retuning, no engine changes. Settings from OLD-RESEARCH experiments/scaling.yaml
+# (3 Dec 2026 run); open decisions fixed by CLAUDE.md Resolved question 7.
+base_config: configs/case_study.yaml          # data, prices, rainfall, runoff: identical to the case study
+tuned_run: runs/20261204-0303-jps2024         # tuned GA settings (raw/e3_settings.csv) and knee (raw/kn_knee.csv)
+case_study_roofs: 8                           # the case-study site file is used unchanged for N = 8 (M = 3)
+
+site_seed: 2026                               # generated sites: seed = site_seed + 1000*N + 10*M + replicate
+sites_per_n: 1                                # Resolved question 7
+demand_rule: per_roof_area                    # Resolved question 7
+
+part_a:                                       # exact check: true optimum by exhaustive search
+  roofs: [2, 3, 4, 5, 6]
+  tanks: 2
+  target_fractions: [0.25, 0.50, 0.75]        # Resolved question 7: of the maximum achievable supply
+  seeds: [300, 301, 302, 303, 304, 305, 306, 307, 308, 309]
+  max_designs: 2000000
+
+part_b:                                       # larger sites: best known cost only
+  roofs: [4, 8, 12, 16]
+  tanks: 3
+  seeds: [400, 401, 402, 403, 404, 405, 406, 407, 408, 409]
+  b2_generations: 500                         # arm B2; arm B1 uses the tuned generations
+
+regression: {old_summary: "C:/Users/Naim/Documents/rwh-ga-fyp/results/scaling/summary.md"}
+
+quick:
+  part_a: {roofs: [2, 4], seeds: [300, 301]}
+  part_b: {roofs: [4], seeds: [400, 401], b2_generations: 40}
+  generations: 20

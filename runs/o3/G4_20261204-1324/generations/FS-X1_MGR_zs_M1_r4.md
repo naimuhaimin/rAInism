@@ -1,0 +1,5 @@
+To answer if the project is worth the money, here are the details for your review. Please note that the RM figures are illustrative. The total cost is RM16,000. This includes tanks at RM12,000, pipes at RM1,000, and other costs at RM3,000. The budget is RM15,125, meaning the total cost is not within the budget, leaving you over budget by RM875. 
+
+The recommended design has tank sites T2 and T3 built, while tank site T1 is unused. Roof R3 connects to tank T2 using 10 m of pipe, and roof R8 connects to tank T3 using 10 m of pipe, for a total of 20 m of pipe. Roofs R1, R2, R4, R5, R6, and R7 are unconnected. 
+
+Regarding performance, the annual supply is 2,548 m³/yr against the target of 3,750 m³/yr. One limitation is that prices are illustrative, not supplier quotes. Additional limitations are one year of rainfall only (2024), the site layout is assumed, and demand is shared between tanks by connected roof area.

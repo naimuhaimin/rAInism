@@ -1,0 +1,15 @@
+numpy
+pandas
+openpyxl
+matplotlib
+scipy
+pyyaml
+pytest
+playwright
+flask
+google-genai
+groq
+openai
+textstat
+python-dotenv
+psycopg[binary]

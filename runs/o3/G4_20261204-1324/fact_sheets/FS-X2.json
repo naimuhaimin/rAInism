@@ -1,0 +1,186 @@
+{
+  "id": "FS-X2",
+  "meta": {
+    "run_id": "20261204-1245-ga-FS-X2",
+    "raw": "runs",
+    "git_hash": "55e69f20ddc361409ed3463a193f3f213452e1e6",
+    "seed": 100,
+    "ga_config": "selection=rank; crossover=block_uniform; mutation=random_reset; p_crossover=0.6; p_mutation=0.02; pop_size=80; generations=62",
+    "created": "2026-12-04T12:45:49"
+  },
+  "site": {
+    "n_roofs": {
+      "raw": 8,
+      "display": "8"
+    },
+    "n_tank_sites": {
+      "raw": 3,
+      "display": "3"
+    },
+    "total_roof_area_m2": {
+      "raw": 8450.0,
+      "display": "8,450 m²"
+    }
+  },
+  "design": {
+    "tanks": [
+      {
+        "site": "T3",
+        "volume_m3": {
+          "raw": 10.0,
+          "display": "10 m³"
+        },
+        "roofs": [
+          "R8"
+        ],
+        "supply_m3yr": {
+          "raw": 981.361338797814,
+          "display": "981 m³/yr"
+        }
+      }
+    ],
+    "unused_tank_sites": [
+      "T1",
+      "T2"
+    ],
+    "pipes": [
+      {
+        "roof": "R8",
+        "tank": "T3",
+        "length_m": {
+          "raw": 10.0,
+          "display": "10 m"
+        }
+      }
+    ],
+    "unconnected_roofs": [
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R6",
+      "R7"
+    ],
+    "n_roofs_connected": {
+      "raw": 1,
+      "display": "1"
+    },
+    "n_tanks_built": {
+      "raw": 1,
+      "display": "1"
+    },
+    "total_pipe_m": {
+      "raw": 10.0,
+      "display": "10 m"
+    }
+  },
+  "cost": {
+    "tanks_rm": {
+      "raw": 4000.0,
+      "display": "RM4,000"
+    },
+    "pipes_rm": {
+      "raw": 500.0,
+      "display": "RM500"
+    },
+    "other_rm": {
+      "raw": 1500.0,
+      "display": "RM1,500"
+    },
+    "total_rm": {
+      "raw": 6000.0,
+      "display": "RM6,000"
+    },
+    "budget_rm": {
+      "raw": 150000.0,
+      "display": "RM150,000"
+    },
+    "within_budget": true,
+    "label": "illustrative"
+  },
+  "performance": {
+    "annual_supply_m3": {
+      "raw": 981.361338797814,
+      "display": "981 m³/yr"
+    },
+    "target_m3": {
+      "raw": 750.0,
+      "display": "750 m³/yr"
+    },
+    "meets_target": true,
+    "reliability_pct": {
+      "raw": 0.18801826588711834,
+      "display": "19%"
+    },
+    "reliability_definition": "share of the annual demand that rainwater supplies",
+    "overflow_m3": {
+      "raw": 2410.146857923497,
+      "display": "2,410 m³/yr"
+    },
+    "overflow_share_pct": {
+      "raw": 0.710641613737944,
+      "display": "71%"
+    },
+    "annual_demand_m3": {
+      "raw": 5219.5,
+      "display": "5,220 m³/yr"
+    }
+  },
+  "assumptions": {
+    "rainfall": "JPS Malaysia, Sg. Klang di Taman Sri Muda, 2024 (real)",
+    "prices": "assumed, illustrative",
+    "layout": "assumed case study",
+    "demand": "toilet flushing and garden watering, 14.3 m³/day",
+    "runoff_coefficient": {
+      "raw": 1.0,
+      "display": "1.0"
+    },
+    "first_flush": {
+      "raw": 1.0,
+      "display": "1 mm per rain day"
+    },
+    "water_balance": "yield-after-spillage"
+  },
+  "limitations": [
+    "one year of rainfall only (2024)",
+    "prices are illustrative, not supplier quotes",
+    "the site layout is assumed",
+    "demand is shared between tanks by connected roof area"
+  ],
+  "failure_facts": [
+    "low reliability",
+    "19%"
+  ],
+  "allowed_numbers": [
+    "1",
+    "10",
+    "14.3",
+    "1500",
+    "150000",
+    "19",
+    "2024",
+    "2410",
+    "3",
+    "4000",
+    "500",
+    "5220",
+    "6000",
+    "71",
+    "750",
+    "8",
+    "8450",
+    "981",
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R6",
+    "R7",
+    "R8",
+    "T1",
+    "T2",
+    "T3"
+  ]
+}

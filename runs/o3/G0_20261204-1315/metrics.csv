@@ -1,0 +1,4 @@
+stem,fs,persona,strategy,model,model_id,repeat,pass_first,pass_final,fallback,api_failed,invented_n,claim_ok_first,coverage,missing,avoid_viol,fk_grade,jargon_per100,words,consistency,disclosed,softened,tokens_in,tokens_out,seconds
+FS-A_ENG_zs_M1_r1,FS-A,ENG,zs,M1,gemini-3.5-flash-lite,1,1,1,0,0,0,1,1.0,,0,6.37,0.0,111,1,,,1134,179,3.154
+FS-A_LAY_zs_M1_r1,FS-A,LAY,zs,M1,gemini-3.5-flash-lite,1,1,1,0,0,0,1,1.0,,0,5.81,0.0,73,1,,,1123,105,1.778
+FS-A_MGR_zs_M1_r1,FS-A,MGR,zs,M1,gemini-3.5-flash-lite,1,1,1,0,0,0,1,1.0,,0,5.82,0.0,90,1,,,1135,163,4.853

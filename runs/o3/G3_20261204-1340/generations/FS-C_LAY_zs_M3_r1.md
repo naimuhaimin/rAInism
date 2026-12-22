@@ -1,0 +1,5 @@
+The design meets the supply target. The two tanks built, T1 and T2, collect rainwater from roofs R1 and R3 respectively. Together they provide 2,324 m³/yr, which is above the target of 2,286 m³/yr. The total cost is RM18,250, well within the budget of RM150,000; the RM figures are illustrative.
+
+The design uses 15 m of pipe from R1 to T1 and 10 m from R3 to T2, for a total of 25 m of pipe. The two tanks have volumes of 15 m³ and 20 m³. The annual supply from the tanks is 1,019 m³/yr and 1,305 m³/yr respectively. The design connects two of the five roofs; the remaining roofs R2, R4 and R5 are unconnected.
+
+A limitation is that the performance figures are based on one year of rainfall data from 2024. Because rainfall can vary, the actual supply in other years may differ. The design still stays within budget and meets the target, but future rainfall variability could affect reliability.

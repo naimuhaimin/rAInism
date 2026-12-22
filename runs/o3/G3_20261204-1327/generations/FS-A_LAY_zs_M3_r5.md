@@ -1,0 +1,3 @@
+The design meets the supply target. It delivers 3,769 m³/yr, which is above the required 3,750 m³/yr. The system uses two tanks: T2 (35 m³, connected to roofs R3 and R6) and T3 (25 m³, connected to roof R8). The total pipe length is 35 m and the cost is RM30,250, well within the RM150,000 budget. The RM figures are illustrative.
+
+A risk to note is that the performance estimate is based on one year of rainfall data from 2024. Future rainfall patterns could change the supply and overflow amounts. The design also leaves five roofs unconnected, which could reduce potential capture if the layout changes.

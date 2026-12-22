@@ -1,0 +1,688 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rAInism designer</title>
+<style>
+  :root { --ink:#26215C; --muted:#5F5E5A; --line:#D3D1C7; --bg:#FAF9F5; --card:#FFFFFF; --accent:#534AB7;
+          --accent-soft:#EEEDFE; --ok:#0F6E56; --ok-soft:#E1F5EE; --warn:#993C1D; --warn-soft:#FAECE7; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--ink); background:var(--bg); }
+  header { padding:18px 24px 10px; border-bottom:1px solid var(--line); background:var(--card); }
+  h1 { font-size:20px; margin:0 0 4px; }
+  .label { font-size:12px; color:var(--muted); }
+  .badge { display:inline-block; font-size:11px; padding:2px 8px; border-radius:10px; background:var(--warn-soft); color:var(--warn); margin-left:6px; }
+  main { display:grid; grid-template-columns:minmax(320px, 400px) 1fr; gap:16px; padding:16px 24px 32px; }
+  @media (max-width: 900px) { main { grid-template-columns:1fr; padding:12px 16px; } }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin-bottom:14px; }
+  h2 { font-size:15px; margin:0 0 10px; }
+  h3 { font-size:13px; margin:12px 0 6px; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; }
+  .row { display:grid; grid-template-columns:1fr 120px; gap:8px; align-items:center; margin:5px 0; }
+  .row label small { display:block; color:var(--muted); font-size:11px; }
+  input, select { width:100%; padding:5px 7px; border:1px solid var(--line); border-radius:6px; font:inherit; background:#fff; color:var(--ink); }
+  table { border-collapse:collapse; width:100%; }
+  th, td { padding:4px 6px; border-bottom:1px solid var(--line); text-align:right; font-variant-numeric:tabular-nums; }
+  th:first-child, td:first-child { text-align:left; }
+  th { font-size:12px; color:var(--muted); font-weight:600; }
+  #siteTable input { width:70px; padding:3px 4px; }
+  .btnrow { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+  button { padding:7px 12px; border-radius:7px; border:1px solid var(--line); background:#fff; color:var(--ink); font:inherit; cursor:pointer; }
+  button.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+  button:disabled { opacity:.5; cursor:not-allowed; }
+  .tiles { display:grid; grid-template-columns:repeat(4, 1fr); gap:10px; margin-bottom:14px; }
+  @media (max-width: 900px) { .tiles { grid-template-columns:repeat(2, 1fr); } }
+  .tile { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:10px 12px; }
+  .tile .k { font-size:12px; color:var(--muted); display:block; }
+  .tile .v { font-size:22px; font-weight:600; display:block; font-variant-numeric:tabular-nums; }
+  .tile .s { font-size:11px; color:var(--muted); }
+  .status { font-size:12px; color:var(--muted); margin-top:8px; min-height:1.4em; }
+  .progress { height:6px; background:var(--accent-soft); border-radius:3px; overflow:hidden; margin-top:8px; }
+  .progress div { height:100%; width:0; background:var(--accent); transition:width .15s; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  @media (max-width: 1100px) { .grid2 { grid-template-columns:1fr; } }
+  svg text { font-family:inherit; }
+  .muted { color:var(--muted); }
+  .note { font-size:12px; color:var(--muted); background:var(--bg); border-left:3px solid var(--line); padding:6px 10px; margin-top:8px; }
+  .ok { color:var(--ok); } .bad { color:var(--warn); }
+  #xPersonas button[aria-pressed="true"] { background:var(--accent); border-color:var(--accent); color:#fff; }
+  .badge-ok { display:inline-block; margin:10px 0 4px; padding:4px 10px; border-radius:12px; font-size:12px; background:var(--ok-soft); color:var(--ok); }
+  .badge-ok.warn { background:var(--warn-soft); color:var(--warn); }
+  .xtext p { margin:8px 0; line-height:1.55; }
+  .xtext mark { background:var(--ok-soft); color:inherit; border-radius:3px; padding:0 2px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>rAInism: rainwater harvesting designer <span class="badge" id="modeBadge">offline</span></h1>
+  <div class="label" id="honesty"></div>
+</header>
+<main>
+<div>
+  <section class="card">
+    <h2>1 · Site <span class="muted" style="font-weight:400">(assumed case-study layout; editable)</span></h2>
+    <div style="overflow-x:auto"><table id="siteTable" aria-label="Roof areas and roof-to-tank distances"></table></div>
+    <div class="btnrow"><button type="button" id="addRoof">Add roof</button><button type="button" id="delRoof">Remove last roof</button></div>
+    <div class="row"><label for="runoff">Runoff coefficient</label><input type="number" id="runoff" step="0.01" min="0" max="1"></div>
+    <div class="row"><label for="ff">First flush + losses (mm/day)<small>MSMA 2012 6.4.2</small></label><input type="number" id="ff" step="0.1" min="0"></div>
+  </section>
+  <section class="card">
+    <h2>2 · Rainfall</h2>
+    <div class="row"><label for="rainSrc">Daily series</label><select id="rainSrc"><option value="jps">JPS 2024 (real)</option><option value="file">Upload daily CSV</option></select></div>
+    <input type="file" id="rainCsv" accept=".csv,.txt" hidden aria-label="Daily rainfall CSV (last column = mm)">
+    <div class="status" id="rainInfo"></div>
+  </section>
+  <section class="card">
+    <h2>3 · Demand (MSMA 2012 Table 6.1 / Ex. 6.B2)</h2>
+    <div class="row"><label for="workers">Workers<small>assumed headcount</small></label><input type="number" id="workers" min="0"></div>
+    <div class="row"><label for="flushes">Flushes per worker per day</label><input type="number" id="flushes" min="0" step="0.5"></div>
+    <div class="row"><label for="lpf">Litres per flush</label><input type="number" id="lpf" min="0" step="0.5"></div>
+    <div class="row"><label for="gmin">Garden watering (min/day)</label><input type="number" id="gmin" min="0"></div>
+    <div class="row"><label for="glpm">Hose flow (L/min)</label><input type="number" id="glpm" min="0"></div>
+    <div class="status" id="demandInfo"></div>
+  </section>
+  <section class="card">
+    <h2>4 · Prices (RM, illustrative)</h2>
+    <div class="row"><label for="vols">Tank volumes (m³)<small>comma separated</small></label><input type="text" id="vols"></div>
+    <div class="row"><label for="p0">Tank price per m³</label><input type="number" id="p0" min="0"></div>
+    <div class="row"><label for="cpipe">Pipe per metre</label><input type="number" id="cpipe" min="0"></div>
+    <div class="row"><label for="cconn">Connection per roof</label><input type="number" id="cconn" min="0"></div>
+  </section>
+  <section class="card">
+    <h2>5 · Goal and GA settings</h2>
+    <div class="row"><label for="target">Supply target (m³/yr)<small id="targetHint"></small></label><input type="number" id="target" min="0" step="50"></div>
+    <div class="row"><label for="budget">Budget (RM)</label><input type="number" id="budget" min="0" step="1000"></div>
+    <div class="row"><label for="sel">Selection</label><select id="sel"><option value="rank">Rank</option><option value="roulette">Roulette wheel</option><option value="tournament">Tournament</option></select></div>
+    <div class="row"><label for="cx">Crossover</label><select id="cx"><option value="one_point">One-point</option><option value="two_point">Two-point</option><option value="block_uniform">Block uniform</option></select></div>
+    <div class="row"><label for="mut">Mutation</label><select id="mut"><option value="random_reset">Random reset</option><option value="creep">Creep</option><option value="block_swap">Block swap</option></select></div>
+    <div class="row"><label for="pc">Crossover probability</label><input type="number" id="pc" min="0" max="1" step="0.05"></div>
+    <div class="row"><label for="pm">Mutation probability (per gene)</label><input type="number" id="pm" min="0" max="1" step="0.01"></div>
+    <div class="row"><label for="ps">Population size</label><input type="number" id="ps" min="4" step="2"></div>
+    <div class="row"><label for="gens">Generations</label><input type="number" id="gens" min="1"></div>
+    <div class="row"><label for="runs">Runs (seeds)</label><input type="number" id="runs" min="1" max="50"></div>
+    <div class="note" id="tunedNote"></div>
+    <div class="btnrow">
+      <button type="button" class="primary" id="runBtn">Run genetic algorithm</button>
+      <button type="button" id="stopBtn" disabled>Stop</button>
+      <button type="button" id="bestBtn">Show case-study best design</button>
+      <button type="button" id="resetBtn">Reset to case study</button>
+    </div>
+    <div class="progress" aria-hidden="true"><div id="bar"></div></div>
+    <div class="status" id="status" role="status">Ready.</div>
+  </section>
+</div>
+<div>
+  <div class="tiles">
+    <div class="tile"><span class="k">Cheapest design found</span><span class="v" id="tCost">–</span><span class="s" id="tCostS">illustrative prices</span></div>
+    <div class="tile"><span class="k">Rainwater supplied</span><span class="v" id="tSupply">–</span><span class="s" id="tSupplyS">m³ per year</span></div>
+    <div class="tile"><span class="k">Reliability</span><span class="v" id="tRel">–</span><span class="s">share of annual demand supplied</span></div>
+    <div class="tile"><span class="k">Overflow</span><span class="v" id="tOvf">–</span><span class="s" id="tOvfS">share of inflow spilled</span></div>
+  </div>
+  <section class="card">
+    <h2 id="layoutTitle">Site layout</h2>
+    <div id="layout" class="muted">Run the GA or show the case-study best design.</div>
+  </section>
+  <section class="card" id="explainCard">
+    <h2>Explanation for different readers (Generative AI)</h2>
+    <div class="row" style="grid-template-columns:1fr 2fr"><label for="xCase">Saved design</label><select id="xCase"></select></div>
+    <div class="row" style="grid-template-columns:1fr 2fr"><label for="xModel">Model</label><select id="xModel"></select></div>
+    <div class="btnrow" role="group" aria-label="Reader" id="xPersonas">
+      <button type="button" data-p="ENG">Engineer</button><button type="button" data-p="MGR">Facility manager</button><button type="button" data-p="LAY">Non-technical approver</button>
+    </div>
+    <div id="xBadge" class="badge-ok" role="status"></div>
+    <div id="xText" class="xtext"></div>
+    <div class="note" id="xNote"></div>
+  </section>
+  <div class="grid2">
+    <section class="card"><h2>Cost and supply by tank site</h2><table id="tankTable"></table><table id="costTable" style="margin-top:10px"></table></section>
+    <section class="card"><h2>Convergence (best feasible cost per generation)</h2><div id="chart" class="muted">No run yet.</div></section>
+  </div>
+  <section class="card"><h2>Runs</h2><div style="overflow-x:auto"><table id="runsTable"></table></div>
+    <div class="note">Each run starts from a different seeded random population. The GA finds a good design, not a proven optimum; compare the spread across runs.</div></section>
+</div>
+</main>
+<script>/* rAInism engine, JavaScript port of rwh_proto (inputs, chromosome, fitness, ga).
+   Same 2N+M chromosome, cost model, daily yield-after-spillage balance (1 mm first flush per day, demand split
+   by connected roof area), feasibility-first comparison and operators as the Python engine. The random number
+   generator differs from numpy's, so GA runs are reproducible from a seed but not identical to Python runs;
+   cost and supply of a given design are identical (checked by parity_check.py).
+   Works in the browser (window.RWH) and in Node (module.exports). */
+(function (root) {
+  "use strict";
+
+  // ---------- seeded random numbers (mulberry32) ----------
+  function makeRng(seed) {
+    let a = ((seed >>> 0) ^ 0x9E3779B9) >>> 0;
+    const next = () => {
+      a = (a + 0x6D2B79F5) >>> 0;
+      let t = a;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+    return { uniform: next, int: (lo, hi) => lo + Math.floor(next() * (hi - lo)) };   // int in [lo, hi)
+  }
+
+  // ---------- inputs ----------
+  /* MSMA 2nd ed. (DID, 2012) Table 6.1 / Example 6.B2 industrial archetype, m3/day */
+  function msmaDemand(d) {
+    const toilet = d.workers * d.flushesPerWorkerDay * d.litresPerFlush / 1000;
+    const garden = d.gardenMinutesPerDay * d.gardenLitresPerMinute / 1000;
+    return (d.serveToilet ? toilet : 0) + (d.serveGarden ? garden : 0);
+  }
+
+  // ---------- chromosome [c1,t1,...,cN,tN | V1..VM] ----------
+  const length = (N, M) => 2 * N + M;
+
+  function decode(x, N, M) {
+    const c = [], t = [], v = [], built = new Array(M).fill(false);
+    for (let i = 0; i < N; i++) { c.push(Math.round(x[2 * i])); t.push(Math.round(x[2 * i + 1]) - 1); }
+    for (let j = 0; j < M; j++) v.push(Math.round(x[2 * N + j]));
+    for (let i = 0; i < N; i++) if (c[i] === 1) built[t[i]] = true;
+    return { c, t, v, built };
+  }
+
+  function repair(x, N, M, L) {
+    const y = x.slice();
+    const clip = (g, lo, hi) => Math.min(hi, Math.max(lo, Math.round(g)));
+    for (let i = 0; i < N; i++) { y[2 * i] = clip(y[2 * i], 0, 1); y[2 * i + 1] = clip(y[2 * i + 1], 1, M); }
+    for (let j = 0; j < M; j++) y[2 * N + j] = clip(y[2 * N + j], 0, L - 1);
+    return y;
+  }
+
+  function phenotypeKey(x, N, M) {
+    const d = decode(x, N, M), parts = [];
+    for (let i = 0; i < N; i++) parts.push(d.c[i] === 1 ? d.t[i] : -1);
+    for (let j = 0; j < M; j++) parts.push(d.built[j] ? d.v[j] : -1);
+    return parts.join(",");
+  }
+
+  function randomIndividual(rng, N, M, L) {
+    const p = rng.uniform(), x = [];
+    for (let i = 0; i < N; i++) x.push(rng.uniform() < p ? 1 : 0, rng.int(1, M + 1));
+    for (let j = 0; j < M; j++) x.push(rng.int(0, L));
+    return x;
+  }
+
+  function initPopulation(n, N, M, L, rng) {
+    const pop = [], seen = new Set();
+    let tries = 0;
+    while (pop.length < n) {
+      const x = randomIndividual(rng, N, M, L), k = phenotypeKey(x, N, M);
+      if (++tries > 1000 * n) throw new Error("could not build enough distinct designs");
+      if (seen.has(k)) continue;
+      seen.add(k); pop.push(x);
+    }
+    return pop;
+  }
+
+  // ---------- fitness ----------
+  function costBreakdown(x, site, cat) {
+    const N = site.area.length, M = site.dist[0].length, d = decode(x, N, M);
+    let vol = 0, pipeLen = 0, nConn = 0;
+    for (let j = 0; j < M; j++) if (d.built[j]) vol += cat.volumes[d.v[j]];
+    for (let i = 0; i < N; i++) if (d.c[i] === 1) { pipeLen += site.dist[i][d.t[i]]; nConn++; }
+    const tank = vol * cat.pricePerM3, pipe = cat.cPipe * pipeLen, conn = cat.cConn * nConn;
+    return { tank, tankVolume: vol, pipe, pipeLength: pipeLen, connection: conn, nConnected: nConn,
+             total: tank + pipe + conn };
+  }
+
+  /* Daily YAS per built tank: Y = min(D, S_prev); S = min(S_prev + Q, V) - Y; tanks start empty.
+     Totals are over the series; annual = total / (days / 365). */
+  function simulate(x, site, cat, rain, keepDaily = false) {
+    const N = site.area.length, M = site.dist[0].length, d = decode(x, N, M);
+    const A = new Array(M).fill(0);
+    for (let i = 0; i < N; i++) if (d.c[i] === 1) A[d.t[i]] += site.area[i];
+    const Atot = A.reduce((s, v) => s + v, 0);
+    const out = { supply: 0, overflow: 0, inflow: 0, demand: site.demand * rain.length, perTank: [],
+                  daily: keepDaily ? rain.map(() => ({ supply: 0, storage: 0, overflow: 0 })) : null };
+    for (let j = 0; j < M; j++) {
+      const V = d.built[j] ? cat.volumes[d.v[j]] : 0;
+      const D = Atot > 0 ? site.demand * A[j] / Atot : 0;
+      const k = site.runoff * A[j] / 1000;
+      let S = 0, Y = 0, O = 0, Q = 0;
+      if (A[j] > 0) {
+        for (let t = 0; t < rain.length; t++) {
+          const r = rain[t] > site.firstFlushMm ? rain[t] - site.firstFlushMm : 0;
+          const q = k * r, y = D < S ? D : S, f = S + q, kept = f < V ? f : V;
+          O += f - kept; S = kept - y; Y += y; Q += q;
+          if (keepDaily) { const e = out.daily[t]; e.supply += y; e.storage += S; e.overflow += f - kept; }
+        }
+      }
+      out.supply += Y; out.overflow += O; out.inflow += Q;
+      out.perTank.push({ area: A[j], volume: V, demand: D, supply: Y, overflow: O, inflow: Q, built: d.built[j] });
+    }
+    return out;
+  }
+
+  function evaluate(x, site, cat, rain) {
+    const years = rain.length / 365, s = simulate(x, site, cat, rain), cb = costBreakdown(x, site, cat);
+    return { cost: cb.total, costBreakdown: cb, supplyM3yr: s.supply / years, demandM3yr: s.demand / years,
+             reliability: s.demand > 0 ? s.supply / s.demand : NaN, overflowM3yr: s.overflow / years,
+             overflowShare: s.inflow > 0 ? s.overflow / s.inflow : NaN, inflowM3yr: s.inflow / years,
+             perTank: s.perTank.map((t) => Object.assign({}, t, { supply: t.supply / years,
+               overflow: t.overflow / years, inflow: t.inflow / years })) };
+  }
+
+  // ---------- GA ----------
+  const SELECTIONS = ["rank", "roulette", "tournament"];
+  const CROSSOVERS = ["one_point", "two_point", "block_uniform"];
+  const MUTATIONS = ["random_reset", "creep", "block_swap"];
+
+  function violation(cost, supply, target, budget) {
+    return Math.max(0, target - supply) / Math.max(target, 1e-9) + Math.max(0, cost - budget) / Math.max(budget, 1e-9);
+  }
+  function better(a, b) {            // a, b = [violation, cost]
+    if (a[0] === 0 && b[0] === 0) return a[1] < b[1];
+    if (a[0] === 0 || b[0] === 0) return a[0] === 0;
+    return a[0] < b[0];
+  }
+  const fitnessScore = (v, c, budget) => (v === 0 ? 1 / (c + 1) : 0.5 / (budget + 1) / (1 + v));
+  const cmp = (a, b) => { const ka = a.v === 0 ? [0, a.cost] : [1, a.v], kb = b.v === 0 ? [0, b.cost] : [1, b.v];
+    return ka[0] - kb[0] || ka[1] - kb[1]; };
+
+  function crossover(a, b, N, M, kind, rng) {
+    const c1 = a.slice(), c2 = b.slice();
+    if (kind === "block_uniform") {
+      const blocks = [];
+      for (let i = 0; i < N; i++) blocks.push([2 * i, 2 * i + 2]);
+      for (let j = 0; j < M; j++) blocks.push([2 * N + j, 2 * N + j + 1]);
+      for (const [lo, hi] of blocks) if (rng.uniform() < 0.5) for (let g = lo; g < hi; g++) { c1[g] = b[g]; c2[g] = a[g]; }
+      return [c1, c2];
+    }
+    const L = a.length, n = kind === "one_point" ? 1 : 2, cuts = new Set();
+    while (cuts.size < n) cuts.add(rng.int(1, L));
+    let swap = false, prev = 0;
+    for (const cut of [...cuts].sort((p, q) => p - q).concat([L])) {
+      if (swap) for (let g = prev; g < cut; g++) { c1[g] = b[g]; c2[g] = a[g]; }
+      swap = !swap; prev = cut;
+    }
+    return [c1, c2];
+  }
+
+  const MUTATORS = {
+    random_reset(x, N, M, L, pm, rng) {
+      const y = x.slice();
+      for (let i = 0; i < N; i++) {
+        if (rng.uniform() < pm) y[2 * i] = rng.int(0, 2);
+        if (rng.uniform() < pm) y[2 * i + 1] = rng.int(1, M + 1);
+      }
+      for (let j = 0; j < M; j++) if (rng.uniform() < pm) y[2 * N + j] = rng.int(0, L);
+      return y;
+    },
+    creep(x, N, M, L, pm, rng) {
+      const y = x.slice();
+      for (let i = 0; i < N; i++) {
+        if (rng.uniform() < pm) y[2 * i] = 1 - y[2 * i];
+        if (rng.uniform() < pm && M > 1) {
+          const others = []; for (let j = 1; j <= M; j++) if (j !== Math.round(y[2 * i + 1])) others.push(j);
+          y[2 * i + 1] = others[rng.int(0, others.length)];
+        }
+      }
+      for (let j = 0; j < M; j++) if (rng.uniform() < pm) {
+        if (rng.uniform() < 0.8) y[2 * N + j] += rng.uniform() < 0.5 ? 1 : -1; else y[2 * N + j] = rng.int(0, L);
+      }
+      return y;
+    },
+    block_swap(x, N, M, L, pm, rng) {
+      const y = x.slice();
+      const swap = (p, q, w) => { for (let g = 0; g < w; g++) { const tmp = y[p + g]; y[p + g] = y[q + g]; y[q + g] = tmp; } };
+      for (let i = 0; i < N; i++) if (N > 1 && rng.uniform() < 2 * pm) {
+        let k = rng.int(0, N - 1); if (k >= i) k++; swap(2 * i, 2 * k, 2);
+      }
+      for (let j = 0; j < M; j++) if (M > 1 && rng.uniform() < pm) {
+        let k = rng.int(0, M - 1); if (k >= j) k++; swap(2 * N + j, 2 * N + k, 1);
+      }
+      return y;
+    },
+  };
+
+  class Evaluator {
+    constructor(site, cat, rain) {
+      Object.assign(this, { site, cat, rain, years: rain.length / 365, cache: new Map(), calls: 0, requests: 0,
+                            N: site.area.length, M: site.dist[0].length });
+    }
+    eval(x, key) {
+      this.requests++;
+      const k = key || phenotypeKey(x, this.N, this.M);
+      let hit = this.cache.get(k);
+      if (!hit) {
+        this.calls++;
+        hit = { cost: costBreakdown(x, this.site, this.cat).total,
+                supply: simulate(x, this.site, this.cat, this.rain).supply / this.years };
+        this.cache.set(k, hit);
+      }
+      return hit;
+    }
+  }
+
+  const DEFAULT_CFG = { popSize: 20, generations: 250, pCrossover: 0.6, pMutation: 0.02, nElite: 2,
+    eliminateDuplicates: true, selection: "rank", crossover: "one_point", mutation: "random_reset" };
+
+  /* Generator: yields once per generation (0..G) so a page can draw progress and cancel. */
+  function* runGA(target, ev, cfgIn, seed) {
+    const cfg = Object.assign({}, DEFAULT_CFG, cfgIn);
+    const N = ev.N, M = ev.M, L = ev.cat.volumes.length, budget = ev.site.budget, n = cfg.popSize;
+    const pm = cfg.pMutation != null ? cfg.pMutation : 1 / length(N, M);
+    const rng = makeRng(seed);
+    let evaluations = 0;
+    const score = (P) => P.map((x) => { evaluations++; const k = phenotypeKey(x, N, M), r = ev.eval(x, k);
+      return { x, key: k, cost: r.cost, supply: r.supply, v: violation(r.cost, r.supply, target, budget) }; });
+    let S = score(initPopulation(n, N, M, L, rng));
+    const history = [];
+    for (let gen = 0; gen <= cfg.generations; gen++) {
+      const order = S.map((_, i) => i).sort((i, j) => cmp(S[i], S[j]));
+      history.push({ v: S[order[0]].v, cost: S[order[0]].cost });
+      yield { gen, generations: cfg.generations, best: S[order[0]], history, evaluations };
+      if (gen === cfg.generations) break;
+      let probs = null;
+      if (cfg.selection === "rank") {
+        const w = new Array(n); order.forEach((idx, r) => { w[idx] = n - r; });
+        const tot = w.reduce((a, b) => a + b, 0); probs = w.map((v) => v / tot);
+      } else if (cfg.selection === "roulette") {
+        const F = S.map((s) => fitnessScore(s.v, s.cost, budget)), tot = F.reduce((a, b) => a + b, 0);
+        probs = F.map((v) => v / tot);
+      }
+      const pick = () => {
+        if (cfg.selection === "tournament") {
+          const i = rng.int(0, n), j = rng.int(0, n);
+          return better([S[i].v, S[i].cost], [S[j].v, S[j].cost]) ? S[i].x : S[j].x;
+        }
+        const r = rng.uniform(); let acc = 0;
+        for (let i = 0; i < n; i++) { acc += probs[i]; if (r < acc) return S[i].x; }
+        return S[n - 1].x;
+      };
+      const children = order.slice(0, cfg.nElite).map((i) => S[i].x.slice());
+      const seen = new Set(order.slice(0, cfg.nElite).map((i) => S[i].key));
+      let attempts = 0;
+      while (children.length < n) {
+        const p1 = pick(), p2 = pick();
+        const pair = rng.uniform() < cfg.pCrossover ? crossover(p1, p2, N, M, cfg.crossover, rng) : [p1.slice(), p2.slice()];
+        for (const o of pair) {
+          if (children.length >= n) break;
+          let child = repair(MUTATORS[cfg.mutation](o, N, M, L, pm, rng), N, M, L);
+          let k = phenotypeKey(child, N, M);
+          attempts++;
+          if (cfg.eliminateDuplicates && seen.has(k)) {
+            if (attempts <= 20 * n) continue;
+            while (seen.has(k)) { child = randomIndividual(rng, N, M, L); k = phenotypeKey(child, N, M); }
+          }
+          seen.add(k); children.push(child);
+        }
+      }
+      S = score(children);
+    }
+    const order = S.map((_, i) => i).sort((i, j) => cmp(S[i], S[j]));
+    const best = S[order[0]], fin = history[history.length - 1];
+    return { best, history, feasible: best.v === 0, generationsRun: history.length - 1, evaluations,
+             optimalGeneration: history.findIndex((h) => h.v === fin.v && h.cost === fin.cost) };
+  }
+
+  function runToEnd(target, ev, cfg, seed) {
+    const it = runGA(target, ev, cfg, seed);
+    let r = it.next();
+    while (!r.done) r = it.next();
+    return r.value;
+  }
+
+  const API = { makeRng, msmaDemand, length, decode, repair, phenotypeKey, randomIndividual, initPopulation,
+    costBreakdown, simulate, evaluate, violation, better, fitnessScore, crossover, MUTATORS, Evaluator, runGA,
+    runToEnd, DEFAULT_CFG, SELECTIONS, CROSSOVERS, MUTATIONS };
+  if (typeof module !== "undefined" && module.exports) module.exports = API;
+  else root.RWH = API;
+})(typeof window !== "undefined" ? window : globalThis);
+</script>
+<script>
+const DATA = {"honesty":"All results: assumed site layout, illustrative prices, real JPS 2024 rainfall (one year). Rainfall: JPS station Sg. Klang di Taman Sri Muda (3015084), 2024.","rain":{"label":"JPS 2024, Sg. Klang di Taman Sri Muda (real, cleaned)","values":[1.0,6.5,0.0,7.5,0.0,2.0,0.5,55.5,33.5,7.0,10.5,0.5,0.0,0.0,27.0,16.0,0.0,8.5,1.0,0.0,0.0,1.5,74.0,40.5,51.0,0.5,0.0,0.0,20.5,11.0,6.5,38.0,22.0,22.0,0.0,16.0,5.5,21.5,4.0,2.5,1.0,0.0,0.5,3.5,10.5,1.0,16.5,0.5,5.5,20.5,3.0,0.0,0.0,0.0,7.0,1.0,0.0,6.0,0.0,0.0,34.5,0.0,10.0,0.0,14.0,1.0,15.5,9.5,0.5,0.0,0.0,0.0,0.5,0.5,1.0,5.5,0.5,0.0,0.0,0.0,0.0,0.0,0.0,0.5,5.0,0.5,2.5,35.0,10.5,33.0,3.0,4.5,4.5,33.0,0.0,10.0,0.5,15.5,0.0,42.5,0.0,0.0,0.0,1.0,3.5,9.0,25.5,11.5,41.0,0.5,5.5,6.5,28.5,5.0,0.0,14.0,18.0,3.5,0.0,4.5,60.0,30.5,0.5,31.0,14.0,0.0,0.0,37.0,20.5,0.5,0.0,56.5,32.0,11.0,12.0,16.0,18.5,0.5,0.0,0.0,37.5,0.0,0.0,0.0,1.0,14.0,0.0,11.0,0.5,0.0,0.0,3.0,2.5,1.0,3.0,13.5,0.0,2.5,0.0,0.0,0.0,0.0,0.0,1.5,0.0,12.5,9.5,1.0,10.5,0.0,0.5,7.0,0.5,13.0,0.0,0.0,0.0,23.0,4.0,9.5,0.0,1.5,0.0,0.5,26.5,0.0,1.5,0.0,10.0,4.5,2.5,46.5,0.0,7.5,0.0,0.0,0.0,0.0,0.0,0.0,4.5,0.0,0.0,0.0,0.0,0.5,0.0,0.0,0.0,0.0,9.5,0.0,0.5,0.0,0.0,0.0,16.5,0.5,2.0,15.5,0.0,0.0,0.0,20.0,0.0,0.0,0.0,8.0,0.0,0.0,6.5,0.5,43.0,0.0,1.0,9.0,0.5,0.5,2.5,13.5,0.5,0.0,0.0,0.0,0.0,0.0,0.5,0.0,35.5,0.0,19.0,0.0,0.5,18.0,0.0,2.0,0.0,2.0,9.5,1.5,9.5,0.0,0.0,18.0,2.0,0.0,1.0,0.5,48.0,0.0,0.0,7.5,62.5,6.0,4.5,0.0,7.0,3.5,2.5,0.0,0.0,0.0,4.0,2.5,0.5,14.5,0.5,8.5,29.5,0.0,0.0,0.0,0.0,5.5,0.0,0.0,0.0,0.0,0.0,0.0,0.0,6.0,0.0,0.0,0.5,27.0,0.0,0.0,0.5,17.5,8.0,0.0,2.0,0.5,1.0,0.5,30.0,3.0,15.5,1.5,15.5,20.0,12.0,27.5,23.0,18.0,8.0,47.5,10.0,21.0,0.0,19.0,30.0,17.0,0.0,2.5,3.5,0.5,4.0,0.0,0.0,0.0,4.5,5.5,3.0,0.0,0.0,0.0,0.0,0.0,0.0,57.5,15.5,6.0,40.0,1.0,10.0,19.5,0.5,3.0,9.5,23.5,16.5,0.5,51.5,0.0]},"defaults":{"site":{"area":[1200.0,800.0,1500.0,950.0,700.0,1100.0,900.0,1300.0],"dist":[[15.0,40.0,85.0],[30.0,25.0,60.0],[50.0,10.0,45.0],[12.0,55.0,90.0],[65.0,35.0,20.0],[70.0,15.0,30.0],[80.0,20.0,25.0],[95.0,50.0,10.0]],"roofIds":["R1","R2","R3","R4","R5","R6","R7","R8"],"tankIds":["T1","T2","T3"]},"runoff":1.0,"firstFlushMm":1.0,"demand":{"workers":300,"flushesPerWorkerDay":5,"litresPerFlush":9,"gardenMinutesPerDay":40,"gardenLitresPerMinute":20},"prices":{"volumes":[5.0,10.0,15.0,20.0,25.0,30.0,35.0,40.0,45.0,50.0,55.0,60.0],"pricePerM3":400.0,"cPipe":50.0,"cConn":1500.0},"target":3750,"budget":150000.0,"runs":10,"targetNote":"knee from run 20261204-0303-jps2024","ga":{"selection":"rank","crossover":"block_uniform","mutation":"random_reset","pCrossover":0.6,"pMutation":0.02,"popSize":80,"generations":62},"gaNote":"Defaults = tuned configuration from run 20261204-0303-jps2024 (SM = Rank, CM = Block uniform, MM = Random reset, PC = 0.6, PM = 0.02, PS = 80, 62 generations). The browser engine uses its own random generator, so individual runs differ from the Python runs; cost and supply of any design are identical (parity check)."},"best":{"x":[0,2,0,2,1,2,0,1,0,2,1,2,0,1,1,3,11,6,4],"run":"20261204-0303-jps2024","seed":"100"},"explanations":{"folder":"runs/20261204-0303-jps2024/genai/20261204-1431","created":"2026-12-04T14:32:00","strategy":"zs","label":"assumed site layout, illustrative prices, real JPS 2024 rainfall (one year)","models":{"M1":{"id":"gemini-3.5-flash-lite","note":"recommended: best in the O3 tests"},"M2":{"id":"openai/gpt-oss-120b","note":"large open model"},"M3":{"id":"openai/gpt-oss-20b","note":"small open model"}},"texts":{"M1":{"ENG":{"text":"The optimized rainwater harvesting design utilizes tank site T2 with a volume of 35 m\u00b3 and tank site T3 with a volume of 25 m\u00b3. Roofs R3 and R6 connect to tank T2, and roof R8 connects to tank T3. The total number of built tanks is 2, connected to 3 roofs. \n\nThe annual supply is 3,769 m\u00b3/yr, meeting the target of 3,750 m\u00b3/yr. Reliability is 72%, defined as the share of the annual demand that rainwater supplies. The overflow is 6,375 m\u00b3/yr. The annual demand is 5,220 m\u00b3/yr, consisting of toilet flushing and garden watering, 14.3 m\u00b3/day. \n\nKey assumptions include a runoff coefficient of 1.0, first flush of 1 mm per rain day, water balance of yield-after-spillage, and rainfall sourced from JPS Malaysia, Sg. Klang di Taman Sri Muda, 2024 (real). \n\nFinancial figures are included for cost evaluation, noting that tanks cost RM24,000, pipes cost RM1,750, other costs are RM4,500, and the total cost is RM30,250 against a budget of RM150,000. These RM figures are illustrative. The cost label is illustrative, and prices are assumed, illustrative.","source":"llm attempt 1","fallback":false,"attempts":1,"api_failed":false,"matched":["RM150,000","RM30,250","RM24,000","RM1,750","RM4,500","3,750","5,220","3,769","6,375","2024","14.3","1.0","72%","35","R6","R3","R8","T2","T3","25","1","2","3"],"numbers":25},"LAY":{"text":"You should approve the design because it meets the target. The annual supply is 3,769 m\u00b3/yr against the target of 3,750 m\u00b3/yr. \n\nThe recommended design builds tank sites T2 with a volume of 35 m\u00b3 and T3 with a volume of 25 m\u00b3. Roofs R3 and R6 connect to tank T2, and roof R8 connects to tank T3. \n\nMoney figures like tanks_rm at RM24,000, pipes_rm at RM1,750, other_rm at RM4,500, and total_rm at RM30,250 within a budget_rm of RM150,000 are illustrative. \n\nOne limitation is that prices are illustrative, not supplier quotes.","source":"llm attempt 1","fallback":false,"attempts":1,"api_failed":false,"matched":["RM150,000","RM30,250","RM24,000","RM4,500","RM1,750","3,769","3,750","One","R3","T3","R6","25","R8","35","T2"],"numbers":17},"MGR":{"text":"Is this system worth the money for your facility? The total cost is RM30,250, which includes RM24,000 for tanks and RM1,750 for pipes. This total cost is within the budget of RM150,000. Please note that the RM figures are illustrative. \n\nThe recommended design is built using tank sites T2 and T3. Roofs R3 and R6 connect to tank site T2, and roof R8 connects to tank site T3. \n\nRegarding performance, the annual supply is 3,769 m\u00b3/yr, which meets the target of 3,750 m\u00b3/yr. \n\nA limitation of this design is that it uses one year of rainfall only (2024).","source":"llm attempt 1","fallback":false,"attempts":1,"api_failed":false,"matched":["RM150,000","RM30,250","RM24,000","RM1,750","3,769","3,750","2024","one","R3","T3","R6","R8","T2"],"numbers":15}},"M2":{"ENG":{"text":"The design builds tank sites T2 with volume\u202f35\u202fm\u00b3 and T3 with volume\u202f25\u202fm\u00b3. Roof\u202fR3 and roof\u202fR6 connect to T2, and roof\u202fR8 connects to T3; the pipe network totals 35\u202fm and comprises 10\u202fm from R3 to T2, 15\u202fm from R6 to T2 and 10\u202fm from R8 to T3. The three connected roofs supply 2,407\u202fm\u00b3/yr to T2 and 1,362\u202fm\u00b3/yr to T3, giving an annual supply of 3,769\u202fm\u00b3/yr against the target of 3,750\u202fm\u00b3/yr, so the target is met. Reliability is 72\u202f% defined as the share of the annual demand that rainwater supplies; the annual demand is 5,220\u202fm\u00b3. Overflow is 6,375\u202fm\u00b3/yr, representing 63\u202f% of the captured volume. One key assumption is the rainfall source: JPS Malaysia, Sg. Klang di Taman Sri Muda, 2024 (real). The RM figures are illustrative; the total cost shown is RM30,250 and the design is within the budget of RM150,000. With the stated assumptions and a single\u2011year rainfall record, the design is feasible and correctly sized.","source":"llm attempt 1","fallback":false,"attempts":1,"api_failed":false,"matched":["RM150,000","RM30,250","1,362","3,750","three","5,220","3,769","2,407","6,375","2024","One","63%","72%","35","R6","R3","15","R8","T3","25","10","T2"],"numbers":34},"LAY":{"text":"The design meets the supply target. The system will deliver an annual supply of\u202f3,769\u202fm\u00b3/yr against a target of\u202f3,750\u202fm\u00b3/yr, so the goal is achieved. Two tanks are built:\u202fT2\u202f(35\u202fm\u00b3) connected to roofs\u202fR3\u202fand\u202fR6, and\u202fT3\u202f(25\u202fm\u00b3) connected to roof\u202fR8. The total pipe length is\u202f35\u202fm and the cost is\u202fRM30,250, which is within the budget of\u202fRM150,000. The RM figures are illustrative. One limitation is that the performance is based on only one year of rainfall (2024). With these facts, the recommendation is to approve the design.","source":"llm attempt 1","fallback":false,"attempts":1,"api_failed":false,"matched":["RM150,000","RM30,250","3,769","3,750","2024","one","One","Two","R3","T3","R6","25","R8","35","T2"],"numbers":16},"MGR":{"text":"The design builds tanks at sites T2 and T3, connecting roofs R3, R6 and R8. The total cost is RM30,250. The tank cost is RM24,000 and the pipe cost is RM1,750, with other items costing RM4,500. The project is within the budget of RM150,000. The system supplies 3,769 m\u00b3/yr, which exceeds the target of 3,750 m\u00b3/yr. One limitation is that prices are illustrative, not supplier quotes. The RM figures are illustrative.","source":"llm attempt 2","fallback":false,"attempts":2,"api_failed":false,"matched":["RM150,000","RM30,250","RM24,000","RM4,500","RM1,750","3,769","3,750","One","R3","T3","R6","R8","T2"],"numbers":13}},"M3":{"ENG":{"text":"The design builds two tanks: T2 holds 35\u202fm\u00b3 and receives runoff from roofs R3 and R6, supplying 2,407\u202fm\u00b3/yr; T3 holds 25\u202fm\u00b3 and receives runoff from roof R8, supplying 1,362\u202fm\u00b3/yr. The total annual supply is 3,769\u202fm\u00b3/yr, which meets the target of 3,750\u202fm\u00b3/yr. Reliability is 72\u202f%, defined as the share of the annual demand that rainwater supplies. The annual overflow is 6,375\u202fm\u00b3/yr, representing 63\u202f% of the total runoff. The design uses 35\u202fm of pipe, connecting R3 to T2 over 10\u202fm, R6 to T2 over 15\u202fm, and R8 to T3 over 10\u202fm. Unconnected roofs R1, R2, R4, R5, and R7 are not linked to any tank. The tank site T1 remains unused. The rainfall assumption is JPS Malaysia, Sg. Klang di Taman Sri Muda, 2024 (real). The RM figures are illustrative. The design is feasible and correctly sized, meeting the target supply and maintaining the defined reliability while accounting for overflow.","source":"llm attempt 1","fallback":false,"attempts":1,"api_failed":false,"matched":["1,362","3,750","3,769","2,407","6,375","2024","two","63%","72%","35","R1","R6","R2","R3","15","T1","R8","R7","T3","R5","25","10","T2","R4"],"numbers":32},"LAY":{"text":"The design meets the supply target. The two tanks built \u2013 T2 connected to roofs R3 and R6, and T3 connected to roof R8 \u2013 together provide an annual supply of 3,769\u202fm\u00b3/yr, which is above the target of 3,750\u202fm\u00b3/yr. The total cost is RM30,250, well within the RM150,000 budget, and the RM figures are illustrative.\n\nThe design uses 35\u202fm of pipe, linking the three connected roofs to the two tanks. The unconnected roofs R1, R2, R4, R5 and R7 are not used in this configuration. The annual overflow is 6,375\u202fm\u00b3/yr, representing 63\u202f% of the annual demand of 5,220\u202fm\u00b3/yr, so the system will spill a large portion of the captured rainwater.\n\nA key limitation is that the performance figures are based on one year of rainfall data from 2024. Future rainfall variability could affect the reliability of the supply, which is currently 72\u202f%. Approve the design, noting that the figures are illustrative and that the system may need adjustment if rainfall patterns change.","source":"llm attempt 1","fallback":false,"attempts":1,"api_failed":false,"matched":["RM150,000","RM30,250","3,750","three","5,220","3,769","6,375","2024","two","one","63%","72%","35","R1","R6","R2","R3","R8","R7","T3","R5","T2","R4"],"numbers":24},"MGR":{"text":"The project cost is RM30,250, which is well within the RM150,000 budget. The cost is broken down into RM24,000 for the tanks, RM1,750 for the pipes, and RM4,500 for other items. The design builds two tanks: T2, which holds 35\u202fm\u00b3 and connects to roofs R3 and R6, and T3, which holds 25\u202fm\u00b3 and connects to roof R8. The total pipe length is 35\u202fm. The annual supply of rainwater is 3,769\u202fm\u00b3/yr, which meets the target of 3,750\u202fm\u00b3/yr. The system therefore delivers the required amount of water for toilet flushing and garden watering. A limitation of the study is that it uses only one year of rainfall data (2024). The figures are illustrative and do not reflect actual supplier quotes.","source":"llm attempt 1","fallback":false,"attempts":1,"api_failed":false,"matched":["RM150,000","RM30,250","RM24,000","RM4,500","RM1,750","3,769","3,750","2024","two","one","R3","T3","R6","25","R8","35","T2"],"numbers":18}}}},"cases":[{"name":"Case study: knee target","run":"20261204-0303-jps2024","x":[0,2,0,2,1,2,0,1,0,2,1,2,0,1,1,3,11,6,4],"target":3750.0,"budget":150000.0,"explanations":{"folder":"runs/20261204-0303-jps2024/genai/20261204-1431","created":"2026-12-04T14:32:00","strategy":"zs","label":"assumed site layout, illustrative prices, real JPS 2024 rainfall (one year)","models":{"M1":{"id":"gemini-3.5-flash-lite","note":"recommended: best in the O3 tests"},"M2":{"id":"openai/gpt-oss-120b","note":"large open model"},"M3":{"id":"openai/gpt-oss-20b","note":"small open model"}},"texts":{"M1":{"ENG":{"text":"The optimized rainwater harvesting design utilizes tank site T2 with a volume of 35 m\u00b3 and tank site T3 with a volume of 25 m\u00b3. Roofs R3 and R6 connect to tank T2, and roof R8 connects to tank T3. The total number of built tanks is 2, connected to 3 roofs. \n\nThe annual supply is 3,769 m\u00b3/yr, meeting the target of 3,750 m\u00b3/yr. Reliability is 72%, defined as the share of the annual demand that rainwater supplies. The overflow is 6,375 m\u00b3/yr. The annual demand is 5,220 m\u00b3/yr, consisting of toilet flushing and garden watering, 14.3 m\u00b3/day. \n\nKey assumptions include a runoff coefficient of 1.0, first flush of 1 mm per rain day, water balance of yield-after-spillage, and rainfall sourced from JPS Malaysia, Sg. Klang di Taman Sri Muda, 2024 (real). \n\nFinancial figures are included for cost evaluation, noting that tanks cost RM24,000, pipes cost RM1,750, other costs are RM4,500, and the total cost is RM30,250 against a budget of RM150,000. These RM figures are illustrative. The cost label is illustrative, and prices are assumed, illustrative.","source":"llm attempt 1","fallback":false,"attempts":1,"api_failed":false,"matched":["RM150,000","RM30,250","RM24,000","RM1,750","RM4,500","3,750","5,220","3,769","6,375","2024","14.3","1.0","72%","35","R6","R3","R8","T2","T3","25","1","2","3"],"numbers":25},"LAY":{"text":"You should approve the design because it meets the target. The annual supply is 3,769 m\u00b3/yr against the target of 3,750 m\u00b3/yr. \n\nThe recommended design builds tank sites T2 with a volume of 35 m\u00b3 and T3 with a volume of 25 m\u00b3. Roofs R3 and R6 connect to tank T2, and roof R8 connects to tank T3. \n\nMoney figures like tanks_rm at RM24,000, pipes_rm at RM1,750, other_rm at RM4,500, and total_rm at RM30,250 within a budget_rm of RM150,000 are illustrative. \n\nOne limitation is that prices are illustrative, not supplier quotes.","source":"llm attempt 1","fallback":false,"attempts":1,"api_failed":false,"matched":["RM150,000","RM30,250","RM24,000","RM4,500","RM1,750","3,769","3,750","One","R3","T3","R6","25","R8","35","T2"],"numbers":17},"MGR":{"text":"Is this system worth the money for your facility? The total cost is RM30,250, which includes RM24,000 for tanks and RM1,750 for pipes. This total cost is within the budget of RM150,000. Please note that the RM figures are illustrative. \n\nThe recommended design is built using tank sites T2 and T3. Roofs R3 and R6 connect to tank site T2, and roof R8 connects to tank site T3. \n\nRegarding performance, the annual supply is 3,769 m\u00b3/yr, which meets the target of 3,750 m\u00b3/yr. \n\nA limitation of this design is that it uses one year of rainfall only (2024).","source":"llm attempt 1","fallback":false,"attempts":1,"api_failed":false,"matched":["RM150,000","RM30,250","RM24,000","RM1,750","3,769","3,750","2024","one","R3","T3","R6","R8","T2"],"numbers":15}},"M2":{"ENG":{"text":"The design builds tank sites T2 with volume\u202f35\u202fm\u00b3 and T3 with volume\u202f25\u202fm\u00b3. Roof\u202fR3 and roof\u202fR6 connect to T2, and roof\u202fR8 connects to T3; the pipe network totals 35\u202fm and comprises 10\u202fm from R3 to T2, 15\u202fm from R6 to T2 and 10\u202fm from R8 to T3. The three connected roofs supply 2,407\u202fm\u00b3/yr to T2 and 1,362\u202fm\u00b3/yr to T3, giving an annual supply of 3,769\u202fm\u00b3/yr against the target of 3,750\u202fm\u00b3/yr, so the target is met. Reliability is 72\u202f% defined as the share of the annual demand that rainwater supplies; the annual demand is 5,220\u202fm\u00b3. Overflow is 6,375\u202fm\u00b3/yr, representing 63\u202f% of the captured volume. One key assumption is the rainfall source: JPS Malaysia, Sg. Klang di Taman Sri Muda, 2024 (real). The RM figures are illustrative; the total cost shown is RM30,250 and the design is within the budget of RM150,000. With the stated assumptions and a single\u2011year rainfall record, the design is feasible and correctly sized.","source":"llm attempt 1","fallback":false,"attempts":1,"api_failed":false,"matched":["RM150,000","RM30,250","1,362","3,750","three","5,220","3,769","2,407","6,375","2024","One","63%","72%","35","R6","R3","15","R8","T3","25","10","T2"],"numbers":34},"LAY":{"text":"The design meets the supply target. The system will deliver an annual supply of\u202f3,769\u202fm\u00b3/yr against a target of\u202f3,750\u202fm\u00b3/yr, so the goal is achieved. Two tanks are built:\u202fT2\u202f(35\u202fm\u00b3) connected to roofs\u202fR3\u202fand\u202fR6, and\u202fT3\u202f(25\u202fm\u00b3) connected to roof\u202fR8. The total pipe length is\u202f35\u202fm and the cost is\u202fRM30,250, which is within the budget of\u202fRM150,000. The RM figures are illustrative. One limitation is that the performance is based on only one year of rainfall (2024). With these facts, the recommendation is to approve the design.","source":"llm attempt 1","fallback":false,"attempts":1,"api_failed":false,"matched":["RM150,000","RM30,250","3,769","3,750","2024","one","One","Two","R3","T3","R6","25","R8","35","T2"],"numbers":16},"MGR":{"text":"The design builds tanks at sites T2 and T3, connecting roofs R3, R6 and R8. The total cost is RM30,250. The tank cost is RM24,000 and the pipe cost is RM1,750, with other items costing RM4,500. The project is within the budget of RM150,000. The system supplies 3,769 m\u00b3/yr, which exceeds the target of 3,750 m\u00b3/yr. One limitation is that prices are illustrative, not supplier quotes. The RM figures are illustrative.","source":"llm attempt 2","fallback":false,"attempts":2,"api_failed":false,"matched":["RM150,000","RM30,250","RM24,000","RM4,500","RM1,750","3,769","3,750","One","R3","T3","R6","R8","T2"],"numbers":13}},"M3":{"ENG":{"text":"The design builds two tanks: T2 holds 35\u202fm\u00b3 and receives runoff from roofs R3 and R6, supplying 2,407\u202fm\u00b3/yr; T3 holds 25\u202fm\u00b3 and receives runoff from roof R8, supplying 1,362\u202fm\u00b3/yr. The total annual supply is 3,769\u202fm\u00b3/yr, which meets the target of 3,750\u202fm\u00b3/yr. Reliability is 72\u202f%, defined as the share of the annual demand that rainwater supplies. The annual overflow is 6,375\u202fm\u00b3/yr, representing 63\u202f% of the total runoff. The design uses 35\u202fm of pipe, connecting R3 to T2 over 10\u202fm, R6 to T2 over 15\u202fm, and R8 to T3 over 10\u202fm. Unconnected roofs R1, R2, R4, R5, and R7 are not linked to any tank. The tank site T1 remains unused. The rainfall assumption is JPS Malaysia, Sg. Klang di Taman Sri Muda, 2024 (real). The RM figures are illustrative. The design is feasible and correctly sized, meeting the target supply and maintaining the defined reliability while accounting for overflow.","source":"llm attempt 1","fallback":false,"attempts":1,"api_failed":false,"matched":["1,362","3,750","3,769","2,407","6,375","2024","two","63%","72%","35","R1","R6","R2","R3","15","T1","R8","R7","T3","R5","25","10","T2","R4"],"numbers":32},"LAY":{"text":"The design meets the supply target. The two tanks built \u2013 T2 connected to roofs R3 and R6, and T3 connected to roof R8 \u2013 together provide an annual supply of 3,769\u202fm\u00b3/yr, which is above the target of 3,750\u202fm\u00b3/yr. The total cost is RM30,250, well within the RM150,000 budget, and the RM figures are illustrative.\n\nThe design uses 35\u202fm of pipe, linking the three connected roofs to the two tanks. The unconnected roofs R1, R2, R4, R5 and R7 are not used in this configuration. The annual overflow is 6,375\u202fm\u00b3/yr, representing 63\u202f% of the annual demand of 5,220\u202fm\u00b3/yr, so the system will spill a large portion of the captured rainwater.\n\nA key limitation is that the performance figures are based on one year of rainfall data from 2024. Future rainfall variability could affect the reliability of the supply, which is currently 72\u202f%. Approve the design, noting that the figures are illustrative and that the system may need adjustment if rainfall patterns change.","source":"llm attempt 1","fallback":false,"attempts":1,"api_failed":false,"matched":["RM150,000","RM30,250","3,750","three","5,220","3,769","6,375","2024","two","one","63%","72%","35","R1","R6","R2","R3","R8","R7","T3","R5","T2","R4"],"numbers":24},"MGR":{"text":"The project cost is RM30,250, which is well within the RM150,000 budget. The cost is broken down into RM24,000 for the tanks, RM1,750 for the pipes, and RM4,500 for other items. The design builds two tanks: T2, which holds 35\u202fm\u00b3 and connects to roofs R3 and R6, and T3, which holds 25\u202fm\u00b3 and connects to roof R8. The total pipe length is 35\u202fm. The annual supply of rainwater is 3,769\u202fm\u00b3/yr, which meets the target of 3,750\u202fm\u00b3/yr. The system therefore delivers the required amount of water for toilet flushing and garden watering. A limitation of the study is that it uses only one year of rainfall data (2024). The figures are illustrative and do not reflect actual supplier quotes.","source":"llm attempt 1","fallback":false,"attempts":1,"api_failed":false,"matched":["RM150,000","RM30,250","RM24,000","RM4,500","RM1,750","3,769","3,750","2024","two","one","R3","T3","R6","25","R8","35","T2"],"numbers":18}}}}},{"name":"Scenario: rainwater covers 50% of annual demand","run":"20261204-1438-ga-scenario-half-demand","x":[0,2,0,2,1,2,0,1,0,1,0,2,0,3,1,3,3,2,3],"target":2609.8,"budget":150000.0,"explanations":{"folder":"runs/scenarios/20261204-1438-ga-scenario-half-demand/genai/20261204-1438","created":"2026-12-04T14:38:33","strategy":"zs","label":"assumed site layout, illustrative prices, real JPS 2024 rainfall (one year)","models":{"M1":{"id":"gemini-3.5-flash-lite","note":"recommended: best in the O3 tests"},"M2":{"id":"openai/gpt-oss-120b","note":"large open model"},"M3":{"id":"openai/gpt-oss-20b","note":"small open model"}},"texts":{"M1":{"ENG":{"text":"For this optimised rainwater harvesting design, the recommended design is built on tank sites T2 and T3. Tank site T2 has a volume of 15 m\u00b3 and connects to roof R3. Tank site T3 has a volume of 20 m\u00b3 and connects to roof R8. \n\nThe annual supply is 2,765 m\u00b3/yr, meeting the target of 2,610 m\u00b3/yr. The reliability is 53%, defined as the share of the annual demand that rainwater supplies. The overflow is 4,525 m\u00b3/yr. One key assumption is the rainfall source: JPS Malaysia, Sg. Klang di Taman Sri Muda, 2024 (real). \n\nAll cost figures, including RM14,000 for tanks, RM1,000 for pipes, RM3,000 for other costs, and the total of RM18,000 against the budget of RM150,000, are illustrative.","source":"llm attempt 1","fallback":false,"attempts":1,"api_failed":false,"matched":["RM150,000","RM18,000","RM14,000","RM3,000","RM1,000","2,610","2,765","4,525","2024","One","53%","R3","T3","20","15","R8","T2"],"numbers":19},"LAY":{"text":"You should approve the design because it meets the supply target. The annual supply is 2,765 m\u00b3/yr against the target of 2,610 m\u00b3/yr. \n\nThe recommended design uses tank sites T2 and T3. Roof R3 connects to tank T2, and roof R8 connects to tank T3. Tank site T1 is unused. \n\nAll money figures, including the total of RM18,000 against the budget of RM150,000, are illustrative. \n\nA limitation of this design is that it uses one year of rainfall only (2024).","source":"llm attempt 1","fallback":false,"attempts":1,"api_failed":false,"matched":["RM150,000","RM18,000","2,610","2,765","2024","one","R3","T3","R8","T2","T1"],"numbers":13},"MGR":{"text":"Is it worth the money? The total cost is RM18,000, which includes RM14,000 for tanks and RM1,000 for pipes. This total cost is within the budget of RM150,000. Please note that the RM figures are illustrative. \n\nThe recommended design is built using tank sites T2 and T3, where roof R3 connects to tank T2 and roof R8 connects to tank T3. \n\nThe annual supply is 2,765 m\u00b3/yr, which meets the target of 2,610 m\u00b3/yr. One limitation is that the analysis uses one year of rainfall only (2024).","source":"llm attempt 1","fallback":false,"attempts":1,"api_failed":false,"matched":["RM150,000","RM18,000","RM14,000","RM1,000","2,610","2,765","2024","one","One","R3","T3","R8","T2"],"numbers":15}},"M2":{"ENG":{"text":"The design builds tank site T2 with volume\u202f15\u202fm\u00b3 serving roof\u202fR3 and tank site T3 with volume\u202f20\u202fm\u00b3 serving roof\u202fR8; the two tanks are linked by 10\u202fm pipe each, giving a total pipe length of\u202f20\u202fm. The connected roofs count is\u202f2 and the built tanks count is\u202f2, matching the design summary. Annual supply from the two tanks is\u202f1,314\u202fm\u00b3/yr from T2 and\u202f1,451\u202fm\u00b3/yr from T3, giving a combined annual supply of\u202f2,765\u202fm\u00b3/yr, which exceeds the target of\u202f2,610\u202fm\u00b3/yr, so the design meets the target. Reliability is\u202f53\u202f% defined as the share of the annual demand that rainwater supplies. Overflow is\u202f4,525\u202fm\u00b3/yr, representing an overflow share of\u202f62\u202f%. The key rainfall assumption is \u201cJPS Malaysia, Sg. Klang di Taman Sri Muda, 2024 (real)\u201d. The RM figures are illustrative; costs are shown as RM14,000 for tanks, RM1,000 for pipes, RM3,000 other, total RM18,000, well within the budget of RM150,000. With the stated assumptions and the single\u2011year rainfall basis, the design is feasible and correctly sized.","source":"llm attempt 1","fallback":false,"attempts":1,"api_failed":false,"matched":["RM150,000","RM18,000","RM14,000","RM1,000","RM3,000","1,451","2,610","2,765","4,525","1,314","2024","two","62%","53%","R3","20","15","R8","T3","10","T2","2"],"numbers":27},"LAY":{"text":"The design meets the supply target. It delivers an annual supply of 2,765 m\u00b3/yr against a target of 2,610 m\u00b3/yr, so the goal is achieved. The two tanks that are built are T2, linked to roof R3, and T3, linked to roof R8. Together they provide 1,314 m\u00b3/yr from T2 and 1,451 m\u00b3/yr from T3, giving the total of 2,765 m\u00b3/yr. The total cost is RM14,000 for tanks, RM1,000 for pipes and RM3,000 for other items, a sum of RM18,000, which is within the budget of RM150,000; the RM figures are illustrative. One limitation is that the analysis uses only one year of rainfall (2024), so performance may differ in other years.","source":"llm attempt 1","fallback":false,"attempts":1,"api_failed":false,"matched":["RM150,000","RM18,000","RM14,000","RM3,000","RM1,000","1,451","2,610","1,314","2,765","2024","two","one","One","R3","T3","R8","T2"],"numbers":20},"MGR":{"text":"The proposed rainwater system will cost **RM18,000** in total, made up of **RM14,000** for the two tanks and **RM1,000** for the pipe network, with an additional **RM3,000** for other items. The cost is well within the **RM150,000** budget, as the fact sheet confirms the project is \u201cwithin_budget: true\u201d. The design builds tanks at **T2** (15\u202fm\u00b3) and **T3** (20\u202fm\u00b3); roof **R3** feeds **T2** and roof **R8** feeds **T3**, using a total of **20\u202fm** of pipe. The system will deliver **2,765\u202fm\u00b3/yr**, exceeding the target of **2,610\u202fm\u00b3/yr**, so it meets the performance goal. A limitation is that the analysis is based on \u201cone year of rainfall only (2024)\u201d. The RM figures are illustrative. This configuration provides a clear, budget\u2011friendly way to capture rainwater for toilet flushing and garden watering, with supply above the required level, while acknowledging the single\u2011year rainfall assumption.","source":"llm attempt 1","fallback":false,"attempts":1,"api_failed":false,"matched":["RM150,000","RM18,000","RM14,000","RM3,000","RM1,000","2,610","2,765","2024","two","one","R3","T3","20","15","R8","T2"],"numbers":19}},"M3":{"ENG":{"text":"The design builds two tanks: T2 with a volume of 15\u202fm\u00b3 connected to roof R3, and T3 with a volume of 20\u202fm\u00b3 connected to roof R8. The pipes are 10\u202fm long each, giving a total pipe length of 20\u202fm. The annual supply from the two tanks is 1,314\u202fm\u00b3/yr from T2 and 1,451\u202fm\u00b3/yr from T3, totaling 2,765\u202fm\u00b3/yr. This exceeds the target of 2,610\u202fm\u00b3/yr, so the design meets the target. Reliability is 53\u202f%, defined as the share of the annual demand that rainwater supplies. The overflow is 4,525\u202fm\u00b3/yr, which is 62\u202f% of the annual demand of 5,220\u202fm\u00b3/yr. The key assumption is that the rainfall data come from JPS Malaysia, Sg. Klang di Taman Sri Muda, 2024 (real). The RM figures are illustrative. The design is feasible and correctly sized, providing the required supply while staying within the budget of RM150,000.","source":"llm attempt 1","fallback":false,"attempts":1,"api_failed":false,"matched":["RM150,000","1,451","1,314","2,610","5,220","2,765","4,525","2024","two","62%","53%","R3","T3","10","20","15","R8","T2"],"numbers":22},"LAY":{"text":"The design meets the supply target. The two tanks built \u2013 T2 connected to roof R3 and T3 connected to roof R8 \u2013 together provide an annual supply of 2,765\u202fm\u00b3/yr, which is above the target of 2,610\u202fm\u00b3/yr. The total cost is RM18,000, well within the budget of RM150,000, and the RM figures are illustrative.\n\nThe design uses 15\u202fm\u00b3 at T2 and 20\u202fm\u00b3 at T3, with 10\u202fm of pipe from each roof to its tank, for a total of 20\u202fm of pipe. Two roofs are connected, leaving R1, R2, R4, R5, R6 and R7 unconnected. The annual demand is 5,220\u202fm\u00b3/yr, and the system supplies 53\u202f% of that demand, with 4,525\u202fm\u00b3/yr overflowing.\n\nA risk is that the performance data come from only one year of rainfall (2024). Future rainfall variability could change the supply and overflow amounts. The design is therefore a solid option that meets the target and stays within budget, but it relies on a single year of weather data. Approve the design, noting that further monitoring could refine the estimate.","source":"llm attempt 1","fallback":false,"attempts":1,"api_failed":false,"matched":["RM150,000","RM18,000","2,610","2,765","4,525","5,220","2024","two","53%","Two","one","R1","R6","R2","R3","20","15","R8","R7","T3","R5","10","T2","R4"],"numbers":27},"MGR":{"text":"The design builds two tanks, T2 and T3, connected to roofs R3 and R8. The total cost is RM18,000, made up of RM14,000 for the tanks, RM1,000 for the pipes, and RM3,000 for other items. These figures are illustrative. The project is well within the RM150,000 budget. The annual supply of rainwater is 2,765\u202fm\u00b3/yr, which exceeds the target of 2,610\u202fm\u00b3/yr, so the target is met. A limitation of this assessment is that it is based on one year of rainfall data only (2024).","source":"llm attempt 1","fallback":false,"attempts":1,"api_failed":false,"matched":["RM150,000","RM18,000","RM14,000","RM3,000","RM1,000","2,610","2,765","2024","two","one","R3","T3","R8","T2"],"numbers":14}}}}}]};
+(function () {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  const fmt = (x, dp = 0) => (isFinite(x) ? x.toLocaleString("en-GB", { minimumFractionDigits: dp, maximumFractionDigits: dp }) : "–");
+  const rmf = (x) => (isFinite(x) ? "RM" + fmt(x) : "–");
+  const pct = (x) => (isFinite(x) ? Math.round(100 * x) + "%" : "–");
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const SERVER = typeof window.RWH_SERVER === "object" && window.RWH_SERVER !== null;   // set by rwh_server pages
+  let site = null, rain = DATA.rain.values, rainLabel = DATA.rain.label, stopFlag = false;
+  $("honesty").textContent = DATA.honesty;
+  $("modeBadge").textContent = SERVER ? "server mode" : "offline";
+
+  function loadDefaults() {
+    const d = DATA.defaults;
+    site = { area: d.site.area.slice(), dist: d.site.dist.map((r) => r.slice()), roofIds: d.site.roofIds.slice(),
+             tankIds: d.site.tankIds.slice() };
+    $("runoff").value = d.runoff; $("ff").value = d.firstFlushMm;
+    $("workers").value = d.demand.workers; $("flushes").value = d.demand.flushesPerWorkerDay;
+    $("lpf").value = d.demand.litresPerFlush; $("gmin").value = d.demand.gardenMinutesPerDay;
+    $("glpm").value = d.demand.gardenLitresPerMinute;
+    $("vols").value = d.prices.volumes.join(","); $("p0").value = d.prices.pricePerM3;
+    $("cpipe").value = d.prices.cPipe; $("cconn").value = d.prices.cConn;
+    $("target").value = d.target; $("budget").value = d.budget;
+    const g = d.ga;
+    $("sel").value = g.selection; $("cx").value = g.crossover; $("mut").value = g.mutation;
+    $("pc").value = g.pCrossover; $("pm").value = g.pMutation; $("ps").value = g.popSize; $("gens").value = g.generations;
+    $("runs").value = d.runs;
+    $("targetHint").textContent = d.targetNote;
+    $("tunedNote").textContent = d.gaNote;
+    $("rainSrc").value = "jps"; rain = DATA.rain.values; rainLabel = DATA.rain.label;
+    drawSiteTable(); updateInfo();
+  }
+
+  function drawSiteTable() {
+    const M = site.dist[0].length;
+    let h = "<tr><th>Roof</th><th>Area (m²)</th>" + site.tankIds.map((t) => `<th>to ${esc(t)} (m)</th>`).join("") + "</tr>";
+    site.area.forEach((a, i) => {
+      h += `<tr><td>${esc(site.roofIds[i])}</td><td><input type="number" min="1" id="area-${i}" value="${a}" aria-label="Roof ${i + 1} area"></td>`;
+      for (let j = 0; j < M; j++) h += `<td><input type="number" min="0.1" id="d-${i}-${j}" value="${site.dist[i][j]}" aria-label="Distance roof ${i + 1} to tank ${j + 1}"></td>`;
+      h += "</tr>";
+    });
+    $("siteTable").innerHTML = h;
+  }
+
+  function readInputs() {
+    const N = site.area.length, M = site.dist[0].length;
+    for (let i = 0; i < N; i++) {
+      site.area[i] = +$("area-" + i).value;
+      for (let j = 0; j < M; j++) site.dist[i][j] = +$(`d-${i}-${j}`).value;
+    }
+    const demand = RWH.msmaDemand({ workers: +$("workers").value, flushesPerWorkerDay: +$("flushes").value,
+      litresPerFlush: +$("lpf").value, gardenMinutesPerDay: +$("gmin").value, gardenLitresPerMinute: +$("glpm").value,
+      serveToilet: true, serveGarden: true });
+    const s = { area: site.area.slice(), dist: site.dist.map((r) => r.slice()), runoff: +$("runoff").value,
+                firstFlushMm: +$("ff").value, demand, budget: +$("budget").value };
+    const vols = $("vols").value.split(",").map((v) => +v.trim()).filter((v) => v > 0);
+    const cat = { volumes: vols, pricePerM3: +$("p0").value, cPipe: +$("cpipe").value, cConn: +$("cconn").value };
+    const cfg = { selection: $("sel").value, crossover: $("cx").value, mutation: $("mut").value, pCrossover: +$("pc").value,
+                  pMutation: +$("pm").value, popSize: Math.max(4, +$("ps").value), generations: Math.max(1, +$("gens").value) };
+    return { s, cat, cfg, target: +$("target").value, runs: Math.max(1, Math.min(50, +$("runs").value)) };
+  }
+
+  function updateInfo() {
+    const p = readInputs();
+    $("demandInfo").textContent = `Demand on rainwater: ${fmt(p.s.demand, 1)} m³/day = ${fmt(p.s.demand * 365)} m³/yr.`;
+    const tot = rain.reduce((a, b) => a + b, 0);
+    $("rainInfo").textContent = `${rainLabel}: ${rain.length} days, ${fmt(tot, 1)} mm.`;
+  }
+
+  // ---------- drawing ----------
+  function drawLayout(x, s, cat, ids) {
+    const N = s.area.length, M = s.dist[0].length, d = RWH.decode(x, N, M);
+    const W = Math.max(760, 90 * N), H = 300, rx = (i) => 50 + i * (W - 100) / Math.max(1, N - 1), tx = (j) => W * (0.2 + 0.6 * (M === 1 ? 0.5 : j / (M - 1)));
+    let g = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Site layout of the design">`;
+    for (let i = 0; i < N; i++) if (d.c[i] === 1) {
+      const j = d.t[i];
+      g += `<line x1="${rx(i)}" y1="70" x2="${tx(j)}" y2="215" stroke="#534AB7" stroke-width="2"/>`;
+      g += `<text x="${(rx(i) + tx(j)) / 2}" y="145" font-size="11" text-anchor="middle" fill="#3C3489" paint-order="stroke" stroke="#fff" stroke-width="3">${s.dist[i][j]} m</text>`;
+    }
+    for (let i = 0; i < N; i++) {
+      const on = d.c[i] === 1;
+      g += `<rect x="${rx(i) - 36}" y="20" width="72" height="50" rx="5" fill="${on ? "#EEEDFE" : "#F1EFE8"}" stroke="${on ? "#534AB7" : "#888780"}" ${on ? "" : 'stroke-dasharray="4 3"'}/>`;
+      g += `<text x="${rx(i)}" y="42" font-size="13" text-anchor="middle">${esc(ids.roofIds[i] || "R" + (i + 1))}</text><text x="${rx(i)}" y="60" font-size="11" text-anchor="middle" fill="#5F5E5A">${fmt(s.area[i])} m²</text>`;
+    }
+    for (let j = 0; j < M; j++) {
+      const b = d.built[j];
+      g += `<rect x="${tx(j) - 60}" y="215" width="120" height="60" rx="6" fill="${b ? "#E1F5EE" : "#F1EFE8"}" stroke="${b ? "#0F6E56" : "#888780"}" ${b ? "" : 'stroke-dasharray="4 3"'}/>`;
+      g += `<text x="${tx(j)}" y="240" font-size="14" text-anchor="middle">${esc(ids.tankIds[j] || "T" + (j + 1))}</text><text x="${tx(j)}" y="262" font-size="12" text-anchor="middle" fill="#5F5E5A">${b ? fmt(cat.volumes[d.v[j]]) + " m³" : "not built"}</text>`;
+    }
+    $("layout").innerHTML = g + "</svg>";
+  }
+
+  function showDesign(x, s, cat, target, title) {
+    const e = RWH.evaluate(x, s, cat, rain), cb = e.costBreakdown;
+    $("tCost").textContent = rmf(cb.total);
+    $("tCostS").textContent = cb.total <= s.budget ? `within budget ${rmf(s.budget)}; illustrative` : `OVER budget ${rmf(s.budget)}`;
+    $("tSupply").textContent = fmt(e.supplyM3yr);
+    $("tSupplyS").innerHTML = `m³/yr; target ${fmt(target)} ` + (e.supplyM3yr >= target ? '<span class="ok">met</span>' : '<span class="bad">NOT met</span>');
+    $("tRel").textContent = pct(e.reliability);
+    $("tOvf").textContent = pct(e.overflowShare);
+    $("tOvfS").textContent = `${fmt(e.overflowM3yr)} m³/yr spilled`;
+    $("layoutTitle").textContent = title;
+    drawLayout(x, s, cat, site);
+    const N = s.area.length, d = RWH.decode(x, N, s.dist[0].length);
+    let t = "<tr><th>Tank site</th><th>Volume (m³)</th><th>Roofs</th><th>Supply (m³/yr)</th><th>Overflow (m³/yr)</th></tr>";
+    e.perTank.forEach((p, j) => {
+      const roofs = []; for (let i = 0; i < N; i++) if (d.c[i] === 1 && d.t[i] === j) roofs.push(site.roofIds[i]);
+      t += `<tr><td>${esc(site.tankIds[j])}</td><td>${p.built ? fmt(p.volume) : "–"}</td><td style="text-align:left">${roofs.length ? roofs.join(", ") : "not built"}</td><td>${fmt(p.supply)}</td><td>${fmt(p.overflow)}</td></tr>`;
+    });
+    $("tankTable").innerHTML = t;
+    $("costTable").innerHTML = `<tr><th>Cost item</th><th>RM</th></tr><tr><td>Tanks (${fmt(cb.tankVolume)} m³)</td><td>${fmt(cb.tank)}</td></tr>` +
+      `<tr><td>Pipes (${fmt(cb.pipeLength)} m)</td><td>${fmt(cb.pipe)}</td></tr><tr><td>Connections (${cb.nConnected})</td><td>${fmt(cb.connection)}</td></tr>` +
+      `<tr><th>Total</th><th>${fmt(cb.total)}</th></tr>`;
+  }
+
+  function drawChart(hists) {
+    const W = 520, H = 240, L = 56, B = 30, all = [];
+    hists.forEach((h) => h.forEach((p) => { if (p.v === 0) all.push(p.cost); }));
+    if (!all.length) { $("chart").textContent = "No feasible design yet."; return; }
+    const G = Math.max(...hists.map((h) => h.length)) - 1, lo = Math.min(...all), hi = Math.max(...all), span = Math.max(hi - lo, 1);
+    const X = (g) => L + (W - L - 10) * g / Math.max(1, G), Y = (c) => 10 + (H - B - 10) * (1 - (c - lo) / span);
+    let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Convergence chart">`;
+    s += `<line x1="${L}" y1="${H - B}" x2="${W - 10}" y2="${H - B}" stroke="#888780"/><line x1="${L}" y1="10" x2="${L}" y2="${H - B}" stroke="#888780"/>`;
+    s += `<text x="${L - 6}" y="${Y(hi) + 4}" font-size="10" text-anchor="end">${fmt(hi / 1000, 1)}k</text><text x="${L - 6}" y="${Y(lo) + 4}" font-size="10" text-anchor="end">${fmt(lo / 1000, 1)}k</text>`;
+    s += `<text x="${(W + L) / 2}" y="${H - 6}" font-size="11" text-anchor="middle">Generation (0–${G})</text>`;
+    s += `<text x="12" y="${H / 2}" font-size="11" text-anchor="middle" transform="rotate(-90 12 ${H / 2})">Cost (RM)</text>`;
+    const cols = ["#534AB7", "#D85A30", "#0F6E56", "#185FA5", "#A32D2D", "#BA7517"];
+    hists.forEach((h, k) => {
+      const pts = h.map((p, g) => (p.v === 0 ? `${X(g)},${Y(p.cost)}` : null)).filter(Boolean);
+      if (pts.length) s += `<polyline fill="none" stroke="${cols[k % cols.length]}" stroke-width="1.5" points="${pts.join(" ")}"/>`;
+    });
+    $("chart").innerHTML = s + "</svg>";
+  }
+
+  // ---------- running ----------
+  async function runAll() {
+    const p = readInputs();
+    if (SERVER && window.RWH_SERVER.run) { return window.RWH_SERVER.run(p, { rainLabel }); }
+    stopFlag = false; $("runBtn").disabled = true; $("stopBtn").disabled = false;
+    const ev = new RWH.Evaluator(p.s, p.cat, rain), results = [], hists = [];
+    const t0 = performance.now();
+    for (let r = 0; r < p.runs && !stopFlag; r++) {
+      const it = RWH.runGA(p.target, ev, p.cfg, r);
+      let step = it.next(), last = null;
+      while (!step.done) {
+        last = step.value;
+        if (stopFlag) break;
+        if (last.gen % 10 === 0) {
+          $("bar").style.width = (100 * (r + last.gen / p.cfg.generations) / p.runs) + "%";
+          $("status").textContent = `Run ${r + 1}/${p.runs}, generation ${last.gen}/${p.cfg.generations}`;
+          await new Promise((res) => setTimeout(res, 0));
+        }
+        step = it.next();
+      }
+      if (stopFlag || !step.done) break;
+      results.push(Object.assign({ seed: r }, step.value)); hists.push(step.value.history);
+    }
+    $("runBtn").disabled = false; $("stopBtn").disabled = true; $("bar").style.width = "100%";
+    if (!results.length) { $("status").textContent = "Stopped before any run finished."; return; }
+    const feas = results.filter((r) => r.feasible).sort((a, b) => a.best.cost - b.best.cost);
+    const best = feas.length ? feas[0] : results.slice().sort((a, b) => a.best.v - b.best.v)[0];
+    showDesign(best.best.x, p.s, p.cat, p.target, feas.length ? `Cheapest design found (run ${best.seed + 1} of ${results.length})` : "No run met the target and budget: least-violating design");
+    drawChart(hists);
+    let t = "<tr><th>Run</th><th>Feasible</th><th>Cost</th><th>Supply (m³/yr)</th><th>Optimal gen.</th><th>Evaluations</th></tr>";
+    results.forEach((r) => { t += `<tr><td>${r.seed + 1}</td><td>${r.feasible ? "yes" : "no"}</td><td>${r.feasible ? rmf(r.best.cost) : "–"}</td><td>${fmt(r.best.supply)}</td><td>${r.optimalGeneration}</td><td>${fmt(r.evaluations)}</td></tr>`; });
+    $("runsTable").innerHTML = t;
+    const costs = feas.map((r) => r.best.cost);
+    $("status").textContent = `${results.length} run(s) in ${fmt((performance.now() - t0) / 1000, 1)} s; ${feas.length} met the target` +
+      (costs.length ? `; best ${rmf(costs[0])}, worst ${rmf(costs[costs.length - 1])}.` : ".");
+  }
+
+  function showBest() {
+    const p = readInputs(), b = DATA.best;
+    if (!b || b.x.length !== RWH.length(p.s.area.length, p.s.dist[0].length)) { $("status").textContent = "The case-study best design needs the case-study site (Reset first)."; return; }
+    showDesign(b.x, p.s, p.cat, p.target, `Case-study best design from run ${b.run} (seed ${b.seed})`);
+    $("status").textContent = `Design read from run ${b.run}; cost and supply recomputed in the browser.`;
+  }
+
+  // ---------- saved Generative AI explanations (read-only; the page never calls an LLM) ----------
+  const CASES = (DATA.cases && DATA.cases.length) ? DATA.cases :
+    (DATA.explanations ? [{ name: "Case study", run: DATA.best.run, x: DATA.best.x, target: DATA.defaults.target,
+                            budget: DATA.defaults.budget, explanations: DATA.explanations }] : []);
+  let X = CASES.length ? CASES[0].explanations : null, xCase = CASES[0] || null;
+  let xPersona = "ENG";
+  function showCase(i) {
+    xCase = CASES[i];
+    X = xCase.explanations;
+    const p = readInputs();
+    p.s.budget = xCase.budget;
+    showDesign(xCase.x, p.s, p.cat, xCase.target, `${xCase.name} (run ${xCase.run}): saved best design`);
+    $("status").textContent = `Showing the saved design "${xCase.name}"; cost and supply recomputed in the browser.`;
+    drawExplanation();
+  }
+  function drawExplanation() {
+    if (!X) {
+      $("explainCard").hidden = true;
+      return;
+    }
+    const m = $("xModel").value, t = (X.texts[m] || {})[xPersona];
+    document.querySelectorAll("#xPersonas button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.p === xPersona)));
+    if (!t) { $("xText").textContent = "No saved text for this model and reader."; $("xBadge").textContent = ""; return; }
+    let html = esc(t.text);
+    if (t.matched.length) {
+      const re = new RegExp("(?<![\\w,.])(" + t.matched.map((s) => esc(s).replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/%$/, "[\\u202f\\u00a0 ]?%").replace(/(\d),(\d{3})/g, "$1[,\\u202f\\u00a0]$2")).join("|") + ")(?![\\w]|[,.]\\d)", "gi");
+      html = html.replace(re, "<mark>$1</mark>");
+    }
+    $("xText").innerHTML = html.split(/\n\s*\n/).map((p) => `<p>${p.replace(/\n/g, "<br>")}</p>`).join("");
+    const b = $("xBadge");
+    if (t.fallback) {
+      b.className = "badge-ok warn";
+      b.textContent = t.api_failed ? "Template text: the model could not be reached; numbers taken from the GA output"
+                                   : "Template text: the model's text failed the number check twice; numbers taken from the GA output";
+    } else {
+      b.className = "badge-ok";
+      b.textContent = `✓ Numbers verified: all ${t.numbers} numbers and IDs match the GA output` + (t.attempts > 1 ? " (passed after one retry)" : "");
+    }
+    $("xNote").textContent = `Explains the saved best design "${xCase.name}" of run ${xCase.run} (strategy ${X.strategy}, generated ${X.created.slice(0, 10)}, saved in ${X.folder}). ` +
+      `Highlighted numbers were checked by the validator. The page shows saved texts only; a design you run here is not explained. ${X.label}; RM figures are illustrative.`;
+  }
+  if (X) {
+    $("xCase").innerHTML = CASES.map((c, i) => `<option value="${i}">${esc(c.name)}</option>`).join("");
+    $("xCase").onchange = () => showCase(+$("xCase").value);
+    $("xModel").innerHTML = Object.entries(X.models).map(([k, v]) => `<option value="${k}">${esc(v.id)}${v.note ? " (" + esc(v.note) + ")" : ""}</option>`).join("");
+    $("xModel").value = X.models.M1 ? "M1" : Object.keys(X.models)[0];
+    $("xModel").onchange = drawExplanation;
+    document.querySelectorAll("#xPersonas button").forEach((btn) => { btn.onclick = () => { xPersona = btn.dataset.p; drawExplanation(); }; });
+  }
+  drawExplanation();
+
+  // ---------- events ----------
+  $("addRoof").onclick = () => { readInputs(); site.area.push(1000); site.dist.push(site.dist[0].map(() => 30)); site.roofIds.push("R" + site.area.length); drawSiteTable(); updateInfo(); };
+  $("delRoof").onclick = () => { if (site.area.length > 1) { readInputs(); site.area.pop(); site.dist.pop(); site.roofIds.pop(); drawSiteTable(); updateInfo(); } };
+  $("rainSrc").onchange = () => { if ($("rainSrc").value === "file") $("rainCsv").click(); else { rain = DATA.rain.values; rainLabel = DATA.rain.label; updateInfo(); } };
+  $("rainCsv").onchange = async (ev) => {
+    const f = ev.target.files[0]; if (!f) return;
+    const vals = (await f.text()).split(/\r?\n/).map((l) => l.trim()).filter((l) => l && !l.startsWith("#"))
+      .map((l) => parseFloat(l.split(",").pop())).filter((v) => isFinite(v));
+    if (!vals.length || vals.some((v) => v < 0)) { $("rainInfo").textContent = "File rejected: no values, or negative/missing values (clean it first; nothing is interpolated)."; return; }
+    rain = vals; rainLabel = "Uploaded file " + f.name; updateInfo();
+  };
+  document.querySelectorAll("input,select").forEach((el) => el.addEventListener("change", updateInfo));
+  $("runBtn").onclick = runAll;
+  $("stopBtn").onclick = () => { stopFlag = true; };
+  $("bestBtn").onclick = showBest;
+  $("resetBtn").onclick = loadDefaults;
+  window.RWH_UI = { readInputs, showDesign, drawChart, showBest };
+  loadDefaults();
+  if (CASES.length) showCase(0);          // open with the saved design and its explanation on screen
+})();
+</script>
+</body>
+</html>

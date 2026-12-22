@@ -1,0 +1,12 @@
+{
+  "strategy": "zs",
+  "reason": "coverage within 5 points and equal pass rate; tie -> zs",
+  "coverage": {
+    "zs": 1.0,
+    "ex1": 1.0
+  },
+  "pass_first_rate": {
+    "zs": 1.0,
+    "ex1": 1.0
+  }
+}

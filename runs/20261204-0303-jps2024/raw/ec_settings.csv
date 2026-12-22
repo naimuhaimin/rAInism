@@ -1,0 +1,8 @@
+param,value,source
+selection,rank,e2 winner (this run); generations set to 500 for this check
+crossover,block_uniform,e2 winner (this run); generations set to 500 for this check
+mutation,random_reset,e2 winner (this run); generations set to 500 for this check
+p_crossover,0.6,e2 winner (this run); generations set to 500 for this check
+p_mutation,0.02,e2 winner (this run); generations set to 500 for this check
+pop_size,80,e2 winner (this run); generations set to 500 for this check
+generations,500,e2 winner (this run); generations set to 500 for this check

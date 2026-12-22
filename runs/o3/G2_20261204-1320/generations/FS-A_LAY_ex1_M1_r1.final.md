@@ -1,0 +1,1 @@
+Yes, this design meets the target. It supplies 3,769 m³/yr against a target of 3,750 m³/yr, using tanks at sites T2 and T3. Tank site T1 is not used. Roofs R3 and R6 connect to tank T2, and roof R8 connects to tank T3. The money figures in RM are illustrative. One limitation is that the data relies on one year of rainfall only (2024).

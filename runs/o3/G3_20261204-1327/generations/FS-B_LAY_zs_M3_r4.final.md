@@ -1,0 +1,1 @@
+It meets the target: it supplies 1,955 m³/yr against a target of 1,875 m³/yr. The design builds a 25 m³ tank at site T2 fed by roofs R3. Sites T1, T3 are not used. The RM figures are illustrative. The main risk is that the estimate rests on one year of rainfall (2024), so a drier year could supply less.

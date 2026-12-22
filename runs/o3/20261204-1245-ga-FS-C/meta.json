@@ -1,0 +1,23 @@
+{
+  "run_id": "20261204-1245-ga-FS-C",
+  "git_commit": "55e69f20ddc361409ed3463a193f3f213452e1e6",
+  "git_dirty": false,
+  "python": "3.12.16",
+  "packages": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "yaml": "6.0.4",
+    "openpyxl": "3.1.5"
+  },
+  "platform": "Windows-11-10.0.26200-SP0",
+  "start_time": "2026-12-04T12:45:14",
+  "end_time": "2026-12-04T12:45:31",
+  "data_label": "jps2024",
+  "quick": false,
+  "experiments": [
+    "FS-C"
+  ],
+  "resumed": []
+}

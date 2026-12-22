@@ -1,0 +1,53 @@
+{
+  "attempts": [
+    {
+      "attempt": 1,
+      "call": {
+        "tokens_in": 997,
+        "tokens_out": 89,
+        "tokens_thinking": 0,
+        "finish_reason": "FinishReason.STOP",
+        "model_id": "gemini-3.5-flash-lite",
+        "provider": "gemini",
+        "temperature": 0.2,
+        "thinking_budget": null,
+        "thinking_level": "minimal",
+        "reasoning_effort": null,
+        "seconds": 1.628,
+        "cost": 0.0,
+        "prompt_hash": "62de916dd7d51250",
+        "called_at": "2026-12-04T13:17:52",
+        "rate_limit_retries": []
+      },
+      "text": "This design meets the target. The annual supply is 1,955 m³/yr against the target of 1,875 m³/yr. \n\nPlease note that the RM figures are illustrative. \n\nFor the recommended design, tank site T2 is built and roof R3 connects to it. Tank sites T1 and T3 are unused. \n\nOne limitation is that prices are illustrative, not supplier quotes.",
+      "validator": {
+        "passed": true,
+        "numbers_found": 7,
+        "matched": [
+          "T2",
+          "R3",
+          "T1",
+          "T3",
+          "1,955",
+          "1,875",
+          "One"
+        ],
+        "invented": [],
+        "claim_ok": true,
+        "errors": []
+      }
+    }
+  ],
+  "fallback": false,
+  "api_failed": false,
+  "api_errors": [],
+  "final_text": "This design meets the target. The annual supply is 1,955 m³/yr against the target of 1,875 m³/yr. \n\nPlease note that the RM figures are illustrative. \n\nFor the recommended design, tank site T2 is built and roof R3 connects to it. Tank sites T1 and T3 are unused. \n\nOne limitation is that prices are illustrative, not supplier quotes.",
+  "final_source": "llm attempt 1",
+  "stem": "FS-B_LAY_zs_M1_r2",
+  "fs": "FS-B",
+  "persona": "LAY",
+  "strategy": "zs",
+  "model": "M1",
+  "model_id": "gemini-3.5-flash-lite",
+  "repeat": 2
+}

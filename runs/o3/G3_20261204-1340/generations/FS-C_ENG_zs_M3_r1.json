@@ -1,0 +1,40 @@
+{
+  "attempts": [],
+  "fallback": true,
+  "api_failed": true,
+  "api_errors": [
+    "APIConnectionError: Connection error."
+  ],
+  "final_text": "The design builds a 15 m³ tank at site T1 fed by roofs R1; a 20 m³ tank at site T2 fed by roofs R3. Sites T3 are not used. It meets the target: it supplies 2,324 m³/yr against a target of 2,286 m³/yr. Reliability is 73% (the share of the annual demand that rainwater supplies); 4,702 m³/yr overflows (67% of the water reaching the tanks). Rainfall is the real JPS 2024 series from Sg. Klang di Taman Sri Muda, one year only. All RM figures are illustrative.",
+  "final_source": "template fallback",
+  "fallback_validator": {
+    "passed": true,
+    "numbers_found": 14,
+    "matched": [
+      "T1",
+      "R1",
+      "T2",
+      "R3",
+      "T3",
+      "15",
+      "20",
+      "2,324",
+      "2,286",
+      "73%",
+      "4,702",
+      "67%",
+      "2024",
+      "one"
+    ],
+    "invented": [],
+    "claim_ok": true,
+    "errors": []
+  },
+  "stem": "FS-C_ENG_zs_M3_r1",
+  "fs": "FS-C",
+  "persona": "ENG",
+  "strategy": "zs",
+  "model": "M3",
+  "model_id": "openai/gpt-oss-20b",
+  "repeat": 1
+}

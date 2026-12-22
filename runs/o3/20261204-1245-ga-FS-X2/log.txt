@@ -1,0 +1,6 @@
+[12:46:00]   runs: 2/10 runs
+[12:46:00]   runs: 4/10 runs
+[12:46:01]   runs: 6/10 runs
+[12:46:06]   runs: 8/10 runs
+[12:46:06]   runs: 10/10 runs
+[12:46:06] FS-X2: target = 20% of the FS-A target (low reliability); target 750.0 m3/yr; feasible 10/10

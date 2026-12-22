@@ -1,0 +1,56 @@
+{
+  "attempts": [
+    {
+      "attempt": 1,
+      "call": {
+        "tokens_in": 1120,
+        "tokens_out": 108,
+        "tokens_thinking": 0,
+        "finish_reason": "FinishReason.STOP",
+        "model_id": "gemini-3.5-flash-lite",
+        "provider": "gemini",
+        "temperature": 0.2,
+        "thinking_budget": null,
+        "thinking_level": "minimal",
+        "reasoning_effort": null,
+        "seconds": 1.324,
+        "cost": 0.0,
+        "prompt_hash": "e5bd309b9de81dfc",
+        "called_at": "2026-12-04T13:25:32",
+        "rate_limit_retries": []
+      },
+      "text": "You should approve this design. The plain outcome is that it does not meet the target. The annual supply is 2,548 m³/yr against the target of 3,750 m³/yr. One limitation is that prices are illustrative, not supplier quotes. The RM figures are illustrative. For the recommended design, tank sites T2 and T3 are built, with volumes of 15 m³ each. Roof R3 connects to tank T2, and roof R8 connects to tank site T3.",
+      "validator": {
+        "passed": true,
+        "numbers_found": 10,
+        "matched": [
+          "T2",
+          "T3",
+          "R3",
+          "T2",
+          "R8",
+          "T3",
+          "2,548",
+          "3,750",
+          "15",
+          "One"
+        ],
+        "invented": [],
+        "claim_ok": true,
+        "errors": []
+      }
+    }
+  ],
+  "fallback": false,
+  "api_failed": false,
+  "api_errors": [],
+  "final_text": "You should approve this design. The plain outcome is that it does not meet the target. The annual supply is 2,548 m³/yr against the target of 3,750 m³/yr. One limitation is that prices are illustrative, not supplier quotes. The RM figures are illustrative. For the recommended design, tank sites T2 and T3 are built, with volumes of 15 m³ each. Roof R3 connects to tank T2, and roof R8 connects to tank site T3.",
+  "final_source": "llm attempt 1",
+  "stem": "FS-X1_LAY_zs_M1_r4",
+  "fs": "FS-X1",
+  "persona": "LAY",
+  "strategy": "zs",
+  "model": "M1",
+  "model_id": "gemini-3.5-flash-lite",
+  "repeat": 4
+}

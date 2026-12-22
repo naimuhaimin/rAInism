@@ -1,0 +1,1 @@
+Yes, this design meets the target. It collects 2,324 m³/yr of rainwater against a target of 2,286 m³/yr, using tanks at sites T1 and T2 that take water from roofs R1 and R3; site T3 is not used. The RM figures are illustrative. One limitation is that the design relies on one year of rainfall only (2024).

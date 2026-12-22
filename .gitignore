@@ -1,0 +1,24 @@
+__pycache__/
+.pytest_cache/
+*.pyc
+.venv/
+.env
+instance/
+.claude/worktrees/
+.claude/settings.local.json
+# LaTeX temp files
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.bbl
+*.blg
+node_modules/
+
+# Kept on this computer only (the GitHub repository is public; student decision 2026-12-22):
+# thesis drafts, and the raw JPS rainfall workbook obtained by request (data/raw/README.md and SHA256SUMS stay tracked).
+report/
+data/raw/*.xlsx

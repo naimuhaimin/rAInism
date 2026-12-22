@@ -1,0 +1,6 @@
+[12:45:26]   runs: 2/10 runs
+[12:45:26]   runs: 4/10 runs
+[12:45:27]   runs: 6/10 runs
+[12:45:31]   runs: 8/10 runs
+[12:45:31]   runs: 10/10 runs
+[12:45:31] FS-C: first 5 roofs, demand per roof area, target = knee share of demand; target 2,285.5 m3/yr; feasible 10/10

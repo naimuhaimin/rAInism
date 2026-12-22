@@ -1,0 +1,59 @@
+{
+  "attempts": [
+    {
+      "attempt": 1,
+      "call": {
+        "tokens_in": 1985,
+        "tokens_out": 101,
+        "tokens_thinking": 0,
+        "finish_reason": "FinishReason.STOP",
+        "model_id": "gemini-3.5-flash-lite",
+        "provider": "gemini",
+        "temperature": 0.2,
+        "thinking_budget": null,
+        "thinking_level": "minimal",
+        "reasoning_effort": null,
+        "seconds": 1.356,
+        "cost": 0.0,
+        "prompt_hash": "b0cc274d4992e2fe",
+        "called_at": "2026-12-04T13:20:37",
+        "rate_limit_retries": []
+      },
+      "text": "Yes, this design meets the supply target. The annual supply is 3,769 m³/yr against a target of 3,750 m³/yr. Tank sites T2 and T3 are built, while site T1 is not used. Roofs R3 and R6 connect to tank T2, and roof R8 connects to tank T3. The RM figures are illustrative. One limitation is that the assessment uses one year of rainfall only (2024).",
+      "validator": {
+        "passed": true,
+        "numbers_found": 13,
+        "matched": [
+          "T2",
+          "T3",
+          "T1",
+          "R3",
+          "R6",
+          "T2",
+          "R8",
+          "T3",
+          "3,769",
+          "3,750",
+          "2024",
+          "One",
+          "one"
+        ],
+        "invented": [],
+        "claim_ok": true,
+        "errors": []
+      }
+    }
+  ],
+  "fallback": false,
+  "api_failed": false,
+  "api_errors": [],
+  "final_text": "Yes, this design meets the supply target. The annual supply is 3,769 m³/yr against a target of 3,750 m³/yr. Tank sites T2 and T3 are built, while site T1 is not used. Roofs R3 and R6 connect to tank T2, and roof R8 connects to tank T3. The RM figures are illustrative. One limitation is that the assessment uses one year of rainfall only (2024).",
+  "final_source": "llm attempt 1",
+  "stem": "FS-A_LAY_ex1_M1_r3",
+  "fs": "FS-A",
+  "persona": "LAY",
+  "strategy": "ex1",
+  "model": "M1",
+  "model_id": "gemini-3.5-flash-lite",
+  "repeat": 3
+}

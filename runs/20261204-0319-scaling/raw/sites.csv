@@ -1,0 +1,10 @@
+part,n,m,rep,kind,site_seed,csv,total_area_m2,demand_m3d,designs,status
+A,2,2,0,assumed test site,4046,sites/A_N2_M2_rep0.csv,2123.0,3.5927692307692314,361,enumerated in 0.1 s
+A,3,2,0,assumed test site,5046,sites/A_N3_M2_rep0.csv,2794.0,4.728307692307692,1897,enumerated in 0.3 s
+A,4,2,0,assumed test site,6046,sites/A_N4_M2_rep0.csv,5427.0,9.184153846153848,7561,enumerated in 1.1 s
+A,5,2,0,assumed test site,7046,sites/A_N5_M2_rep0.csv,5705.0,9.654615384615385,26665,enumerated in 4.1 s
+A,6,2,0,assumed test site,8046,sites/A_N6_M2_rep0.csv,5558.0,9.405846153846154,88201,enumerated in 13.6 s
+B,4,3,0,assumed test site,6056,sites/B_N4_M3_rep0.csv,5473.0,9.262,,ok
+B,8,3,0,case study (unchanged),,sites/case_study_8x3.csv,8450.0,14.3,,ok
+B,12,3,0,assumed test site,14056,sites/B_N12_M3_rep0.csv,12248.0,20.72738461538462,,ok
+B,16,3,0,assumed test site,18056,sites/B_N16_M3_rep0.csv,18352.0,31.057230769230774,,ok
